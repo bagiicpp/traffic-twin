@@ -1,7 +1,8 @@
-"""Run every scenario x policy in SUMO and export replay data for simulation/web.
+"""Run every scenario x mode in SUMO and export replay data for simulation/web.
 
-Policies: vanilla (fixed-time), cameras (actuated), ml (actuated + Webster plan from forecasts),
-ml_noise (same, forecasts with +-30 % noise; metrics only).
+Modes (policy in code), all on the fixed-time net, only the centre signal changes: vanilla (fixed-time),
+cameras (actuated), ml (actuated, max greens planned from forecasts), ml_noise (forecasts with +-30 % noise)
+and oracle (planned from measured counts); the last two are metrics only.
 Run after build.py:  uv run python simulation/run.py
 """
 import json
@@ -19,12 +20,15 @@ from build import NET_DIR, SCEN_DIR, SEED, SUMO_BIN, WINDOW, run
 
 ROOT = Path(__file__).resolve().parent
 WEB_DATA = ROOT / 'web' / 'data'
-POLICIES = {
-    'vanilla': ('static.net.xml', None),
-    'cameras': ('actuated.net.xml', None),
-    'ml': ('actuated.net.xml', 'ml.add.xml'),
-    'ml_noise': ('actuated.net.xml', 'ml_noise.add.xml'),
-    'oracle': ('actuated.net.xml', 'oracle.add.xml'),  # diagnostic: plan from measured counts
+POLICIES = {  # mode -> additional loaded on top of the fixed-time net (last loaded program is active)
+    'vanilla': None,
+    'cameras': 'cameras.add.xml',
+    'ml': 'ml.add.xml',
+    'ml_noise': 'ml_noise.add.xml',
+    'oracle': 'oracle.add.xml',  # diagnostic: plan from measured counts
+    # sensitivity test: 20 % / 40 % of the centre's detectors fail as permanent calls (same lanes in both)
+    'cameras_f20': 'cameras_f20.add.xml', 'ml_f20': 'ml_f20.add.xml',
+    'cameras_f40': 'cameras_f40.add.xml', 'ml_f40': 'ml_f40.add.xml',
 }
 DIAGNOSTIC = ('oracle',)
 REPLAY = ('vanilla', 'cameras', 'ml')
@@ -33,16 +37,16 @@ REPEATS = (1, 2, 3, 4, 5)  # extra seeds: single runs near the jam threshold are
 
 
 def simulate(scen, policy, seed=SEED, replay=True):
-    net_file, add = POLICIES[policy]
+    add, net_file = POLICIES[policy], NET_DIR / scen.parent.name / 'static.net.xml'
     out = scen / 'out' / (policy if replay else f'{policy}_seed{seed}')
     out.mkdir(parents=True, exist_ok=True)
     tls_events = out / 'tls_events.add.xml'
-    net = sumolib.net.readNet(NET_DIR / net_file)
+    net = sumolib.net.readNet(net_file)
     tls_events.write_text('<additional>\n' + '\n'.join(
         f'  <timedEvent type="SaveTLSSwitchStates" source="{t.getID()}" dest="tls.xml"/>'
         for t in net.getTrafficLights()) + '\n</additional>')
     adds = ','.join(str(p) for p in [scen / add if add else None, tls_events] if p)
-    cmd = [SUMO_BIN / 'sumo', '-n', NET_DIR / net_file, '-r', scen / 'routes.rou.xml', '-a', adds,
+    cmd = [SUMO_BIN / 'sumo', '-n', net_file, '-r', scen / 'routes.rou.xml', '-a', adds,
            '--seed', seed, '--end', int((WINDOW.total_seconds()) + 3600), '--time-to-teleport', 300,
            '--tripinfo-output', out / 'tripinfo.xml', '--tripinfo-output.write-unfinished',
            '--tripinfo-output.write-undeparted', '--statistic-output', out / 'stats.xml',
@@ -118,20 +122,24 @@ def tls_switches(out):
     return states
 
 
-def export_net():
-    net = sumolib.net.readNet(NET_DIR / 'actuated.net.xml', withInternal=True, withPrograms=True)
+def export_net(fd, center):
+    net = sumolib.net.readNet(NET_DIR / fd / 'static.net.xml', withInternal=True, withPrograms=True)
     xmin, ymin, xmax, ymax = net.getBoundary()
     rel = lambda pts: [[round(x - xmin, 1), round(y - ymin, 1)] for x, y in pts]
-    lanes = [{'s': rel(l.getShape()), 'w': l.getWidth()} for e in net.getEdges(withInternal=True) for l in e.getLanes()]
+    # j: inside a junction (no markings), t: ends at a signal (stop line)
+    lanes = [{'s': rel(l.getShape()), 'w': l.getWidth(), 'j': int(e.getFunction() == 'internal'),
+              't': int(e.getFunction() != 'internal' and e.getToNode().getType().startswith('traffic_light'))}
+             for e in net.getEdges(withInternal=True) for l in e.getLanes()]
     junctions = [rel(n.getShape()) for n in net.getNodes() if len(n.getShape()) > 2]
     signals = {t.getID(): [[i, *rel([l.getShape()[-1]])[0]] for l, _, i in t.getConnections()]
                for t in net.getTrafficLights()}
-    mapping = pd.read_csv(NET_DIR / 'detector_mapping.csv')
+    mapping = pd.read_csv(NET_DIR / fd / 'detector_mapping.csv')
     detectors = [[r.detid, round(r.x - xmin, 1), round(r.y - ymin, 1)] for r in mapping.itertuples()]
-    WEB_DATA.mkdir(parents=True, exist_ok=True)
-    (WEB_DATA / 'net.json').write_text(json.dumps({'size': [round(xmax - xmin), round(ymax - ymin)], 'lanes': lanes,
-                                                   'junctions': junctions, 'signals': signals,
-                                                   'detectors': detectors}))
+    cx, cy = np.mean([xy for _, *xy in signals[center]], axis=0).round(1).tolist()  # middle of the centre's stop lines
+    (WEB_DATA / fd).mkdir(parents=True, exist_ok=True)
+    (WEB_DATA / fd / 'net.json').write_text(json.dumps({'size': [round(xmax - xmin), round(ymax - ymin)], 'lanes': lanes,
+                                                        'junctions': junctions, 'signals': signals, 'center': center,
+                                                        'centerXY': [cx, cy], 'detectors': detectors}))
     return xmin, ymin
 
 
@@ -154,10 +162,10 @@ def aggregate(runs):
 
 
 def main():
-    origin = export_net()
     scenarios = json.loads((SCEN_DIR / 'scenarios.json').read_text())
+    origins = {m['intersection']: export_net(m['intersection'], m['center']) for m in scenarios}
     for meta in scenarios:
-        scen, dest = SCEN_DIR / meta['id'], WEB_DATA / meta['id']
+        scen, dest, origin = SCEN_DIR / meta['id'], WEB_DATA / meta['id'], origins[meta['intersection']]
         dest.mkdir(parents=True, exist_ok=True)
         meta['summary'], live, tls = {}, {}, {}
         for policy in POLICIES:
@@ -174,7 +182,7 @@ def main():
         meta['repeated'] = {p: j.result() for p, j in jobs.items()}
         (dest / 'live.json').write_text(json.dumps({'live': live, 'tls': tls}))
         print(meta['id'], json.dumps(meta['summary'], indent=1))
-    (WEB_DATA / 'scenarios.json').write_text(json.dumps(scenarios, indent=2))
+    (WEB_DATA / 'scenarios.json').write_text(json.dumps(scenarios, indent=2, ensure_ascii=False))
 
 
 if __name__ == '__main__':

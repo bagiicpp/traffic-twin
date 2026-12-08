@@ -1,0 +1,65 @@
+<data>
+  <interval id="0" begin="0" end="900">
+    <edge id="-1421594992#0" entered="51"/>
+    <edge id="-397705250" entered="220"/>
+    <edge id="134989584#2" entered="190"/>
+    <edge id="1421594991" entered="32"/>
+    <edge id="201725669#0" entered="151"/>
+    <edge id="305482866" entered="127"/>
+  </interval>
+  <interval id="1" begin="900" end="1800">
+    <edge id="-1421594992#0" entered="58"/>
+    <edge id="-397705250" entered="199"/>
+    <edge id="134989584#2" entered="184"/>
+    <edge id="1421594991" entered="36"/>
+    <edge id="201725669#0" entered="149"/>
+    <edge id="305482866" entered="112"/>
+  </interval>
+  <interval id="2" begin="1800" end="2700">
+    <edge id="-1421594992#0" entered="68"/>
+    <edge id="-397705250" entered="231"/>
+    <edge id="134989584#2" entered="189"/>
+    <edge id="1421594991" entered="36"/>
+    <edge id="201725669#0" entered="156"/>
+    <edge id="305482866" entered="104"/>
+  </interval>
+  <interval id="3" begin="2700" end="3600">
+    <edge id="-1421594992#0" entered="59"/>
+    <edge id="-397705250" entered="234"/>
+    <edge id="134989584#2" entered="192"/>
+    <edge id="1421594991" entered="36"/>
+    <edge id="201725669#0" entered="153"/>
+  </interval>
+  <interval id="4" begin="3600" end="4500">
+    <edge id="-1421594992#0" entered="51"/>
+    <edge id="-397705250" entered="227"/>
+    <edge id="134989584#2" entered="184"/>
+    <edge id="1421594991" entered="39"/>
+    <edge id="201725669#0" entered="147"/>
+    <edge id="305482866" entered="108"/>
+  </interval>
+  <interval id="5" begin="4500" end="5400">
+    <edge id="-1421594992#0" entered="60"/>
+    <edge id="-397705250" entered="225"/>
+    <edge id="134989584#2" entered="172"/>
+    <edge id="1421594991" entered="34"/>
+    <edge id="201725669#0" entered="145"/>
+    <edge id="305482866" entered="106"/>
+  </interval>
+  <interval id="6" begin="5400" end="6300">
+    <edge id="-1421594992#0" entered="51"/>
+    <edge id="-397705250" entered="239"/>
+    <edge id="134989584#2" entered="201"/>
+    <edge id="1421594991" entered="29"/>
+    <edge id="201725669#0" entered="146"/>
+    <edge id="305482866" entered="111"/>
+  </interval>
+  <interval id="7" begin="6300" end="7200">
+    <edge id="-1421594992#0" entered="50"/>
+    <edge id="-397705250" entered="228"/>
+    <edge id="134989584#2" entered="189"/>
+    <edge id="1421594991" entered="40"/>
+    <edge id="201725669#0" entered="144"/>
+    <edge id="305482866" entered="125"/>
+  </interval>
+</data>

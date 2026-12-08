@@ -1,7 +1,8 @@
-"""Build the SUMO scenarios for the Luzern corridor (FD104 -> FD105 -> FD106 -> FD107).
+"""Build the SUMO scenarios: three separate Luzern intersections x three days (docs/adr/0001).
 
-Steps: net (static + actuated variants) -> detector-to-lane mapping -> day/window selection
--> real UTD19 demand via routeSampler -> ML (Webster) signal programs per 15-minute window.
+Per intersection: net from its OSM extract (static + actuated variants) -> detector-to-lane mapping.
+Then common days/windows -> real UTD19 demand via routeSampler -> per mode only the centre signal changes:
+cameras = actuated program, ml = forecast-planned programs per 15-minute window.
 Run:  uv run python simulation/build.py
 """
 import json
@@ -21,11 +22,24 @@ PROJECT = ROOT.parent
 SUMO_BIN = Path(sumo.SUMO_HOME) / 'bin'
 TOOLS = Path(sumo.SUMO_HOME) / 'tools'
 NET_DIR, SCEN_DIR = ROOT / 'net', ROOT / 'scenarios'
-OSM = PROJECT / 'TrafficTwin_SUMO' / 'Luzern_Demo' / 'osm_bbox.osm.xml.gz'
+OSM_DIR = ROOT / 'osm'  # Overpass extracts, © OpenStreetMap contributors (ODbL)
 RAW = Path(os.environ.get('TRAFFIC_TWIN_DATA_DIR', Path.home() / 'Datasets')) / 'luzern_raw.parquet'
 FORECASTS = ROOT / 'data' / 'forecasts_15m_test.parquet'
-BBOX = '8.3000,47.0465,8.3082,47.0515'  # corridor plus ~80 m margin
-FDS = ('ig11FD104', 'ig11FD105', 'ig11FD106', 'ig11FD107')
+# id -> (name, tls join distance m, demand scale). Scale rule, fixed before looking at ML results: largest
+# 0.05 step at which fixed-time (vanilla) stays under 2 % teleports on every chosen day (3 seeds).
+INTERSECTIONS = {
+    'FD106': ('Pilatusstrasse–Obergrundstrasse', 20, 0.45),
+    'FD104': ('Pilatusstrasse–Hirschmattstrasse', 20, 0.75),
+    'FD203': ('Alpenstrasse–Stadthofstrasse', 20, 0.45),
+}
+RADIUS = 200  # m of network kept around the intersection
+# Actuated control as in Swiss practice, City of Bern HB LSA BE V2.1 (Dec 2025):
+MIN_GREEN = 4      # s, vehicle minimum green (Mindestfreigabezeit P), Table 36
+GAP = 3.0          # s gap time; detector placed GAP s of travel before the stop line, Annex C Table 8.
+                   # shortcut: Bern uses 2.5 s on side roads; one value for all approaches here.
+FAILURE_LEVELS = (0.2, 0.4)  # share of the centre's detected lanes whose detector fails
+PERMANENT_CALL = 1000        # s; failed detector keeps calling (Daueranmeldung), HB LSA BE §13.8
+DAYS = ('workday1', 'workday2', 'weekend')
 TEST_START = pd.Timestamp('2015-11-07')
 WINDOW = pd.Timedelta(hours=2)
 SLOT = pd.Timedelta(minutes=15)
@@ -38,28 +52,42 @@ def run(cmd):
     subprocess.run([str(c) for c in cmd], check=True)
 
 
-def build_nets():
-    NET_DIR.mkdir(parents=True, exist_ok=True)
-    common = ['--osm-files', OSM, '--keep-edges.in-geo-boundary', BBOX,
+def detectors(fd):
+    dets = pd.read_csv(PROJECT / 'data' / 'detectors.csv')
+    return dets[dets.detid.str.split('_').str[0] == f'ig11{fd}']
+
+
+def build_nets(fd, net_dir):
+    net_dir.mkdir(parents=True, exist_ok=True)
+    dets = detectors(fd)
+    lat, lon = dets.lat.mean(), dets.long.mean()
+    dlat, dlon = RADIUS / 111320, RADIUS / (111320 * np.cos(np.radians(lat)))
+    bbox = f'{lon - dlon:.5f},{lat - dlat:.5f},{lon + dlon:.5f},{lat + dlat:.5f}'
+    common = ['--osm-files', OSM_DIR / f'{fd}.osm.xml', '--keep-edges.in-geo-boundary', bbox,
               '--keep-edges.by-vclass', 'passenger', '--remove-edges.isolated', '--geometry.remove',
               '--ramps.guess', '--junctions.join', '--tls.guess-signals', '--tls.join', '--edges.join',
+              '--tls.join-dist', INTERSECTIONS[fd][1],
               '--osm.turn-lanes', '--no-turnarounds.tls', '--output.street-names', '--no-warnings']
     for kind in ('static', 'actuated'):
-        run([SUMO_BIN / 'netconvert', *common, '--tls.default-type', kind, '-o', NET_DIR / f'{kind}.net.xml'])
-    static, actuated = (sumolib.net.readNet(NET_DIR / f'{k}.net.xml', withPrograms=True) for k in ('static', 'actuated'))
+        run([SUMO_BIN / 'netconvert', *common, '--tls.default-type', kind, '-o', net_dir / f'{kind}.net.xml'])
+    static, actuated = (sumolib.net.readNet(net_dir / f'{k}.net.xml', withPrograms=True) for k in ('static', 'actuated'))
     for tls in static.getTrafficLights():
         a = [p.state for p in actuated.getTLS(tls.getID()).getPrograms()['0'].getPhases()]
         s = [p.state for p in tls.getPrograms()['0'].getPhases()]
         assert a == s, f'{tls.getID()}: static and actuated phase structures differ'
+        # Max greens come from the fixed-time plan (HB LSA BE: maximale Freigabezeiten aus dem FZEP).
+        for pa, ps in zip(actuated.getTLS(tls.getID()).getPrograms()['0'].getPhases(), tls.getPrograms()['0'].getPhases()):
+            if pa.maxDur not in (None, -1):
+                pa.minDur = MIN_GREEN
+                pa.maxDur = max(ps.duration, MIN_GREEN)
     return actuated
 
 
-def map_detectors(net):
-    """Detector -> (lane edge for counts, TLS incoming edge for forecasts)."""
-    dets = pd.read_csv(PROJECT / 'data' / 'detectors.csv')
-    dets = dets[dets.detid.str.split('_').str[0].isin(FDS)]
+def map_detectors(net, fd):
+    """Detector -> (lane edge for counts, centre-TLS incoming edge for forecasts).
+    The centre is the signal most detectors lead to; links to neighbour signals are dropped, so only it changes."""
     rows = []
-    for d in dets.itertuples():
+    for d in detectors(fd).itertuples():
         x, y = net.convertLonLat2XY(d.long, d.lat)
         near = sorted(net.getNeighboringLanes(x, y, 12), key=lambda t: t[1])
         if not near:
@@ -75,7 +103,31 @@ def map_detectors(net):
                      'x': x, 'y': y})
     mapping = pd.DataFrame(rows)
     print(mapping.groupby('tls', dropna=False).detid.apply(list).to_string())
-    return mapping
+    center = mapping.tls.mode()[0]
+    mapping.loc[mapping.tls != center, ['tls', 'tls_edge']] = None
+    return mapping, center
+
+
+def actuation_params(failed=()):
+    return [f'    <param key="detector-gap" value="{GAP}"/>', f'    <param key="max-gap" value="{GAP}"/>'] + [
+        f'    <param key="max-gap:{lane}" value="{PERMANENT_CALL}"/>' for lane in failed]
+
+
+def failed_lanes(net, center):
+    """Nested lane sets per failure level (40 % includes the 20 % lanes), fixed by SEED."""
+    tls = net.getTLS(center)
+    lanes = sorted({a.getID() for a, _, i in tls.getConnections()})
+    order = np.random.default_rng(SEED).permutation(lanes).tolist()
+    return {level: order[:round(level * len(lanes))] for level in FAILURE_LEVELS}
+
+
+def cameras_program(net, center, failed=(), program='cameras'):
+    """The centre's actuated program; loaded on top of the static net it replaces the fixed-time plan."""
+    out = ['<additional>', f'  <tlLogic id="{center}" type="actuated" programID="{program}" offset="0">']
+    for p in net.getTLS(center).getPrograms()['0'].getPhases():
+        dur = f' minDur="{p.minDur:g}" maxDur="{p.maxDur:g}"' if p.minDur not in (None, -1) else ''
+        out.append(f'    <phase duration="{p.duration:g}" state="{p.state}"{dur}/>')
+    return '\n'.join(out + actuation_params(failed) + ['  </tlLogic>', '</additional>'])
 
 
 def load_counts(detids):
@@ -90,9 +142,8 @@ def load_counts(detids):
     return raw.pivot(index='timestamp', columns='detid', values='flow')
 
 
-def pick_days(counts, forecasts, mapping):
-    """Two workdays + one weekend day, each with its busiest fully observed 2-hour window."""
-    cal = pd.read_csv(PROJECT / 'data' / 'luzern_calendar_2015.csv', parse_dates=['date']).set_index('date')
+def day_windows(counts, forecasts, mapping):
+    """Per day, the busiest fully observed 2-hour window at the centre with >= 80 % forecast coverage."""
     tls_dets = mapping.dropna(subset=['tls']).detid
     tls_dets = [d for d in tls_dets if d in counts.columns]
     have_fc = forecasts.set_index(['timestamp', 'detid']).index
@@ -111,17 +162,23 @@ def pick_days(counts, forecasts, mapping):
             origins = pd.date_range(start, start + WINDOW, freq=SLOT, inclusive='left')
             coverage = np.mean([(o, d) in have_fc for o in origins for d in fc_dets])
             if coverage >= 0.8:
-                candidates.append({'day': day, 'start': start, 'volume': busy[start], 'forecast_coverage': coverage,
-                                   'workday': bool(cal.is_workday.get(day, 0)), 'weekend': bool(cal.is_weekend.get(day, 0))})
+                candidates.append({'day': day, 'start': start, 'volume': busy[start], 'forecast_coverage': coverage})
                 break
-    c = pd.DataFrame(candidates).sort_values('volume', ascending=False)
-    chosen = pd.concat([c[c.workday].head(2), c[c.weekend].head(1)])
-    assert len(chosen) == 3, f'Not enough complete days: {c}'
-    print(chosen.to_string())
-    return chosen
+    return pd.DataFrame(candidates).set_index('day')
 
 
-def write_demand(scen, net, counts, mapping, start, scale):
+def pick_days(windows):
+    """Two workdays + one weekend day valid at every intersection, busiest relative to each one's peak."""
+    cal = pd.read_csv(PROJECT / 'data' / 'luzern_calendar_2015.csv', parse_dates=['date']).set_index('date')
+    score = pd.concat([w.volume / w.volume.max() for w in windows.values()], axis=1).dropna().sum(axis=1)
+    score = score.sort_values(ascending=False)
+    work = [d for d in score.index if cal.is_workday.get(d, 0)][:2]
+    weekend = [d for d in score.index if cal.is_weekend.get(d, 0)][:1]
+    assert len(work) == 2 and len(weekend) == 1, f'Not enough common complete days: {score}'
+    return work + weekend
+
+
+def write_demand(scen, net_dir, counts, mapping, start, scale):
     """Edge counts per 15 min (UTD19 flow is veh/h per 3-min reading -> /20 vehicles)."""
     window = counts.loc[start:start + WINDOW - pd.Timedelta(minutes=3)]
     lines = ['<data>']
@@ -135,17 +192,17 @@ def write_demand(scen, net, counts, mapping, start, scale):
         lines.append('  </interval>')
     lines.append('</data>')
     (scen / 'counts.xml').write_text('\n'.join(lines))
-    candidates = NET_DIR / 'candidates.rou.xml'
+    candidates = net_dir / 'candidates.rou.xml'
     if not candidates.exists():
-        run([sys.executable, TOOLS / 'randomTrips.py', '-n', NET_DIR / 'actuated.net.xml', '-r', candidates,
-             '-o', NET_DIR / 'candidates.trips.xml', '-e', 20000, '-p', 1, '--fringe-factor', 20,
+        run([sys.executable, TOOLS / 'randomTrips.py', '-n', net_dir / 'actuated.net.xml', '-r', candidates,
+             '-o', net_dir / 'candidates.trips.xml', '-e', 20000, '-p', 1, '--fringe-factor', 20,
              '--min-distance', 150, '--seed', SEED, '--validate', '--remove-loops'])
     run([sys.executable, TOOLS / 'routeSampler.py', '-r', candidates, '-d', scen / 'counts.xml',
          '-o', scen / 'routes.rou.xml', '--seed', SEED, '--prefix', 'v',
          '--attributes', 'departLane="best" departSpeed="max"', '--mismatch-output', scen / 'mismatch.xml'])
 
 
-def ml_programs(net, mapping, forecasts, start, column='predicted_count_15m', noise_rng=None):
+def ml_programs(net, mapping, forecasts, start, column='predicted_count_15m', noise_rng=None, failed=()):
     """One actuated program per TLS and 15-min slot. The forecast only redistributes the cameras'
     max-green budget between phases (share of predicted critical-lane flow); total capacity is kept."""
     fc = forecasts.set_index(['timestamp', 'detid'])[column]
@@ -188,7 +245,7 @@ def ml_programs(net, mapping, forecasts, start, column='predicted_count_15m', no
                     f' minDur="{p.minDur:g}" maxDur="{p.maxDur:g}"' if p.minDur not in (None, -1) else '')
                 dur = min(p.duration, max_dur[i]) if i in max_dur else p.duration
                 out.append(f'    <phase duration="{dur:g}" state="{p.state}"{extra}/>')
-            out.append('  </tlLogic>')
+            out += actuation_params(failed) + ['  </tlLogic>']
             if k:
                 wauts.append(f'    <wautSwitch time="{k * 900}" to="ml_{k}"/>')
         wauts.append('  </WAUT>')
@@ -197,29 +254,41 @@ def ml_programs(net, mapping, forecasts, start, column='predicted_count_15m', no
 
 
 def main():
-    net = build_nets()
-    mapping = map_detectors(net)
-    mapping.to_csv(NET_DIR / 'detector_mapping.csv', index=False)
-    counts = load_counts(mapping.detid.tolist())
     forecasts = pd.read_parquet(FORECASTS)
-    forecasts = forecasts[forecasts.detid.isin(mapping.detid)]
-    days = pick_days(counts, forecasts, mapping)
-    # Rule fixed before looking at ML results: largest 0.05 step at which fixed-time (vanilla) stays
-    # under 2 % teleports on the heaviest chosen day. The OSM-guessed net jams above ~0.57.
-    scale = float(os.environ.get('DEMAND_SCALE', 0.55))
+    built = {}
+    for fd in INTERSECTIONS:
+        net_dir = NET_DIR / fd
+        net = build_nets(fd, net_dir)
+        mapping, center = map_detectors(net, fd)
+        mapping.to_csv(net_dir / 'detector_mapping.csv', index=False)
+        counts = load_counts(mapping.detid.tolist())
+        fc = forecasts[forecasts.detid.isin(mapping.detid)]
+        built[fd] = (net_dir, net, mapping, center, counts, fc, day_windows(counts, fc, mapping))
+    days = pick_days({fd: b[-1] for fd, b in built.items()})
     meta = []
-    for label, row in zip(['workday1', 'workday2', 'weekend'], days.itertuples()):
-        scen = SCEN_DIR / label
-        scen.mkdir(parents=True, exist_ok=True)
-        write_demand(scen, net, counts, mapping, row.start, scale)
-        for name, column, rng in [('ml', 'predicted_count_15m', None),
-                                  ('ml_noise', 'predicted_count_15m', np.random.default_rng(SEED)),
-                                  ('oracle', 'count_target_15m', None)]:  # oracle: diagnostic only
-            xml, log = ml_programs(net, mapping, forecasts, row.start, column, rng)
-            (scen / f'{name}.add.xml').write_text(xml)
-            log.to_csv(scen / f'{name}_plan.csv', index=False)
-        meta.append({'id': label, 'date': str(row.day.date()), 'start': str(row.start), 'scale': scale})
-    (SCEN_DIR / 'scenarios.json').write_text(json.dumps(meta, indent=2))
+    for fd, (net_dir, net, mapping, center, counts, fc, windows) in built.items():
+        name, _, scale = INTERSECTIONS[fd]
+        scale = float(os.environ.get(f'DEMAND_SCALE_{fd}', scale))
+        for label, day in zip(DAYS, days):
+            start = windows.start[day]
+            scen = SCEN_DIR / fd / label
+            scen.mkdir(parents=True, exist_ok=True)
+            write_demand(scen, net_dir, counts, mapping, start, scale)
+            (scen / 'cameras.add.xml').write_text(cameras_program(net, center))
+            runs = [('ml', 'predicted_count_15m', None, ()),
+                    ('ml_noise', 'predicted_count_15m', np.random.default_rng(SEED), ()),
+                    ('oracle', 'count_target_15m', None, ())]  # oracle: diagnostic only
+            for level, lanes in failed_lanes(net, center).items():  # same failed lanes for cameras and ml
+                tag = f'f{round(level * 100)}'
+                (scen / f'cameras_{tag}.add.xml').write_text(cameras_program(net, center, lanes, f'cameras_{tag}'))
+                runs.append((f'ml_{tag}', 'predicted_count_15m', None, lanes))
+            for mode, column, rng, lanes in runs:
+                xml, log = ml_programs(net, mapping, fc, start, column, rng, lanes)
+                (scen / f'{mode}.add.xml').write_text(xml)
+                log.to_csv(scen / f'{mode}_plan.csv', index=False)
+            meta.append({'id': f'{fd}/{label}', 'intersection': fd, 'name': name, 'center': center, 'day': label,
+                         'date': str(day.date()), 'start': str(start), 'scale': scale})
+    (SCEN_DIR / 'scenarios.json').write_text(json.dumps(meta, indent=2, ensure_ascii=False))
 
 
 if __name__ == '__main__':

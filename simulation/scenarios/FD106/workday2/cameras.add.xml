@@ -1,0 +1,16 @@
+<additional>
+  <tlLogic id="joinedS_4597056710_4597056711_cluster_1026917743_1111363186_1483240208_1483240209_#4more" type="actuated" programID="cameras" offset="0">
+    <phase duration="22" state="GGGGGGGGGGGGgGGGrrrrrrrrr" minDur="4" maxDur="22"/>
+    <phase duration="3" state="yyyyyyyyyyyyyyyyrrrrrrrrr"/>
+    <phase duration="1" state="rrrrrrrrrrrrrrrrrrrrrrrrr"/>
+    <phase duration="24" state="rrrGGrrrGGrrrrrrrrGGGgGGg" minDur="4" maxDur="24"/>
+    <phase duration="3" state="rrryyrrryyrrrrrrrryyyyyyg"/>
+    <phase duration="6" state="rrrrrrrrrrrrrrrrrrrrrrrrG" minDur="4" maxDur="6"/>
+    <phase duration="3" state="rrrrrrrrrrrrrrrrrrrrrrrry"/>
+    <phase duration="24" state="GGGGGrrrGGrrrrGGGGGGrrrrr" minDur="4" maxDur="24"/>
+    <phase duration="3" state="yyyyyrrryyrrrryyyyyyrrrrr"/>
+    <phase duration="1" state="rrrrrrrrrrrrrrrrrrrrrrrrr"/>
+    <param key="detector-gap" value="3.0"/>
+    <param key="max-gap" value="3.0"/>
+  </tlLogic>
+</additional>

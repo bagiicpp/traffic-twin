@@ -1,20 +1,92 @@
 [
   {
-    "id": "workday1",
-    "date": "2015-12-18",
-    "start": "2015-12-18 15:45:00",
-    "scale": 0.55
+    "id": "FD106/workday1",
+    "intersection": "FD106",
+    "name": "Pilatusstrasse–Obergrundstrasse",
+    "center": "joinedS_4597056710_4597056711_cluster_1026917743_1111363186_1483240208_1483240209_#4more",
+    "day": "workday1",
+    "date": "2015-12-17",
+    "start": "2015-12-17 16:00:00",
+    "scale": 0.45
   },
   {
-    "id": "workday2",
-    "date": "2015-12-23",
-    "start": "2015-12-23 15:45:00",
-    "scale": 0.55
+    "id": "FD106/workday2",
+    "intersection": "FD106",
+    "name": "Pilatusstrasse–Obergrundstrasse",
+    "center": "joinedS_4597056710_4597056711_cluster_1026917743_1111363186_1483240208_1483240209_#4more",
+    "day": "workday2",
+    "date": "2015-12-10",
+    "start": "2015-12-10 16:15:00",
+    "scale": 0.45
   },
   {
-    "id": "weekend",
+    "id": "FD106/weekend",
+    "intersection": "FD106",
+    "name": "Pilatusstrasse–Obergrundstrasse",
+    "center": "joinedS_4597056710_4597056711_cluster_1026917743_1111363186_1483240208_1483240209_#4more",
+    "day": "weekend",
+    "date": "2015-12-12",
+    "start": "2015-12-12 13:45:00",
+    "scale": 0.45
+  },
+  {
+    "id": "FD104/workday1",
+    "intersection": "FD104",
+    "name": "Pilatusstrasse–Hirschmattstrasse",
+    "center": "cluster_1130763233_11885706955_1939957744_1939957753_#4more",
+    "day": "workday1",
+    "date": "2015-12-17",
+    "start": "2015-12-17 17:00:00",
+    "scale": 0.75
+  },
+  {
+    "id": "FD104/workday2",
+    "intersection": "FD104",
+    "name": "Pilatusstrasse–Hirschmattstrasse",
+    "center": "cluster_1130763233_11885706955_1939957744_1939957753_#4more",
+    "day": "workday2",
+    "date": "2015-12-10",
+    "start": "2015-12-10 16:15:00",
+    "scale": 0.75
+  },
+  {
+    "id": "FD104/weekend",
+    "intersection": "FD104",
+    "name": "Pilatusstrasse–Hirschmattstrasse",
+    "center": "cluster_1130763233_11885706955_1939957744_1939957753_#4more",
+    "day": "weekend",
     "date": "2015-12-12",
     "start": "2015-12-12 15:00:00",
-    "scale": 0.55
+    "scale": 0.75
+  },
+  {
+    "id": "FD203/workday1",
+    "intersection": "FD203",
+    "name": "Alpenstrasse–Stadthofstrasse",
+    "center": "cluster_13052266918_13052266919_1573054233_1573054246_#1more",
+    "day": "workday1",
+    "date": "2015-12-17",
+    "start": "2015-12-17 17:15:00",
+    "scale": 0.45
+  },
+  {
+    "id": "FD203/workday2",
+    "intersection": "FD203",
+    "name": "Alpenstrasse–Stadthofstrasse",
+    "center": "cluster_13052266918_13052266919_1573054233_1573054246_#1more",
+    "day": "workday2",
+    "date": "2015-12-10",
+    "start": "2015-12-10 16:30:00",
+    "scale": 0.45
+  },
+  {
+    "id": "FD203/weekend",
+    "intersection": "FD203",
+    "name": "Alpenstrasse–Stadthofstrasse",
+    "center": "cluster_13052266918_13052266919_1573054233_1573054246_#1more",
+    "day": "weekend",
+    "date": "2015-12-12",
+    "start": "2015-12-12 13:15:00",
+    "scale": 0.45
   }
 ]

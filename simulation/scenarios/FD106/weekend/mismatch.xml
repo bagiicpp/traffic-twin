@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-08 21:00:43.910742 by Eclipse SUMO routeSampler.py v1.29.0
+<configuration>
+    <route-files value="/home/bagii/Programiranje/ml/traffic-twin/simulation/net/FD106/candidates.rou.xml"/>
+    <edgedata-files value="/home/bagii/Programiranje/ml/traffic-twin/simulation/scenarios/FD106/weekend/counts.xml"/>
+    <output-file value="/home/bagii/Programiranje/ml/traffic-twin/simulation/scenarios/FD106/weekend/routes.rou.xml"/>
+    <mismatch-output value="/home/bagii/Programiranje/ml/traffic-twin/simulation/scenarios/FD106/weekend/mismatch.xml"/>
+    <prefix value="v"/>
+    <attributes value="departLane=&quot;best&quot; departSpeed=&quot;max&quot;"/>
+</configuration>
+-->
+
+<data>
+    <interval id="deficit" begin="0.0" end="900.0">
+        <edge id="-1421594992#0" measuredCount="45" deficit="0" GEH="0.00"/>
+        <edge id="-397705250" measuredCount="196" deficit="0" GEH="0.00"/>
+        <edge id="134989584#2" measuredCount="181" deficit="0" GEH="0.00"/>
+        <edge id="1421594991" measuredCount="45" deficit="0" GEH="0.00"/>
+        <edge id="201725669#0" measuredCount="138" deficit="0" GEH="0.00"/>
+    </interval>
+    <interval id="deficit" begin="900.0" end="1800.0">
+        <edge id="-1421594992#0" measuredCount="40" deficit="0" GEH="0.00"/>
+        <edge id="-397705250" measuredCount="187" deficit="0" GEH="0.00"/>
+        <edge id="134989584#2" measuredCount="187" deficit="0" GEH="0.00"/>
+        <edge id="1421594991" measuredCount="43" deficit="0" GEH="0.00"/>
+        <edge id="201725669#0" measuredCount="130" deficit="0" GEH="0.00"/>
+    </interval>
+    <interval id="deficit" begin="1800.0" end="2700.0">
+        <edge id="-1421594992#0" measuredCount="43" deficit="0" GEH="0.00"/>
+        <edge id="-397705250" measuredCount="198" deficit="0" GEH="0.00"/>
+        <edge id="134989584#2" measuredCount="181" deficit="0" GEH="0.00"/>
+        <edge id="1421594991" measuredCount="40" deficit="0" GEH="0.00"/>
+        <edge id="201725669#0" measuredCount="138" deficit="0" GEH="0.00"/>
+        <edge id="305482866" measuredCount="139" deficit="0" GEH="0.00"/>
+    </interval>
+    <interval id="deficit" begin="2700.0" end="3600.0">
+        <edge id="-1421594992#0" measuredCount="57" deficit="0" GEH="0.00"/>
+        <edge id="-397705250" measuredCount="185" deficit="0" GEH="0.00"/>
+        <edge id="134989584#2" measuredCount="187" deficit="0" GEH="0.00"/>
+        <edge id="1421594991" measuredCount="34" deficit="0" GEH="0.00"/>
+        <edge id="201725669#0" measuredCount="144" deficit="0" GEH="0.00"/>
+    </interval>
+    <interval id="deficit" begin="3600.0" end="4500.0">
+        <edge id="-1421594992#0" measuredCount="55" deficit="0" GEH="0.00"/>
+        <edge id="-397705250" measuredCount="184" deficit="0" GEH="0.00"/>
+        <edge id="134989584#2" measuredCount="168" deficit="0" GEH="0.00"/>
+        <edge id="1421594991" measuredCount="40" deficit="0" GEH="0.00"/>
+        <edge id="201725669#0" measuredCount="142" deficit="0" GEH="0.00"/>
+        <edge id="305482866" measuredCount="112" deficit="0" GEH="0.00"/>
+    </interval>
+    <interval id="deficit" begin="4500.0" end="5400.0">
+        <edge id="-1421594992#0" measuredCount="49" deficit="0" GEH="0.00"/>
+        <edge id="-397705250" measuredCount="190" deficit="0" GEH="0.00"/>
+        <edge id="134989584#2" measuredCount="184" deficit="0" GEH="0.00"/>
+        <edge id="201725669#0" measuredCount="163" deficit="0" GEH="0.00"/>
+        <edge id="305482866" measuredCount="121" deficit="0" GEH="0.00"/>
+    </interval>
+    <interval id="deficit" begin="5400.0" end="6300.0">
+        <edge id="-1421594992#0" measuredCount="57" deficit="0" GEH="0.00"/>
+        <edge id="-397705250" measuredCount="187" deficit="0" GEH="0.00"/>
+        <edge id="134989584#2" measuredCount="166" deficit="0" GEH="0.00"/>
+        <edge id="1421594991" measuredCount="33" deficit="0" GEH="0.00"/>
+        <edge id="305482866" measuredCount="139" deficit="0" GEH="0.00"/>
+    </interval>
+    <interval id="deficit" begin="6300.0" end="7200.0">
+        <edge id="-1421594992#0" measuredCount="61" deficit="0" GEH="0.00"/>
+        <edge id="-397705250" measuredCount="185" deficit="0" GEH="0.00"/>
+        <edge id="134989584#2" measuredCount="178" deficit="0" GEH="0.00"/>
+        <edge id="201725669#0" measuredCount="150" deficit="0" GEH="0.00"/>
+        <edge id="305482866" measuredCount="128" deficit="0" GEH="0.00"/>
+    </interval>
+</data>

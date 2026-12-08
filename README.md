@@ -133,16 +133,27 @@ Continue planning **TrafficTwin** rather than restarting brainstorming. Favor de
 
 ## 9. Simulation demo (SUMO)
 
-A side-by-side replay of one Luzern corridor (signals FD104 → FD105 → FD106 → FD107, Pilatusstrasse/Obergrundstrasse) under three signal policies fed with the same real UTD19 traffic:
+Three separate Luzern intersections, each with ~200 m of surrounding network, replayed on the same three days (2 workdays + 1 weekend day) under three signal modes fed with the same real UTD19 traffic (see `docs/adr/0001-isolated-intersections.md`, terms in `GLOSSARY.md`):
 
-| Policy | SUMO setup |
+| Intersection | Character | Demand scale |
+|---|---|---|
+| FD106 Pilatusstrasse–Obergrundstrasse | large crossing of two main roads, 8 approaches | 0.45 |
+| FD104 Pilatusstrasse–Hirschmattstrasse | ordinary four-arm crossing | 0.75 |
+| FD203 Alpenstrasse–Stadthofstrasse | small two-approach junction near the lake | 0.45 |
+
+Only the centre signal changes between modes; neighbouring signals stay fixed-time:
+
+| Mode | SUMO setup |
 |---|---|
-| Brez kamer (vanilla) | fixed-time programs (`net/static.net.xml`) |
-| S kamerami (cameras) | actuated programs (`net/actuated.net.xml`) |
-| Kamere + model (ml) | actuated; every 15 min the notebook-07 §6.5 forecasts redistribute the cameras' max-green budget between phases |
-| Kamere + model s šumom | as above, forecasts with ±30 % noise (results table only) |
+| Brez kamer (vanilla) | fixed-time program (`net/<FD>/static.net.xml`) |
+| S kamerami (cameras) | centre gets its actuated program (`cameras.add.xml`) |
+| Kamere + model (ml) | actuated; every 15 min the notebook-07 §6.5 forecasts redistribute the max-green budget between phases |
+| Kamere + model s šumom / oracle | forecasts with ±30 % noise / measured counts (results table only) |
+| … 20 % / 40 % okvarjenih detektorjev | cameras and ml with that share of the centre's lane detectors failed as permanent calls, same lanes in both (results table only) |
 
-Assumptions to state when presenting: turning movements are estimated (`routeSampler`), real Luzern signal plans are not public (SUMO guesses them from OSM), and demand is scaled to 0.55 of the measured counts (largest 0.05 step at which fixed-time stays under 2 % teleports on the heaviest day; the simulated network jams above ~0.57).
+Actuated parameters follow the City of Bern signal handbook ([HB LSA BE V2.1](https://www.bern.ch/themen/planen-und-bauen/bern-baut/arbeitshilfen/handbuch-lichtsignalanlagen), Dec 2025): minimum green 4 s (Table 36), gap time 3.0 s with the detector 3.0 s of travel before the stop line (Annex C, Table 8), maximum greens taken from the fixed-time plan, failed detectors as permanent calls (§13.8). Not modelled: red-amber, intergreen matrices per VSS 40838, buses, pedestrians, coordination.
+
+Assumptions to state when presenting: turning movements are estimated (`routeSampler`), real Luzern signal plans are not public (SUMO guesses them from OSM), and demand is scaled per intersection (largest 0.05 step at which fixed-time stays under 2 % teleports on every chosen day, 3 seeds). Other candidates (FD100 Bahnhofplatz, FD116, FD202, FD111, FD109, FD211) gridlock on the OSM-guessed network even at 30–45 % demand; FD117, FD110, FD115 have no forecasts at their centre signal. Maps: `simulation/osm/`, © OpenStreetMap contributors (ODbL).
 
 **Run (Linux/NixOS):**
 
@@ -152,10 +163,10 @@ uv sync
 uv run jupyter nbconvert --to notebook --execute notebooks/07_feature_model_comparison.ipynb --output /tmp/07.ipynb  # writes simulation/data/forecasts_15m_test.parquet
 cd simulation
 uv run python build.py   # net, detector mapping, day selection, demand, ML signal programs
-uv run python run.py     # 3 days × 4 policies, exports simulation/web/data
+uv run python run.py     # 3 intersections × 3 days × 5 modes, exports simulation/web/data
 cd web && python -m http.server 8000   # open http://localhost:8000
 ```
 
 **Run (Windows):** same commands without `nix develop`, in PowerShell from the project folder (`uv sync` installs SUMO through the `eclipse-sumo` package). The raw UTD19 file is read from `%USERPROFILE%\Datasets\luzern_raw.parquet` or `TRAFFIC_TWIN_DATA_DIR`.
 
-Tune demand with `DEMAND_SCALE=0.5 uv run python build.py`.
+Override one intersection's demand with e.g. `DEMAND_SCALE_FD106=0.4 uv run python build.py`. The player's 1000× speed replays a whole day in about 10 s.

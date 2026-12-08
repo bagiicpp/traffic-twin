@@ -1,0 +1,124 @@
+<additional>
+  <tlLogic id="joinedS_4597056710_4597056711_cluster_1026917743_1111363186_1483240208_1483240209_#4more" type="actuated" programID="ml_0" offset="0">
+    <phase duration="22" state="GGGGGGGGGGGGgGGGrrrrrrrrr" minDur="4" maxDur="24"/>
+    <phase duration="3" state="yyyyyyyyyyyyyyyyrrrrrrrrr"/>
+    <phase duration="1" state="rrrrrrrrrrrrrrrrrrrrrrrrr"/>
+    <phase duration="21" state="rrrGGrrrGGrrrrrrrrGGGgGGg" minDur="4" maxDur="21"/>
+    <phase duration="3" state="rrryyrrryyrrrrrrrryyyyyyg"/>
+    <phase duration="6" state="rrrrrrrrrrrrrrrrrrrrrrrrG" minDur="4" maxDur="6"/>
+    <phase duration="3" state="rrrrrrrrrrrrrrrrrrrrrrrry"/>
+    <phase duration="24" state="GGGGGrrrGGrrrrGGGGGGrrrrr" minDur="4" maxDur="24"/>
+    <phase duration="3" state="yyyyyrrryyrrrryyyyyyrrrrr"/>
+    <phase duration="1" state="rrrrrrrrrrrrrrrrrrrrrrrrr"/>
+    <param key="detector-gap" value="3.0"/>
+    <param key="max-gap" value="3.0"/>
+  </tlLogic>
+  <tlLogic id="joinedS_4597056710_4597056711_cluster_1026917743_1111363186_1483240208_1483240209_#4more" type="actuated" programID="ml_1" offset="0">
+    <phase duration="22" state="GGGGGGGGGGGGgGGGrrrrrrrrr" minDur="4" maxDur="23"/>
+    <phase duration="3" state="yyyyyyyyyyyyyyyyrrrrrrrrr"/>
+    <phase duration="1" state="rrrrrrrrrrrrrrrrrrrrrrrrr"/>
+    <phase duration="23" state="rrrGGrrrGGrrrrrrrrGGGgGGg" minDur="4" maxDur="23"/>
+    <phase duration="3" state="rrryyrrryyrrrrrrrryyyyyyg"/>
+    <phase duration="6" state="rrrrrrrrrrrrrrrrrrrrrrrrG" minDur="4" maxDur="6"/>
+    <phase duration="3" state="rrrrrrrrrrrrrrrrrrrrrrrry"/>
+    <phase duration="23" state="GGGGGrrrGGrrrrGGGGGGrrrrr" minDur="4" maxDur="23"/>
+    <phase duration="3" state="yyyyyrrryyrrrryyyyyyrrrrr"/>
+    <phase duration="1" state="rrrrrrrrrrrrrrrrrrrrrrrrr"/>
+    <param key="detector-gap" value="3.0"/>
+    <param key="max-gap" value="3.0"/>
+  </tlLogic>
+  <tlLogic id="joinedS_4597056710_4597056711_cluster_1026917743_1111363186_1483240208_1483240209_#4more" type="actuated" programID="ml_2" offset="0">
+    <phase duration="22" state="GGGGGGGGGGGGgGGGrrrrrrrrr" minDur="4" maxDur="24"/>
+    <phase duration="3" state="yyyyyyyyyyyyyyyyrrrrrrrrr"/>
+    <phase duration="1" state="rrrrrrrrrrrrrrrrrrrrrrrrr"/>
+    <phase duration="22" state="rrrGGrrrGGrrrrrrrrGGGgGGg" minDur="4" maxDur="22"/>
+    <phase duration="3" state="rrryyrrryyrrrrrrrryyyyyyg"/>
+    <phase duration="6" state="rrrrrrrrrrrrrrrrrrrrrrrrG" minDur="4" maxDur="6"/>
+    <phase duration="3" state="rrrrrrrrrrrrrrrrrrrrrrrry"/>
+    <phase duration="24" state="GGGGGrrrGGrrrrGGGGGGrrrrr" minDur="4" maxDur="24"/>
+    <phase duration="3" state="yyyyyrrryyrrrryyyyyyrrrrr"/>
+    <phase duration="1" state="rrrrrrrrrrrrrrrrrrrrrrrrr"/>
+    <param key="detector-gap" value="3.0"/>
+    <param key="max-gap" value="3.0"/>
+  </tlLogic>
+  <tlLogic id="joinedS_4597056710_4597056711_cluster_1026917743_1111363186_1483240208_1483240209_#4more" type="actuated" programID="ml_3" offset="0">
+    <phase duration="22" state="GGGGGGGGGGGGgGGGrrrrrrrrr" minDur="4" maxDur="25"/>
+    <phase duration="3" state="yyyyyyyyyyyyyyyyrrrrrrrrr"/>
+    <phase duration="1" state="rrrrrrrrrrrrrrrrrrrrrrrrr"/>
+    <phase duration="20" state="rrrGGrrrGGrrrrrrrrGGGgGGg" minDur="4" maxDur="20"/>
+    <phase duration="3" state="rrryyrrryyrrrrrrrryyyyyyg"/>
+    <phase duration="6" state="rrrrrrrrrrrrrrrrrrrrrrrrG" minDur="4" maxDur="6"/>
+    <phase duration="3" state="rrrrrrrrrrrrrrrrrrrrrrrry"/>
+    <phase duration="24" state="GGGGGrrrGGrrrrGGGGGGrrrrr" minDur="4" maxDur="25"/>
+    <phase duration="3" state="yyyyyrrryyrrrryyyyyyrrrrr"/>
+    <phase duration="1" state="rrrrrrrrrrrrrrrrrrrrrrrrr"/>
+    <param key="detector-gap" value="3.0"/>
+    <param key="max-gap" value="3.0"/>
+  </tlLogic>
+  <tlLogic id="joinedS_4597056710_4597056711_cluster_1026917743_1111363186_1483240208_1483240209_#4more" type="actuated" programID="ml_4" offset="0">
+    <phase duration="22" state="GGGGGGGGGGGGgGGGrrrrrrrrr" minDur="4" maxDur="24"/>
+    <phase duration="3" state="yyyyyyyyyyyyyyyyrrrrrrrrr"/>
+    <phase duration="1" state="rrrrrrrrrrrrrrrrrrrrrrrrr"/>
+    <phase duration="21" state="rrrGGrrrGGrrrrrrrrGGGgGGg" minDur="4" maxDur="21"/>
+    <phase duration="3" state="rrryyrrryyrrrrrrrryyyyyyg"/>
+    <phase duration="6" state="rrrrrrrrrrrrrrrrrrrrrrrrG" minDur="4" maxDur="6"/>
+    <phase duration="3" state="rrrrrrrrrrrrrrrrrrrrrrrry"/>
+    <phase duration="24" state="GGGGGrrrGGrrrrGGGGGGrrrrr" minDur="4" maxDur="24"/>
+    <phase duration="3" state="yyyyyrrryyrrrryyyyyyrrrrr"/>
+    <phase duration="1" state="rrrrrrrrrrrrrrrrrrrrrrrrr"/>
+    <param key="detector-gap" value="3.0"/>
+    <param key="max-gap" value="3.0"/>
+  </tlLogic>
+  <tlLogic id="joinedS_4597056710_4597056711_cluster_1026917743_1111363186_1483240208_1483240209_#4more" type="actuated" programID="ml_5" offset="0">
+    <phase duration="22" state="GGGGGGGGGGGGgGGGrrrrrrrrr" minDur="4" maxDur="25"/>
+    <phase duration="3" state="yyyyyyyyyyyyyyyyrrrrrrrrr"/>
+    <phase duration="1" state="rrrrrrrrrrrrrrrrrrrrrrrrr"/>
+    <phase duration="21" state="rrrGGrrrGGrrrrrrrrGGGgGGg" minDur="4" maxDur="21"/>
+    <phase duration="3" state="rrryyrrryyrrrrrrrryyyyyyg"/>
+    <phase duration="6" state="rrrrrrrrrrrrrrrrrrrrrrrrG" minDur="4" maxDur="6"/>
+    <phase duration="3" state="rrrrrrrrrrrrrrrrrrrrrrrry"/>
+    <phase duration="24" state="GGGGGrrrGGrrrrGGGGGGrrrrr" minDur="4" maxDur="25"/>
+    <phase duration="3" state="yyyyyrrryyrrrryyyyyyrrrrr"/>
+    <phase duration="1" state="rrrrrrrrrrrrrrrrrrrrrrrrr"/>
+    <param key="detector-gap" value="3.0"/>
+    <param key="max-gap" value="3.0"/>
+  </tlLogic>
+  <tlLogic id="joinedS_4597056710_4597056711_cluster_1026917743_1111363186_1483240208_1483240209_#4more" type="actuated" programID="ml_6" offset="0">
+    <phase duration="22" state="GGGGGGGGGGGGgGGGrrrrrrrrr" minDur="4" maxDur="25"/>
+    <phase duration="3" state="yyyyyyyyyyyyyyyyrrrrrrrrr"/>
+    <phase duration="1" state="rrrrrrrrrrrrrrrrrrrrrrrrr"/>
+    <phase duration="20" state="rrrGGrrrGGrrrrrrrrGGGgGGg" minDur="4" maxDur="20"/>
+    <phase duration="3" state="rrryyrrryyrrrrrrrryyyyyyg"/>
+    <phase duration="6" state="rrrrrrrrrrrrrrrrrrrrrrrrG" minDur="4" maxDur="6"/>
+    <phase duration="3" state="rrrrrrrrrrrrrrrrrrrrrrrry"/>
+    <phase duration="24" state="GGGGGrrrGGrrrrGGGGGGrrrrr" minDur="4" maxDur="25"/>
+    <phase duration="3" state="yyyyyrrryyrrrryyyyyyrrrrr"/>
+    <phase duration="1" state="rrrrrrrrrrrrrrrrrrrrrrrrr"/>
+    <param key="detector-gap" value="3.0"/>
+    <param key="max-gap" value="3.0"/>
+  </tlLogic>
+  <tlLogic id="joinedS_4597056710_4597056711_cluster_1026917743_1111363186_1483240208_1483240209_#4more" type="actuated" programID="ml_7" offset="0">
+    <phase duration="22" state="GGGGGGGGGGGGgGGGrrrrrrrrr" minDur="4" maxDur="25"/>
+    <phase duration="3" state="yyyyyyyyyyyyyyyyrrrrrrrrr"/>
+    <phase duration="1" state="rrrrrrrrrrrrrrrrrrrrrrrrr"/>
+    <phase duration="20" state="rrrGGrrrGGrrrrrrrrGGGgGGg" minDur="4" maxDur="20"/>
+    <phase duration="3" state="rrryyrrryyrrrrrrrryyyyyyg"/>
+    <phase duration="6" state="rrrrrrrrrrrrrrrrrrrrrrrrG" minDur="4" maxDur="6"/>
+    <phase duration="3" state="rrrrrrrrrrrrrrrrrrrrrrrry"/>
+    <phase duration="24" state="GGGGGrrrGGrrrrGGGGGGrrrrr" minDur="4" maxDur="25"/>
+    <phase duration="3" state="yyyyyrrryyrrrryyyyyyrrrrr"/>
+    <phase duration="1" state="rrrrrrrrrrrrrrrrrrrrrrrrr"/>
+    <param key="detector-gap" value="3.0"/>
+    <param key="max-gap" value="3.0"/>
+  </tlLogic>
+  <WAUT id="w_joinedS_4597056710_4597056711_cluster_1026917743_1111363186_1483240208_1483240209_#4more" refTime="0" startProg="ml_0">
+    <wautSwitch time="900" to="ml_1"/>
+    <wautSwitch time="1800" to="ml_2"/>
+    <wautSwitch time="2700" to="ml_3"/>
+    <wautSwitch time="3600" to="ml_4"/>
+    <wautSwitch time="4500" to="ml_5"/>
+    <wautSwitch time="5400" to="ml_6"/>
+    <wautSwitch time="6300" to="ml_7"/>
+  </WAUT>
+  <wautJunction wautID="w_joinedS_4597056710_4597056711_cluster_1026917743_1111363186_1483240208_1483240209_#4more" junctionID="joinedS_4597056710_4597056711_cluster_1026917743_1111363186_1483240208_1483240209_#4more"/>
+</additional>

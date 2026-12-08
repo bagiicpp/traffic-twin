@@ -1,0 +1,116 @@
+<additional>
+  <tlLogic id="cluster_1130763233_11885706955_1939957744_1939957753_#4more" type="actuated" programID="ml_0" offset="0">
+    <phase duration="22" state="GgGgrrrGGGgrrr" minDur="4" maxDur="22"/>
+    <phase duration="3" state="yyygrrryyygrrr"/>
+    <phase duration="6" state="rrrGrrrrrrGrrr" minDur="4" maxDur="22"/>
+    <phase duration="3" state="rrryrrrrrryrrr"/>
+    <phase duration="1" state="rrrrrrrrrrrrrr"/>
+    <phase duration="36" state="rrrrGGgrrrrGGg" minDur="4" maxDur="36"/>
+    <phase duration="3" state="rrrryyyrrrryyy"/>
+    <phase duration="1" state="rrrrrrrrrrrrrr"/>
+    <param key="detector-gap" value="3.0"/>
+    <param key="max-gap" value="3.0"/>
+    <param key="max-gap:120517467#0_1" value="1000"/>
+  </tlLogic>
+  <tlLogic id="cluster_1130763233_11885706955_1939957744_1939957753_#4more" type="actuated" programID="ml_1" offset="0">
+    <phase duration="22" state="GgGgrrrGGGgrrr" minDur="4" maxDur="22"/>
+    <phase duration="3" state="yyygrrryyygrrr"/>
+    <phase duration="6" state="rrrGrrrrrrGrrr" minDur="4" maxDur="22"/>
+    <phase duration="3" state="rrryrrrrrryrrr"/>
+    <phase duration="1" state="rrrrrrrrrrrrrr"/>
+    <phase duration="36" state="rrrrGGgrrrrGGg" minDur="4" maxDur="36"/>
+    <phase duration="3" state="rrrryyyrrrryyy"/>
+    <phase duration="1" state="rrrrrrrrrrrrrr"/>
+    <param key="detector-gap" value="3.0"/>
+    <param key="max-gap" value="3.0"/>
+    <param key="max-gap:120517467#0_1" value="1000"/>
+  </tlLogic>
+  <tlLogic id="cluster_1130763233_11885706955_1939957744_1939957753_#4more" type="actuated" programID="ml_2" offset="0">
+    <phase duration="22" state="GgGgrrrGGGgrrr" minDur="4" maxDur="22"/>
+    <phase duration="3" state="yyygrrryyygrrr"/>
+    <phase duration="6" state="rrrGrrrrrrGrrr" minDur="4" maxDur="22"/>
+    <phase duration="3" state="rrryrrrrrryrrr"/>
+    <phase duration="1" state="rrrrrrrrrrrrrr"/>
+    <phase duration="36" state="rrrrGGgrrrrGGg" minDur="4" maxDur="36"/>
+    <phase duration="3" state="rrrryyyrrrryyy"/>
+    <phase duration="1" state="rrrrrrrrrrrrrr"/>
+    <param key="detector-gap" value="3.0"/>
+    <param key="max-gap" value="3.0"/>
+    <param key="max-gap:120517467#0_1" value="1000"/>
+  </tlLogic>
+  <tlLogic id="cluster_1130763233_11885706955_1939957744_1939957753_#4more" type="actuated" programID="ml_3" offset="0">
+    <phase duration="22" state="GgGgrrrGGGgrrr" minDur="4" maxDur="22"/>
+    <phase duration="3" state="yyygrrryyygrrr"/>
+    <phase duration="6" state="rrrGrrrrrrGrrr" minDur="4" maxDur="22"/>
+    <phase duration="3" state="rrryrrrrrryrrr"/>
+    <phase duration="1" state="rrrrrrrrrrrrrr"/>
+    <phase duration="36" state="rrrrGGgrrrrGGg" minDur="4" maxDur="36"/>
+    <phase duration="3" state="rrrryyyrrrryyy"/>
+    <phase duration="1" state="rrrrrrrrrrrrrr"/>
+    <param key="detector-gap" value="3.0"/>
+    <param key="max-gap" value="3.0"/>
+    <param key="max-gap:120517467#0_1" value="1000"/>
+  </tlLogic>
+  <tlLogic id="cluster_1130763233_11885706955_1939957744_1939957753_#4more" type="actuated" programID="ml_4" offset="0">
+    <phase duration="22" state="GgGgrrrGGGgrrr" minDur="4" maxDur="22"/>
+    <phase duration="3" state="yyygrrryyygrrr"/>
+    <phase duration="6" state="rrrGrrrrrrGrrr" minDur="4" maxDur="22"/>
+    <phase duration="3" state="rrryrrrrrryrrr"/>
+    <phase duration="1" state="rrrrrrrrrrrrrr"/>
+    <phase duration="36" state="rrrrGGgrrrrGGg" minDur="4" maxDur="36"/>
+    <phase duration="3" state="rrrryyyrrrryyy"/>
+    <phase duration="1" state="rrrrrrrrrrrrrr"/>
+    <param key="detector-gap" value="3.0"/>
+    <param key="max-gap" value="3.0"/>
+    <param key="max-gap:120517467#0_1" value="1000"/>
+  </tlLogic>
+  <tlLogic id="cluster_1130763233_11885706955_1939957744_1939957753_#4more" type="actuated" programID="ml_5" offset="0">
+    <phase duration="22" state="GgGgrrrGGGgrrr" minDur="4" maxDur="22"/>
+    <phase duration="3" state="yyygrrryyygrrr"/>
+    <phase duration="6" state="rrrGrrrrrrGrrr" minDur="4" maxDur="22"/>
+    <phase duration="3" state="rrryrrrrrryrrr"/>
+    <phase duration="1" state="rrrrrrrrrrrrrr"/>
+    <phase duration="36" state="rrrrGGgrrrrGGg" minDur="4" maxDur="36"/>
+    <phase duration="3" state="rrrryyyrrrryyy"/>
+    <phase duration="1" state="rrrrrrrrrrrrrr"/>
+    <param key="detector-gap" value="3.0"/>
+    <param key="max-gap" value="3.0"/>
+    <param key="max-gap:120517467#0_1" value="1000"/>
+  </tlLogic>
+  <tlLogic id="cluster_1130763233_11885706955_1939957744_1939957753_#4more" type="actuated" programID="ml_6" offset="0">
+    <phase duration="22" state="GgGgrrrGGGgrrr" minDur="4" maxDur="22"/>
+    <phase duration="3" state="yyygrrryyygrrr"/>
+    <phase duration="6" state="rrrGrrrrrrGrrr" minDur="4" maxDur="22"/>
+    <phase duration="3" state="rrryrrrrrryrrr"/>
+    <phase duration="1" state="rrrrrrrrrrrrrr"/>
+    <phase duration="36" state="rrrrGGgrrrrGGg" minDur="4" maxDur="36"/>
+    <phase duration="3" state="rrrryyyrrrryyy"/>
+    <phase duration="1" state="rrrrrrrrrrrrrr"/>
+    <param key="detector-gap" value="3.0"/>
+    <param key="max-gap" value="3.0"/>
+    <param key="max-gap:120517467#0_1" value="1000"/>
+  </tlLogic>
+  <tlLogic id="cluster_1130763233_11885706955_1939957744_1939957753_#4more" type="actuated" programID="ml_7" offset="0">
+    <phase duration="22" state="GgGgrrrGGGgrrr" minDur="4" maxDur="22"/>
+    <phase duration="3" state="yyygrrryyygrrr"/>
+    <phase duration="6" state="rrrGrrrrrrGrrr" minDur="4" maxDur="22"/>
+    <phase duration="3" state="rrryrrrrrryrrr"/>
+    <phase duration="1" state="rrrrrrrrrrrrrr"/>
+    <phase duration="36" state="rrrrGGgrrrrGGg" minDur="4" maxDur="36"/>
+    <phase duration="3" state="rrrryyyrrrryyy"/>
+    <phase duration="1" state="rrrrrrrrrrrrrr"/>
+    <param key="detector-gap" value="3.0"/>
+    <param key="max-gap" value="3.0"/>
+    <param key="max-gap:120517467#0_1" value="1000"/>
+  </tlLogic>
+  <WAUT id="w_cluster_1130763233_11885706955_1939957744_1939957753_#4more" refTime="0" startProg="ml_0">
+    <wautSwitch time="900" to="ml_1"/>
+    <wautSwitch time="1800" to="ml_2"/>
+    <wautSwitch time="2700" to="ml_3"/>
+    <wautSwitch time="3600" to="ml_4"/>
+    <wautSwitch time="4500" to="ml_5"/>
+    <wautSwitch time="5400" to="ml_6"/>
+    <wautSwitch time="6300" to="ml_7"/>
+  </WAUT>
+  <wautJunction wautID="w_cluster_1130763233_11885706955_1939957744_1939957753_#4more" junctionID="cluster_1130763233_11885706955_1939957744_1939957753_#4more"/>
+</additional>

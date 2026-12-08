@@ -1,0 +1,12 @@
+<additional>
+  <tlLogic id="cluster_13052266918_13052266919_1573054233_1573054246_#1more" type="actuated" programID="cameras_f40" offset="0">
+    <phase duration="42" state="GGrrr" minDur="4" maxDur="42"/>
+    <phase duration="3" state="yyrrr"/>
+    <phase duration="42" state="rrGGG" minDur="4" maxDur="42"/>
+    <phase duration="3" state="rryyy"/>
+    <param key="detector-gap" value="3.0"/>
+    <param key="max-gap" value="3.0"/>
+    <param key="max-gap:712687105#1_1" value="1000"/>
+    <param key="max-gap:712687105#1_0" value="1000"/>
+  </tlLogic>
+</additional>
