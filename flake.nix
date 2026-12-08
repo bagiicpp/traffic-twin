@@ -33,6 +33,12 @@
               pkgs.glib
               pkgs.libffi
               pkgs.openssl
+              # eclipse-sumo wheel binaries
+              pkgs.expat
+              pkgs.libGL
+              pkgs.libx11
+              pkgs.libxext
+              pkgs.libxrender
             ]
           }"
 

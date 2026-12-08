@@ -54,3 +54,7 @@ logs/
 *.tmp
 *.bak
 
+
+# SUMO simulation intermediates (rebuild with simulation/build.py + run.py)
+simulation/scenarios/*/out/
+simulation/net/candidates.*

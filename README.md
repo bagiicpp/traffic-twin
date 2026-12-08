@@ -130,3 +130,32 @@ Check each dataset's licensing, redistribution, privacy, and download requiremen
 ## 8. Guidance for future ChatGPT sessions
 
 Continue planning **TrafficTwin** rather than restarting brainstorming. Favor deep learning, computer vision, and time-series forecasting, but consistently connect them to **real decision-making and experimental evidence** required by MOS. Challenge unjustified novelty and claims of performance. Before prescribing implementation details, verify dataset compatibility and practical scope. Aim for an ambitious, defensible, two-student, CV-worthy project with a polished company-facing presentation, without adding technology just for complexity.
+
+## 9. Simulation demo (SUMO)
+
+A side-by-side replay of one Luzern corridor (signals FD104 → FD105 → FD106 → FD107, Pilatusstrasse/Obergrundstrasse) under three signal policies fed with the same real UTD19 traffic:
+
+| Policy | SUMO setup |
+|---|---|
+| Brez kamer (vanilla) | fixed-time programs (`net/static.net.xml`) |
+| S kamerami (cameras) | actuated programs (`net/actuated.net.xml`) |
+| Kamere + model (ml) | actuated; every 15 min the notebook-07 §6.5 forecasts redistribute the cameras' max-green budget between phases |
+| Kamere + model s šumom | as above, forecasts with ±30 % noise (results table only) |
+
+Assumptions to state when presenting: turning movements are estimated (`routeSampler`), real Luzern signal plans are not public (SUMO guesses them from OSM), and demand is scaled to 0.55 of the measured counts (largest 0.05 step at which fixed-time stays under 2 % teleports on the heaviest day; the simulated network jams above ~0.57).
+
+**Run (Linux/NixOS):**
+
+```bash
+nix develop
+uv sync
+uv run jupyter nbconvert --to notebook --execute notebooks/07_feature_model_comparison.ipynb --output /tmp/07.ipynb  # writes simulation/data/forecasts_15m_test.parquet
+cd simulation
+uv run python build.py   # net, detector mapping, day selection, demand, ML signal programs
+uv run python run.py     # 3 days × 4 policies, exports simulation/web/data
+cd web && python -m http.server 8000   # open http://localhost:8000
+```
+
+**Run (Windows):** same commands without `nix develop`, in PowerShell from the project folder (`uv sync` installs SUMO through the `eclipse-sumo` package). The raw UTD19 file is read from `%USERPROFILE%\Datasets\luzern_raw.parquet` or `TRAFFIC_TWIN_DATA_DIR`.
+
+Tune demand with `DEMAND_SCALE=0.5 uv run python build.py`.

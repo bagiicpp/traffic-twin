@@ -1,0 +1,368 @@
+[
+  {
+    "id": "workday1",
+    "date": "2015-12-18",
+    "start": "2015-12-18 15:45:00",
+    "scale": 0.55,
+    "summary": {
+      "vanilla": {
+        "vehicles": 6520,
+        "unfinished": 0,
+        "teleports": 2,
+        "mean_trip_time_s": 228.6,
+        "mean_waiting_s": 58.2,
+        "mean_time_loss_s": 79.9,
+        "last_arrival_s": 8023.0
+      },
+      "cameras": {
+        "vehicles": 6520,
+        "unfinished": 0,
+        "teleports": 1,
+        "mean_trip_time_s": 230.7,
+        "mean_waiting_s": 47.4,
+        "mean_time_loss_s": 68.1,
+        "last_arrival_s": 8016.0
+      },
+      "ml": {
+        "vehicles": 6520,
+        "unfinished": 0,
+        "teleports": 3,
+        "mean_trip_time_s": 222.6,
+        "mean_waiting_s": 46.8,
+        "mean_time_loss_s": 67.5,
+        "last_arrival_s": 8051.0
+      },
+      "ml_noise": {
+        "vehicles": 6520,
+        "unfinished": 0,
+        "teleports": 2,
+        "mean_trip_time_s": 236.7,
+        "mean_waiting_s": 48.4,
+        "mean_time_loss_s": 69.0,
+        "last_arrival_s": 8103.0
+      }
+    },
+    "diagnostic": {
+      "oracle": {
+        "vehicles": 6520,
+        "unfinished": 0,
+        "teleports": 545,
+        "mean_trip_time_s": 954.2,
+        "mean_waiting_s": 391.6,
+        "mean_time_loss_s": 431.2,
+        "last_arrival_s": 10721.0
+      }
+    },
+    "repeated": {
+      "vanilla": {
+        "runs": 5,
+        "jammed_runs": 0,
+        "trip_median": 224.5,
+        "trip_min": 222.0,
+        "trip_max": 240.9,
+        "wait_median": 59.5,
+        "wait_min": 57.8,
+        "wait_max": 61.4,
+        "last_median": 7975.0,
+        "last_min": 7959.0,
+        "last_max": 8114.0
+      },
+      "cameras": {
+        "runs": 5,
+        "jammed_runs": 0,
+        "trip_median": 213.4,
+        "trip_min": 202.1,
+        "trip_max": 223.4,
+        "wait_median": 47.3,
+        "wait_min": 45.3,
+        "wait_max": 51.3,
+        "last_median": 7988.0,
+        "last_min": 7918.0,
+        "last_max": 8092.0
+      },
+      "ml": {
+        "runs": 5,
+        "jammed_runs": 0,
+        "trip_median": 225.6,
+        "trip_min": 213.6,
+        "trip_max": 252.3,
+        "wait_median": 46.8,
+        "wait_min": 46.0,
+        "wait_max": 58.5,
+        "last_median": 8047.0,
+        "last_min": 7943.0,
+        "last_max": 8103.0
+      },
+      "ml_noise": {
+        "runs": 5,
+        "jammed_runs": 0,
+        "trip_median": 211.1,
+        "trip_min": 209.3,
+        "trip_max": 218.3,
+        "wait_median": 46.3,
+        "wait_min": 45.1,
+        "wait_max": 49.6,
+        "last_median": 7979.0,
+        "last_min": 7943.0,
+        "last_max": 7987.0
+      },
+      "oracle": {
+        "runs": 5,
+        "jammed_runs": 0,
+        "trip_median": 221.8,
+        "trip_min": 194.9,
+        "trip_max": 228.9,
+        "wait_median": 46.3,
+        "wait_min": 42.6,
+        "wait_max": 49.0,
+        "last_median": 7979.0,
+        "last_min": 7883.0,
+        "last_max": 8038.0
+      }
+    }
+  },
+  {
+    "id": "workday2",
+    "date": "2015-12-23",
+    "start": "2015-12-23 15:45:00",
+    "scale": 0.55,
+    "summary": {
+      "vanilla": {
+        "vehicles": 6386,
+        "unfinished": 0,
+        "teleports": 3,
+        "mean_trip_time_s": 274.1,
+        "mean_waiting_s": 64.1,
+        "mean_time_loss_s": 86.4,
+        "last_arrival_s": 8237.0
+      },
+      "cameras": {
+        "vehicles": 6386,
+        "unfinished": 0,
+        "teleports": 5,
+        "mean_trip_time_s": 260.3,
+        "mean_waiting_s": 51.8,
+        "mean_time_loss_s": 73.0,
+        "last_arrival_s": 8126.0
+      },
+      "ml": {
+        "vehicles": 6386,
+        "unfinished": 0,
+        "teleports": 3,
+        "mean_trip_time_s": 250.6,
+        "mean_waiting_s": 45.9,
+        "mean_time_loss_s": 66.5,
+        "last_arrival_s": 8054.0
+      },
+      "ml_noise": {
+        "vehicles": 6386,
+        "unfinished": 0,
+        "teleports": 5,
+        "mean_trip_time_s": 274.7,
+        "mean_waiting_s": 50.1,
+        "mean_time_loss_s": 71.2,
+        "last_arrival_s": 8181.0
+      }
+    },
+    "diagnostic": {
+      "oracle": {
+        "vehicles": 6386,
+        "unfinished": 0,
+        "teleports": 3,
+        "mean_trip_time_s": 270.3,
+        "mean_waiting_s": 53.7,
+        "mean_time_loss_s": 75.2,
+        "last_arrival_s": 8154.0
+      }
+    },
+    "repeated": {
+      "vanilla": {
+        "runs": 5,
+        "jammed_runs": 0,
+        "trip_median": 265.0,
+        "trip_min": 259.7,
+        "trip_max": 299.5,
+        "wait_median": 60.3,
+        "wait_min": 58.9,
+        "wait_max": 70.0,
+        "last_median": 8077.0,
+        "last_min": 8067.0,
+        "last_max": 8159.0
+      },
+      "cameras": {
+        "runs": 5,
+        "jammed_runs": 0,
+        "trip_median": 262.7,
+        "trip_min": 241.2,
+        "trip_max": 277.4,
+        "wait_median": 46.3,
+        "wait_min": 43.7,
+        "wait_max": 56.3,
+        "last_median": 8088.0,
+        "last_min": 7973.0,
+        "last_max": 8278.0
+      },
+      "ml": {
+        "runs": 5,
+        "jammed_runs": 0,
+        "trip_median": 275.9,
+        "trip_min": 251.4,
+        "trip_max": 293.7,
+        "wait_median": 49.0,
+        "wait_min": 45.7,
+        "wait_max": 58.8,
+        "last_median": 8199.0,
+        "last_min": 8042.0,
+        "last_max": 8312.0
+      },
+      "ml_noise": {
+        "runs": 5,
+        "jammed_runs": 0,
+        "trip_median": 266.5,
+        "trip_min": 234.9,
+        "trip_max": 286.9,
+        "wait_median": 50.6,
+        "wait_min": 43.6,
+        "wait_max": 62.7,
+        "last_median": 8245.0,
+        "last_min": 8056.0,
+        "last_max": 8273.0
+      },
+      "oracle": {
+        "runs": 5,
+        "jammed_runs": 1,
+        "trip_median": 268.8,
+        "trip_min": 253.9,
+        "trip_max": 1821.7,
+        "wait_median": 47.5,
+        "wait_min": 46.0,
+        "wait_max": 1274.1,
+        "last_median": 8202.0,
+        "last_min": 8118.0,
+        "last_max": 10797.0
+      }
+    }
+  },
+  {
+    "id": "weekend",
+    "date": "2015-12-12",
+    "start": "2015-12-12 15:00:00",
+    "scale": 0.55,
+    "summary": {
+      "vanilla": {
+        "vehicles": 6307,
+        "unfinished": 0,
+        "teleports": 6,
+        "mean_trip_time_s": 192.8,
+        "mean_waiting_s": 57.3,
+        "mean_time_loss_s": 78.7,
+        "last_arrival_s": 8033.0
+      },
+      "cameras": {
+        "vehicles": 6307,
+        "unfinished": 0,
+        "teleports": 5,
+        "mean_trip_time_s": 195.3,
+        "mean_waiting_s": 45.3,
+        "mean_time_loss_s": 65.9,
+        "last_arrival_s": 8031.0
+      },
+      "ml": {
+        "vehicles": 6307,
+        "unfinished": 0,
+        "teleports": 8,
+        "mean_trip_time_s": 201.6,
+        "mean_waiting_s": 46.6,
+        "mean_time_loss_s": 67.5,
+        "last_arrival_s": 7962.0
+      },
+      "ml_noise": {
+        "vehicles": 6307,
+        "unfinished": 0,
+        "teleports": 7,
+        "mean_trip_time_s": 192.7,
+        "mean_waiting_s": 48.0,
+        "mean_time_loss_s": 69.3,
+        "last_arrival_s": 7953.0
+      }
+    },
+    "diagnostic": {
+      "oracle": {
+        "vehicles": 6307,
+        "unfinished": 0,
+        "teleports": 6,
+        "mean_trip_time_s": 184.2,
+        "mean_waiting_s": 44.1,
+        "mean_time_loss_s": 64.5,
+        "last_arrival_s": 7955.0
+      }
+    },
+    "repeated": {
+      "vanilla": {
+        "runs": 5,
+        "jammed_runs": 0,
+        "trip_median": 202.0,
+        "trip_min": 191.3,
+        "trip_max": 252.0,
+        "wait_median": 60.4,
+        "wait_min": 56.0,
+        "wait_max": 81.9,
+        "last_median": 8037.0,
+        "last_min": 8032.0,
+        "last_max": 8122.0
+      },
+      "cameras": {
+        "runs": 5,
+        "jammed_runs": 1,
+        "trip_median": 206.1,
+        "trip_min": 171.5,
+        "trip_max": 1218.5,
+        "wait_median": 48.3,
+        "wait_min": 44.1,
+        "wait_max": 819.7,
+        "last_median": 8015.0,
+        "last_min": 7803.0,
+        "last_max": 10794.0
+      },
+      "ml": {
+        "runs": 5,
+        "jammed_runs": 0,
+        "trip_median": 202.1,
+        "trip_min": 180.3,
+        "trip_max": 208.3,
+        "wait_median": 44.8,
+        "wait_min": 44.5,
+        "wait_max": 48.5,
+        "last_median": 7976.0,
+        "last_min": 7933.0,
+        "last_max": 8018.0
+      },
+      "ml_noise": {
+        "runs": 5,
+        "jammed_runs": 0,
+        "trip_median": 180.2,
+        "trip_min": 175.3,
+        "trip_max": 194.9,
+        "wait_median": 45.4,
+        "wait_min": 43.5,
+        "wait_max": 46.7,
+        "last_median": 7960.0,
+        "last_min": 7915.0,
+        "last_max": 8051.0
+      },
+      "oracle": {
+        "runs": 5,
+        "jammed_runs": 0,
+        "trip_median": 196.6,
+        "trip_min": 180.9,
+        "trip_max": 205.0,
+        "wait_median": 45.6,
+        "wait_min": 44.7,
+        "wait_max": 49.3,
+        "last_median": 8009.0,
+        "last_min": 7976.0,
+        "last_max": 8123.0
+      }
+    }
+  }
+]
