@@ -5,6 +5,7 @@ description = "Urban traffic analysis, forecasting, and decision support"
 requires-python = ">=3.13,<3.14"
 dependencies = [
     "duckdb>=2.0.0",
+    "eclipse-sumo>=1.29.0",
     "folium>=0.20.0",
     "geopandas>=1.2.0",
     "ipykernel>=7.4.0",
@@ -18,5 +19,7 @@ dependencies = [
     "scikit-learn>=1.4",
     "scipy>=1.18.1",
     "seaborn>=0.13.2",
+    "sumolib>=1.29.0",
+    "traci>=1.29.0",
     "xgboost>=3.0",
 ]
