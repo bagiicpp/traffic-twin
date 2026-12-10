@@ -32,6 +32,9 @@ const VIEW = 95;               // m shown from the centre to the nearest canvas 
 const CAR_LEN = 7, CAR_WID = 3.2;  // m, drawn larger than real cars so they read at a glance
 const COLORS = { stopped: '#d73027', slow: '#f0a202', moving: '#1a9850', green: '#2ecc40', yellow: '#ffb000', red: '#e8312a' };
 const $ = (id) => document.getElementById(id);
+// Map colours can be themed from CSS (index.html ?theme=dark); defaults are the original light map.
+const cssVar = (n, d) => getComputedStyle(document.documentElement).getPropertyValue(n).trim() || d;
+const MAP = { bg: cssVar('--map-bg', '#dfe5d8'), road: cssVar('--map-road', '#50565d'), mark: cssVar('--map-mark', '#f4f4f4') };
 
 let scenarios, nets = {}, net, panels = [], live = {}, tls = {}, sel = {}, playing = false, speed = 30, t = 0, nFrames = 0;
 let last = performance.now();
@@ -89,14 +92,14 @@ function draw(panel) {
   }
   const k = Math.min(c.width, c.height) / (2 * VIEW), [cx, cy] = net.centerXY;
   const X = (x) => c.width / 2 + (x - cx) * k, Y = (y) => c.height / 2 - (y - cy) * k;
-  ctx.fillStyle = '#dfe5d8'; ctx.fillRect(0, 0, c.width, c.height);
+  ctx.fillStyle = MAP.bg; ctx.fillRect(0, 0, c.width, c.height);
   // Roads: white pass then a slightly narrower asphalt pass leaves lane and edge markings.
-  ctx.fillStyle = '#50565d';
+  ctx.fillStyle = MAP.road;
   for (const j of net.junctions) { path(ctx, j, X, Y); ctx.fill(); }
   ctx.lineCap = 'butt'; ctx.lineJoin = 'round';
-  ctx.strokeStyle = '#f4f4f4';
+  ctx.strokeStyle = MAP.mark;
   for (const l of net.lanes) if (!l.j) { ctx.lineWidth = l.w * k; path(ctx, l.s, X, Y); ctx.stroke(); }
-  ctx.strokeStyle = '#50565d';
+  ctx.strokeStyle = MAP.road;
   for (const l of net.lanes) { ctx.lineWidth = Math.max(1, (l.w - (l.j ? 0 : 0.3)) * k); path(ctx, l.s, X, Y); ctx.stroke(); }
   // Stop lines across the end of every lane that enters a signal.
   ctx.strokeStyle = '#ffffff'; ctx.lineWidth = Math.max(2, 0.5 * k);

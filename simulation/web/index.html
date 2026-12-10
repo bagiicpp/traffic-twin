@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TrafficTwin · simulacija Luzern</title>
+<script>
+  // ?theme=dark and ?embed come from the story page (site/index.html), which shows this replay on one of its slides.
+  const q = new URLSearchParams(location.search);
+  if (q.get('theme') === 'dark') document.documentElement.classList.add('dark');
+  if (q.has('embed')) document.documentElement.classList.add('embed');
+</script>
 <style>
   :root { --bg: #eef1f4; --panel: #fff; --ink: #1d2733; --muted: #5d6b7a; --line: #d9dee4; --accent: #0b806b; }
   * { box-sizing: border-box; }
@@ -37,6 +43,21 @@
   th, td { padding: 7px 10px; border-bottom: 1px solid var(--line); text-align: right; font-variant-numeric: tabular-nums; }
   th:first-child, td:first-child { text-align: left; }
   .note { color: var(--muted); font-size: 12px; margin-top: 6px; }
+  html.dark { --bg: #0b1120; --panel: #121a2c; --ink: #e8edf5; --muted: #8b97ab; --line: rgba(255,255,255,.08); --accent: #26a5d4;
+              --map-bg: #0f1727; --map-road: #2a3448; --map-mark: #56627a; color-scheme: dark; }
+  html.dark button { background: rgba(255,255,255,.04); color: var(--ink); }
+  html.dark button.primary { background: #e8edf5; color: #0b1120; border-color: #e8edf5; }
+  html.dark .stat { background: rgba(255,255,255,.04); }
+  html.dark .stat.warn b { color: #ff6b7a; }
+  html.dark table { background: var(--panel); }
+  html.dark canvas { background: var(--map-bg); }
+  html.embed body { background: transparent; }
+  html.embed header { position: static; background: transparent; border: 0; padding: 4px 4px 8px; }
+  html.embed header h1, html.embed section.results { display: none; }
+  html.embed main { padding: 8px 4px; }
+  html.embed .legend { padding: 0 4px; }
+  html.embed .panel p.desc { min-height: 0; }
+  html.embed canvas { height: calc(100vh - 250px); min-height: 220px; }
   @media (max-width: 1100px) { main { grid-template-columns: 1fr; } canvas { height: 60vh; } }
 </style>
 </head>
