@@ -259,7 +259,7 @@
   <div class="steps">
     <div class="card step rv" style="--d:2"><span class="n">01</span><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div><h3>Izmeri</h3><p>79 detektorjev v Luzernu, meritev na 3 minute skozi vse leto 2015, skupaj s koledarjem in vremenom.</p></div>
     <div class="card step rv" style="--d:3"><span class="n">02</span><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 17l5-5 4 3 8-8"/><path d="M15 7h5v5"/></svg></div><h3>Napovej</h3><p>Model HistGradientBoosting napove promet 15 in 30 minut vnaprej.</p></div>
-    <div class="card step rv" style="--d:4"><span class="n">03</span><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><h3>Preveri</h3><p>Tri hipoteze, blokovni bootstrap in Holmova korekcija, da ne verjamemo naključju.</p></div>
+    <div class="card step rv" style="--d:4"><span class="n">03</span><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><h3>Preveri</h3><p>Tri hipoteze, statistični testi in Holmova korekcija, da ne verjamemo naključju.</p></div>
     <div class="card step rv" style="--d:5"><span class="n">04</span><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M10 8l6 4-6 4z"/></svg></div><h3>Simuliraj</h3><p>SUMO na treh pravih križiščih: fiksni plan, kamere ter kamere z našim modelom.</p></div>
   </div>
 </section>
@@ -286,7 +286,7 @@
     <div class="card hyp rv" style="--d:3"><span class="tag">H2</span><h3>Ob vikendih je prometa manj kot ob delavnikih.</h3><p class="small">Dnevni povprečni tok, prazniki izločeni.</p></div>
     <div class="card hyp rv" style="--d:4"><span class="tag">H3</span><h3>Vreme izboljša napoved pri obeh horizontih.</h3><p class="small">Isti model z vremenskimi značilkami in brez njih.</p></div>
   </div>
-  <p class="small rv" style="--d:5">Vsi testi: enostranski krožni blokovni bootstrap, 10.000 ponovitev, 7-dnevni bloki · Holmova korekcija za vseh 7 primerjav, α = 0,05.</p>
+  <p class="small rv" style="--d:5">Testi na dnevnih vrednostih: Shapiro-Wilk → parni t-test ali Wilcoxon (H1, H3), Mann-Whitney (H2) · Holmova korekcija za vseh 7 primerjav, α = 0,05.</p>
 </section>
 
 <!-- 7 · H1 -->
@@ -297,13 +297,13 @@
     <div class="chart-wrap rv" style="--d:2">
       <div class="legend" id="h1L"></div>
       <div class="chart" id="h1"></div>
-      <p class="caption">Testni MAE v vozilih/uro/pas, manj je bolje · 20.000 istih testnih primerov na horizont, 7. 11.–31. 12. 2015 · test: enostranski parni blokovni bootstrap</p>
+      <p class="caption">Testni MAE v vozilih/uro/pas, manj je bolje · 20.000 istih testnih primerov na horizont, 7. 11.–31. 12. 2015 · test: parni t-test oz. Wilcoxon na dnevnih MAE (55 dni)</p>
     </div>
     <div class="stack" style="justify-content:center">
       <div class="big rv" style="--d:3"><div class="num grad">−26–28 %</div><p>napake glede na persistence (»kot zdaj, tako čez 15 min«)</p></div>
       <div class="big rv" style="--d:4"><div class="num grad">−12–13 %</div><p>napake glede na zgodovinsko povprečje</p></div>
       <div class="h0 rv" style="--d:5"><span><b>H0</b>meritve in koledar ne napovejo natančneje</span><span><b>H1</b>napovejo natančneje (oba horizonta, obe metodi)</span></div>
-      <div class="rv" style="--d:6"><span class="verdict yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5 9-10"/></svg><span>Potrjeno · H0 zavrnemo v vseh 4 primerjavah, p<sub>Holm</sub> = 0,0007</span></span></div>
+      <div class="rv" style="--d:6"><span class="verdict yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5 9-10"/></svg><span>Potrjeno · H0 zavrnemo v vseh 4 primerjavah, p<sub>Holm</sub> &lt; 0,001</span></span></div>
     </div>
   </div>
 </section>
@@ -335,13 +335,13 @@
     <div class="chart-wrap rv" style="--d:2">
       <div class="legend" id="h2L"></div>
       <div class="chart" id="h2"></div>
-      <p class="caption">Povprečni tok po urah dneva, vozil/uro/pas · vsi detektorji, 2015 · test na dnevnih povprečjih: enostranski blokovni bootstrap · premakni miško čez graf</p>
+      <p class="caption">Povprečni tok po urah dneva, vozil/uro/pas · vsi detektorji, 2015 · test: Mann-Whitney na dnevnih povprečjih (Shapiro-Wilk zavrne normalnost) · premakni miško čez graf</p>
     </div>
     <div class="stack" style="justify-content:center">
-      <div class="big rv" style="--d:3"><div class="num grad">−15,2 %</div><p>povprečni dnevni tok ob vikendih · 58 vozil/uro/pas manj, 95-% IZ [54,3; 61,9]</p></div>
+      <div class="big rv" style="--d:3"><div class="num grad">−15,2 %</div><p>povprečni dnevni tok ob vikendih · 58 vozil/uro/pas manj</p></div>
       <p class="rv" style="--d:4;color:var(--soft)">Jutranje konice ob vikendih skoraj ni, ponoči pa je prometa <em>več</em>. En sam plan za vse dni ne more biti dober.</p>
       <div class="h0 rv" style="--d:5"><span><b>H0</b>vikend tok ni nižji od delovnega</span><span><b>H1</b>vikend tok je nižji · 249 delovnih, 99 vikend dni</span></div>
-      <div class="rv" style="--d:6"><span class="verdict yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5 9-10"/></svg><span>Potrjeno · p<sub>Holm</sub> = 0,0007 · povezava, ne vzrok</span></span></div>
+      <div class="rv" style="--d:6"><span class="verdict yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5 9-10"/></svg><span>Potrjeno · p<sub>Holm</sub> &lt; 0,001 · povezava, ne vzrok</span></span></div>
     </div>
   </div>
 </section>
@@ -354,11 +354,11 @@
     <div class="chart-wrap rv" style="--d:2">
       <div class="legend"><span class="chip static"><span class="key" style="border-color:var(--s-model)"></span>15 min</span><span class="chip static"><span class="key" style="border-color:var(--s-alt)"></span>30 min</span></div>
       <div class="chart" id="h3"></div>
-      <p class="caption">Zmanjšanje MAE istega modela po dodatku vremena (temperatura, padavine, vlaga, veter z zamikom 2 ur), vozil/uro/pas, s 95-% intervalom zaupanja. Interval, ki seka 0, ne dovoli trditve o izboljšanju. Test: enostranski parni blokovni bootstrap.</p>
+      <p class="caption">Zmanjšanje MAE istega modela po dodatku vremena (temperatura, padavine, vlaga, veter z zamikom 2 ur), vozil/uro/pas: povprečje dnevnih razlik (55 dni) s 95-% intervalom zaupanja. Interval, ki seka 0, ne dovoli trditve o izboljšanju. Test: parni t-test (Shapiro-Wilk ne zavrne normalnosti).</p>
     </div>
     <div class="stack" style="justify-content:center">
       <div class="big rv" style="--d:3"><div class="num" style="color:var(--amber)">0,13 %</div><p>največje izboljšanje napake (15 min)</p></div>
-      <p class="rv" style="--d:4;color:var(--soft)"><b style="color:var(--ink)">15 min:</b> statistično značilno (p<sub>Holm</sub> = 0,0022), a zanemarljivo.<br><b style="color:var(--ink)">30 min:</b> interval seka nič (p<sub>Holm</sub> = 0,24).</p>
+      <p class="rv" style="--d:4;color:var(--soft)"><b style="color:var(--ink)">15 min:</b> statistično značilno (p<sub>Holm</sub> = 0,0026), a zanemarljivo.<br><b style="color:var(--ink)">30 min:</b> interval seka nič (p<sub>Holm</sub> = 0,71).</p>
       <p class="rv" style="--d:5;color:var(--soft)">Koledar in pretekli promet že nosita skoraj vso informacijo.</p>
       <div class="rv" style="--d:6"><span class="verdict no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Ni podprto pri obeh horizontih</span></span></div>
     </div>
@@ -370,10 +370,10 @@
   <span class="kicker rv">Povzetek</span>
   <h2 class="rv" style="--d:1">Sedem testov, ena slika</h2>
   <table class="tbl rv" style="--d:2">
-    <thead><tr><th>Hipoteza</th><th>Primerjava</th><th class="r">Učinek</th><th class="r">95-% IZ</th><th class="r">p (Holm)</th><th>Odločitev</th></tr></thead>
+    <thead><tr><th>Hipoteza</th><th>Primerjava</th><th>Test</th><th class="r">Učinek</th><th class="r">p (Holm)</th><th>Odločitev</th></tr></thead>
     <tbody id="tests"></tbody>
   </table>
-  <p class="small rv" style="--d:3">Test: enostranski krožni blokovni bootstrap (parni pri H1 in H3), 10.000 ponovitev, 7-dnevni bloki, Holmova korekcija čez vseh 7 primerjav. Blokovni, ker zaporedne meritve niso neodvisne (t-test bi to predpostavil). Δ in D v vozilih/uro/pas, izračunani iz nezaokroženih vrednosti. Odločitve ostanejo enake pri 3- in 14-dnevnih blokih. Analiza je raziskovalna, testno obdobje zajema 55 dni.</p>
+  <p class="small rv" style="--d:3">Izbira testa po shemi s predavanj: Shapiro-Wilk na razlikah → parni t-test (normalno) ali Wilcoxon (ni normalno); H2 primerja nepovezane dni → Mann-Whitney. Testiramo na dnevnih vrednostih (H1, H3: 55 testnih dni; H2: 348 dni), ker zaporedne 3-minutne meritve niso neodvisne. Enostranski testi, Holmova korekcija čez vseh 7 primerjav, α = 0,05. Δ in D v vozilih/uro/pas; pri H3 povprečje dnevnih razlik. Enake odločitve da tudi blokovni bootstrap. Analiza je raziskovalna.</p>
 </section>
 
 <!-- 12 · simulation results -->
@@ -732,7 +732,7 @@ function barChart(id, legendId, o) {
   return draw;
 }
 function ciChart(id, rows, title) {
-  const box = document.getElementById(id), P = { l: 70, r: 170, t: 24, b: 34 }, lo = -0.1, hi = 0.2;
+  const box = document.getElementById(id), P = { l: 70, r: 170, t: 24, b: 34 }, lo = -0.15, hi = 0.2;
   return function draw(animate) {
     const { svg, W, H, iw, ih } = frameFor(box, P);
     box.classList.toggle('anim', !!animate && !reduce);
@@ -774,8 +774,8 @@ register('h2', () => lineChart('h2', 'h2L', {
            { name: 'Vikend', color: C.alt, values: HOURLY.Weekend, width: 3 }],
 }));
 register('h3', () => ciChart('h3', [
-  { name: '15 min', v: 0.097, lo: 0.038, hi: 0.152, color: C.model },
-  { name: '30 min', v: 0.031, lo: -0.054, hi: 0.117, color: C.alt },
+  { name: '15 min', v: 0.101, lo: 0.037, hi: 0.166, color: C.model },
+  { name: '30 min', v: -0.028, lo: -0.128, hi: 0.073, color: C.alt },
 ], 'Izboljšanje MAE po dodatku vremena z intervali zaupanja'));
 
 /* simulation results come from the same file the replay reads */
@@ -799,18 +799,18 @@ document.querySelectorAll('[data-fail]').forEach((b, _, all) => b.onclick = () =
 
 /* summary table */
 const TESTS = [
-  ['H1 · 15 min', 'model proti persistence', 'Δ MAE 26,32', '[25,11; 27,75]', '0,0007', 1],
-  ['H1 · 15 min', 'model proti zgod. povprečju', 'Δ MAE 11,53', '[6,54; 15,29]', '0,0007', 1],
-  ['H1 · 30 min', 'model proti persistence', 'Δ MAE 29,99', '[28,08; 32,27]', '0,0007', 1],
-  ['H1 · 30 min', 'model proti zgod. povprečju', 'Δ MAE 10,45', '[5,32; 14,34]', '0,0007', 1],
-  ['H2', 'delovni dan proti vikendu', 'D = 58,04', '[54,27; 61,88]', '0,0007', 1],
-  ['H3 · 15 min', 'z vremenom proti brez', 'Δ MAE 0,097', '[0,038; 0,152]', '0,0022', 1],
-  ['H3 · 30 min', 'z vremenom proti brez', 'Δ MAE 0,031', '[−0,054; 0,117]', '0,2402', 0],
+  ['H1 · 15 min', 'model proti persistence', 'parni t-test', 'Δ MAE 26,34', '< 0,001', 1],
+  ['H1 · 15 min', 'model proti zgod. povprečju', 'Wilcoxon', 'Δ MAE 11,55', '< 0,001', 1],
+  ['H1 · 30 min', 'model proti persistence', 'Wilcoxon', 'Δ MAE 29,95', '< 0,001', 1],
+  ['H1 · 30 min', 'model proti zgod. povprečju', 'Wilcoxon', 'Δ MAE 10,40', '< 0,001', 1],
+  ['H2', 'delovni dan proti vikendu', 'Mann-Whitney', 'D = 58,04', '< 0,001', 1],
+  ['H3 · 15 min', 'z vremenom proti brez', 'parni t-test', 'Δ MAE 0,101', '0,0026', 1],
+  ['H3 · 30 min', 'z vremenom proti brez', 'parni t-test', 'Δ MAE −0,028', '0,71', 0],
 ];
 const tb = document.getElementById('tests');
-for (const [h, cmp, eff, ci, p, yes] of TESTS) {
+for (const [h, cmp, test, eff, p, yes] of TESTS) {
   const tr = document.createElement('tr');
-  [h, cmp, eff, ci, p].forEach((v, i) => { const td = document.createElement('td'); td.textContent = v; if (i >= 2) td.className = 'r'; tr.appendChild(td); });
+  [h, cmp, test, eff, p].forEach((v, i) => { const td = document.createElement('td'); td.textContent = v; if (i >= 3) td.className = 'r'; tr.appendChild(td); });
   const td = document.createElement('td');
   td.innerHTML = yes ? '<span class="verdict yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5 9-10"/></svg><span>H0 zavrnemo</span></span>'
                      : '<span class="verdict no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 6l12 12M18 6L6 18"/></svg><span>ne zavrnemo</span></span>';
