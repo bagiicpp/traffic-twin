@@ -61,4 +61,6 @@ simulation/net/candidates.*
 
 # Raw datasets (UTD19, too large for git) and regenerated SUMO output
 data/
+# Replay files for the web page are committed so GitHub Pages can serve them
+!simulation/web/data/
 simulation/scenarios/*/*/out/

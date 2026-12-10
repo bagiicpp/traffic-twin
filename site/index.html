@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Traffic Twin · Zakaj čakamo na rdeči?</title>
+<style>
+  :root {
+    --bg: #ffffff; --soft: #f1f5f7; --ink: #1d2733; --muted: #5d6b7a; --line: #d9dee4;
+    --blue: #3465A4; --deep: #04617B; --orange: #F49100;
+    --s-model: #0A7FA0; --s-alt: #D97A00; --s-third: #8E44AD; --s-ref: #2b3440;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font: 17px/1.55 "Noto Sans", system-ui, sans-serif; color: var(--ink); background: var(--bg); }
+  a { color: var(--deep); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+  nav { position: sticky; top: 0; z-index: 5; background: var(--blue); }
+  nav .wrap { display: flex; gap: 6px 20px; align-items: center; flex-wrap: wrap; padding-top: 10px; padding-bottom: 10px; }
+  nav b { color: #DBF5F9; font-size: 18px; margin-right: auto; }
+  nav a { color: #fff; text-decoration: none; font-size: 15px; opacity: .9; }
+  nav a:hover, nav a:focus-visible { opacity: 1; text-decoration: underline; }
+  header.hero { background: var(--blue); color: #fff; padding: 72px 0 80px; border-bottom: 4px solid var(--orange); }
+  .hero h1 { font-size: clamp(38px, 6vw, 64px); line-height: 1.1; margin: 0 0 16px; color: #DBF5F9; font-weight: 500; }
+  .hero p { font-size: 20px; max-width: 640px; margin: 0 0 8px; }
+  .hero .by { opacity: .85; font-size: 16px; }
+  section { padding: 64px 0; }
+  section:nth-of-type(even) { background: var(--soft); }
+  h2 { font-size: 34px; line-height: 1.2; margin: 0 0 8px; font-weight: 600; color: var(--deep); }
+  h3 { font-size: 22px; margin: 0 0 6px; }
+  .lead { font-size: 19px; color: var(--muted); max-width: 720px; margin: 0 0 28px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
+  .tag { display: inline-block; font-size: 13px; font-weight: 700; color: #fff; background: var(--deep); border-radius: 999px; padding: 2px 10px; margin-bottom: 8px; }
+  button { font: inherit; font-size: 15px; padding: 8px 16px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink); cursor: pointer; }
+  button:hover { border-color: var(--deep); }
+  button[aria-pressed=true] { background: var(--deep); color: #fff; border-color: var(--deep); }
+  button:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 0 0 14px; }
+  .big { font-size: 46px; font-weight: 700; color: var(--deep); line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .small { font-size: 14px; color: var(--muted); }
+  .verdict { margin-top: 14px; padding: 12px 16px; border-radius: 10px; background: var(--soft); }
+  .verdict b.yes { color: var(--deep); } .verdict b.no { color: #b35c00; }
+  .hidden { display: none !important; }
+  /* intersection demo */
+  #demo svg { width: 100%; height: auto; display: block; border-radius: 12px; background: #dfe5d8; }
+  .meter { display: flex; gap: 24px; margin-top: 12px; flex-wrap: wrap; }
+  .meter div { min-width: 140px; }
+  /* charts */
+  .chart { position: relative; }
+  .chart svg { width: 100%; height: auto; display: block; overflow: visible; }
+  .chart .axis text, .chart .lbl { font-size: 12px; fill: var(--muted); }
+  .chart .grid line { stroke: #e6eaee; }
+  .chart .val { font-size: 12px; fill: var(--ink); font-variant-numeric: tabular-nums; }
+  .legend { display: flex; gap: 8px; flex-wrap: wrap; margin: 6px 0 10px; }
+  .legend button { padding: 4px 12px; font-size: 14px; }
+  .legend button:disabled { background: transparent; color: var(--ink); border-color: transparent; cursor: default; padding-left: 0; }
+  .legend button[aria-pressed=false] { opacity: .45; text-decoration: line-through; }
+  .key { display: inline-block; width: 18px; height: 0; border-top: 3px solid; vertical-align: middle; margin-right: 6px; }
+  .key.box { height: 10px; border: 0; border-radius: 2px; }
+  .tip { position: absolute; pointer-events: none; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; font-size: 13px; box-shadow: 0 4px 14px rgba(0,0,0,.08); white-space: nowrap; z-index: 2; }
+  .tip b { font-variant-numeric: tabular-nums; font-size: 14px; }
+  .caption { font-size: 13px; color: var(--muted); margin-top: 6px; }
+  details { margin-top: 8px; font-size: 14px; }
+  summary { cursor: pointer; color: var(--deep); }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; background: #fff; }
+  th, td { padding: 6px 10px; border-bottom: 1px solid var(--line); text-align: right; font-variant-numeric: tabular-nums; }
+  th:first-child, td:first-child, th.l, td.l { text-align: left; }
+  th { background: var(--deep); color: #fff; font-weight: 600; }
+  .wide { padding: 0 16px; }
+  .sim-frame { width: 100%; height: 88vh; min-height: 640px; border: 1px solid var(--line); border-radius: 14px; background: #eef1f4; }
+  footer { padding: 32px 0 48px; font-size: 14px; color: var(--muted); }
+  @media (max-width: 820px) { .grid2 { grid-template-columns: 1fr; } section { padding: 44px 0; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<nav aria-label="Poglavja"><div class="wrap">
+  <b>Traffic Twin</b>
+  <a href="#motiv">Motiv</a><a href="#ideja">Ideja</a><a href="#hipoteze">Hipoteze</a><a href="#napoved">Napoved</a><a href="#simulacija">Simulacija</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <h1>Zakaj stojimo na rdeči,<br>ko nihče ne pelje?</h1>
+  <p>Semafor ne ve, koliko vozil bo prišlo čez 15 minut. Mi smo preverili, ali bi mu to lahko povedali in ali bi s tem čakali manj.</p>
+  <p class="by">Blagoja in Petar · Luzern, podatki UTD19 (2015) · MOS, FERI</p>
+</div></header>
+
+<section id="motiv"><div class="wrap">
+  <h2>Kako delujejo križišča zdaj?</h2>
+  <p class="lead">Večina semaforjev vozi po fiksnem časovnem planu ali se odzove šele, ko vozilo zapelje na detektor. Oba načina gledata samo <em>sedanjost</em>.</p>
+  <div class="grid2" id="demo">
+    <div>
+      <div class="row" role="group" aria-label="Način krmiljenja">
+        <button data-mode="fixed" aria-pressed="true">Danes: fiksni plan</button>
+        <button data-mode="predict" aria-pressed="false">Naša ideja: napoved</button>
+        <button id="demoPlay">▶ Predvajaj</button>
+      </div>
+      <svg viewBox="0 0 600 260" role="img" aria-labelledby="demoTitle">
+        <title id="demoTitle">Poenostavljen prikaz: vozilo se pripelje do semaforja</title>
+        <rect x="0" y="95" width="600" height="70" fill="#5b6066"/>
+        <rect x="380" y="0" width="70" height="260" fill="#5b6066"/>
+        <line x1="0" y1="130" x2="380" y2="130" stroke="#fff" stroke-width="2" stroke-dasharray="14 12"/>
+        <line x1="450" y1="130" x2="600" y2="130" stroke="#fff" stroke-width="2" stroke-dasharray="14 12"/>
+        <line x1="372" y1="132" x2="372" y2="165" stroke="#fff" stroke-width="5"/>
+        <g transform="translate(330 20)">
+          <rect width="34" height="80" rx="8" fill="#222"/>
+          <circle id="lRed" cx="17" cy="20" r="11" fill="#e8312a"/>
+          <circle id="lGreen" cx="17" cy="58" r="11" fill="#2a3a2a"/>
+        </g>
+        <g id="car" transform="translate(-90 136)">
+          <rect width="78" height="24" rx="8" fill="#2ecc40"/>
+          <rect x="16" y="-12" width="42" height="16" rx="6" fill="#2ecc40"/>
+          <rect x="22" y="-9" width="14" height="10" rx="2" fill="#bfe9ff"/><rect x="40" y="-9" width="14" height="10" rx="2" fill="#bfe9ff"/>
+          <circle cx="18" cy="25" r="7" fill="#222"/><circle cx="60" cy="25" r="7" fill="#222"/>
+        </g>
+        <text x="16" y="240" font-size="14" fill="#1d2733" id="demoNote">Prečna cesta je prazna, a plan vztraja pri rdeči.</text>
+      </svg>
+    </div>
+    <div class="card">
+      <h3 id="demoHead">Fiksni plan</h3>
+      <p id="demoText">Rdeča traja, kolikor je bilo določeno vnaprej. Vozilo stoji, čeprav prečno ne pelje nihče.</p>
+      <div class="meter">
+        <div><div class="big" id="waitS">0 s</div><div class="small">čakanje vozila</div></div>
+        <div><div class="big" id="stops">0</div><div class="small">ustavljanj</div></div>
+      </div>
+      <p class="small">Poenostavljena ilustracija naše motivacije, ne rezultat simulacije. Prave rezultate najdeš <a href="#simulacija">spodaj</a>.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="ideja"><div class="wrap">
+  <h2>Naše prepričanje</h2>
+  <p class="lead">Promet ni naključen. Zjutraj in popoldne so konice, vikendi so drugačni od delavnikov. Če semafor ve, kaj prihaja, lahko zelene čase razdeli vnaprej, namesto da le reagira.</p>
+  <div class="grid2">
+    <div class="card"><span class="tag">1</span><h3>Izmeri</h3><p>79 detektorjev v Luzernu, meritev vsake 3 minute skozi celo leto 2015, skupaj s koledarjem in vremenom.</p></div>
+    <div class="card"><span class="tag">2</span><h3>Napovej</h3><p>Model (HistGradientBoosting) napove promet 15 in 30 minut vnaprej in ga primerjamo s preprostimi pravili.</p></div>
+    <div class="card"><span class="tag">3</span><h3>Preveri statistično</h3><p>Tri hipoteze, blokovni bootstrap in Holmova korekcija, da ne bi verjeli naključju.</p></div>
+    <div class="card"><span class="tag">4</span><h3>Simuliraj</h3><p>V SUMO na treh pravih križiščih primerjamo fiksni plan, kamere in kamere z našo napovedjo.</p></div>
+  </div>
+</div></section>
+
+<section id="hipoteze"><div class="wrap">
+  <h2>Tri hipoteze. Kaj misliš?</h2>
+  <p class="lead">Najprej ugani, nato poglej, kaj so pokazali podatki. Vsak test je enostranski krožni blokovni bootstrap (10.000 ponovitev, 7-dnevni bloki), p-vrednosti so popravljene s Holmom za vseh 7 primerjav.</p>
+
+  <div class="card guess" data-answer="yes">
+    <span class="tag">H1</span>
+    <h3>Ali pretekle meritve in koledar napovejo promet bolje kot preprosta pravila?</h3>
+    <div class="row"><button data-g="yes">Da</button><button data-g="no">Ne</button></div>
+    <div class="reveal hidden">
+      <div class="grid2">
+        <div>
+          <div class="legend" id="h1Legend"></div>
+          <div class="chart" id="h1Chart"></div>
+          <p class="caption">Testni MAE v vozilih/uro/pas, 20.000 istih testnih primerov na horizont (7. 11.–31. 12. 2015). Manj je bolje.</p>
+        </div>
+        <div>
+          <div class="big">−26 do −28 %</div><div class="small">napake glede na persistence (»kot zdaj, tako čez 15 min«)</div>
+          <div class="big" style="margin-top:14px">−12 do −13 %</div><div class="small">napake glede na zgodovinsko povprečje</div>
+          <div class="verdict"><b class="yes">H0 zavrnemo</b> pri vseh štirih primerjavah, p<sub>Holm</sub> = 0,0007.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card guess" data-answer="yes" style="margin-top:22px">
+    <span class="tag">H2</span>
+    <h3>Ali je ob vikendih manj prometa kot med tednom?</h3>
+    <div class="row"><button data-g="yes">Da</button><button data-g="no">Ne</button></div>
+    <div class="reveal hidden">
+      <div class="grid2">
+        <div>
+          <div class="legend" id="h2Legend"></div>
+          <div class="chart" id="h2Chart"></div>
+          <p class="caption">Povprečni tok po urah dneva (vozil/uro/pas), vsi detektorji, 2015. Premakni miško čez graf.</p>
+        </div>
+        <div>
+          <div class="big">−15,2 %</div><div class="small">povprečni dnevni tok ob vikendih, 58 vozil/uro/pas manj (95-% IZ [54,3; 61,9])</div>
+          <p>Zanimivo: ponoči je ob vikendih <em>več</em> prometa, jutranje konice pa skoraj ni. En sam fiksni plan za vse dni zato ne more biti dober.</p>
+          <div class="verdict"><b class="yes">H0 zavrnemo</b>, p<sub>Holm</sub> = 0,0007. 249 delovnih in 99 vikend dni, prazniki izločeni. Povezava, ne vzročni učinek.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card guess" data-answer="no" style="margin-top:22px">
+    <span class="tag">H3</span>
+    <h3>Ali vreme (dež, temperatura, veter) izboljša napoved pri obeh horizontih?</h3>
+    <div class="row"><button data-g="yes">Da</button><button data-g="no">Ne</button></div>
+    <div class="reveal hidden">
+      <div class="grid2">
+        <div>
+          <div class="chart" id="h3Chart"></div>
+          <p class="caption">Izboljšanje MAE istega modela po dodatku vremena (vozil/uro/pas) s 95-% intervalom zaupanja. Interval, ki seka 0, pomeni, da izboljšanja ne moremo trditi.</p>
+        </div>
+        <div>
+          <p><b>15 min:</b> statistično značilno, a napaka se zmanjša le za 0,13 %.</p>
+          <p><b>30 min:</b> interval seka nič, H0 ne zavrnemo (p<sub>Holm</sub> = 0,24).</p>
+          <div class="verdict"><b class="no">Ni podprto.</b> Koledar in pretekli promet nosita skoraj vso informacijo; vreme skoraj nič ne doda. To smo tudi mi pričakovali drugače.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <details style="margin-top:22px"><summary>Vseh 7 statističnih testov v tabeli</summary>
+    <table>
+      <tr><th>Hipoteza</th><th class="l">Primerjava</th><th>Učinek</th><th>95-% IZ</th><th>p (Holm)</th><th class="l">Odločitev</th></tr>
+      <tr><td>H1 · 15 min</td><td class="l">model proti persistence</td><td>Δ MAE 26,32</td><td>[25,11; 27,75]</td><td>0,0007</td><td class="l">H0 zavrnemo</td></tr>
+      <tr><td>H1 · 15 min</td><td class="l">model proti zgod. povprečju</td><td>Δ MAE 11,53</td><td>[6,54; 15,29]</td><td>0,0007</td><td class="l">H0 zavrnemo</td></tr>
+      <tr><td>H1 · 30 min</td><td class="l">model proti persistence</td><td>Δ MAE 29,99</td><td>[28,08; 32,27]</td><td>0,0007</td><td class="l">H0 zavrnemo</td></tr>
+      <tr><td>H1 · 30 min</td><td class="l">model proti zgod. povprečju</td><td>Δ MAE 10,45</td><td>[5,32; 14,34]</td><td>0,0007</td><td class="l">H0 zavrnemo</td></tr>
+      <tr><td>H2</td><td class="l">delovni dan proti vikendu</td><td>D = 58,04</td><td>[54,27; 61,88]</td><td>0,0007</td><td class="l">H0 zavrnemo</td></tr>
+      <tr><td>H3 · 15 min</td><td class="l">z vremenom proti brez</td><td>Δ MAE 0,097</td><td>[0,038; 0,152]</td><td>0,0022</td><td class="l">H0 zavrnemo</td></tr>
+      <tr><td>H3 · 30 min</td><td class="l">z vremenom proti brez</td><td>Δ MAE 0,031</td><td>[−0,054; 0,117]</td><td>0,2402</td><td class="l">Ne zavrnemo</td></tr>
+    </table>
+    <p class="caption">Δ in D v vozilih/uro/pas. Odločitve ostanejo enake pri 3- in 14-dnevnih blokih. Analiza je raziskovalna; testno obdobje zajema 55 dni.</p>
+  </details>
+</div></section>
+
+<section id="napoved"><div class="wrap">
+  <h2>Kako napoved izgleda na en dan?</h2>
+  <p class="lead">Petek, 20. 11. 2015, detektor ig11FD109_D28, dan iz testnega obdobja, ki ga model ni videl. Persistence zaostaja za 15 minut, naš model konice ujame prej.</p>
+  <div class="legend" id="fcLegend"></div>
+  <div class="chart" id="fcChart"></div>
+  <p class="caption">Vozila na 15 min, napoved 15 minut vnaprej (izboljšani HGB, zvezek 07). Klikni oznako, da skriješ ali pokažeš črto. Na ta dan: MAE modela 12,4, persistence 21,0 (−41 %). En dan je primer, dokaz je H1 zgoraj.</p>
+</div></section>
+
+<section id="simulacija"><div class="wrap">
+  <h2>Ali se zato čaka manj?</h2>
+  <p class="lead">Napoved sama ne izboljša prometa. V simulaciji SUMO smo na treh križiščih v Luzernu primerjali tri načine krmiljenja osrednjega semaforja: fiksni plan, kamere (odziv na zaznana vozila) in kamere z našim modelom, ki iz 15-minutne napovedi razdeli najdaljše zelene čase.</p>
+  <div class="row" role="group" aria-label="Stanje detektorjev">
+    <span class="small">Detektorji:</span>
+    <button data-fail="" aria-pressed="true">vsi delujejo</button>
+    <button data-fail="_f20" aria-pressed="false">20 % okvarjenih</button>
+    <button data-fail="_f40" aria-pressed="false">40 % okvarjenih</button>
+  </div>
+  <div class="legend" id="simLegend"></div>
+  <div class="chart" id="simChart"><p class="small">Nalagam rezultate simulacije …</p></div>
+  <p class="caption">Povprečno čakanje na vozilo v sekundah: mediana 5 ponovitev, črtica kaže razpon (min–max). Razlike, manjše od razpona, niso zanesljive.</p>
+  <div class="verdict" id="simVerdict">
+    <b>Kaj smo ugotovili:</b> kamere skrajšajo čakanje glede na fiksni plan za 12–20 % na FD104 in FD106 (na majhnem FD203 le za 1–3 %). Naš model doda zelo malo: le na FD106 razdeli zelene čase drugače in tam je razlika znotraj šuma.
+    Pri 20 % okvarjenih detektorjev model nekoliko pomaga (npr. FD104: 21,9 → 20,3 s), pri 40 % pa je na FD104 slabši. Napoved je točna, a pri tem načinu krmiljenja ima premalo vpliva. To je pošten rezultat in naslednji korak za nas.
+  </div>
+</div></section>
+
+<section id="replay"><div class="wrap">
+  <h2>Poglej simulacijo sam</h2>
+  <p class="lead">Izberi križišče in dan ter predvajaj vse tri načine hkrati. <a href="simulation/" target="_blank" rel="noopener">Odpri v celem oknu ↗</a></p>
+  </div><div class="wide">
+  <iframe class="sim-frame" src="simulation/" title="TrafficTwin: simulacija treh načinov krmiljenja semaforja" loading="lazy"></iframe>
+</div></section>
+
+<footer><div class="wrap">
+  Viri: UTD19 (ETH Zürich), MeteoSwiss, OpenStreetMap (© OpenStreetMap contributors, ODbL), SUMO. Statistika: <i>Hipoteze.pdf</i>, zvezki 01, 06 in 07.
+  Koda: <a href="https://github.com/bagiicpp/traffic-twin">github.com/bagiicpp/traffic-twin</a>.
+</div></footer>
+
+<script>
+const FC = {"det":"ig11FD109_D28","day":"2015-11-20","t":["06:00","06:15","06:30","06:45","07:00","07:15","07:30","07:45","08:00","08:15","08:30","08:45","09:00","09:15","09:30","09:45","10:00","10:15","10:30","10:45","11:00","11:15","11:30","11:45","12:00","12:15","12:30","12:45","13:00","13:15","13:30","13:45","14:00","14:15","14:30","14:45","15:00","15:15","15:30","15:45","16:00","16:15","16:30","16:45","17:00","17:15","17:30","17:45","18:00","18:15","18:30","18:45","19:00","19:15","19:30","19:45","20:00","20:15","20:30","20:45","21:00","21:15","21:30","21:45","22:00","22:15","22:30","22:45","23:00","23:15","23:30","23:45"],"obs":[106.0,148.0,208.0,249.0,243.0,278.0,279.0,257.0,229.0,259.0,224.0,245.0,188.0,188.0,203.0,220.0,190.0,219.0,199.0,222.0,211.0,213.0,197.0,276.0,234.0,189.0,182.0,195.0,223.0,252.0,240.0,238.0,235.0,224.0,217.0,222.0,216.0,212.0,216.0,277.0,243.0,257.0,258.0,250.0,269.0,250.0,313.0,291.0,281.0,257.0,242.0,226.0,182.0,173.0,162.0,154.0,159.0,157.0,105.0,120.0,136.0,125.0,117.0,119.0,105.0,128.0,146.0,112.0,138.0,125.0,129.0,100.0],"pred":[96.1,146.6,194.9,217.8,242.6,250.7,264.9,267.4,231.7,216.4,224.0,214.7,196.3,185.4,200.4,207.9,198.3,213.9,205.2,213.3,202.1,209.6,220.4,234.0,226.1,190.4,178.9,187.2,213.6,241.2,235.8,231.9,218.6,223.9,223.0,224.2,216.9,228.5,225.2,229.1,246.3,260.1,268.2,261.9,262.8,275.8,263.7,275.3,270.6,241.7,234.2,225.8,202.6,178.4,149.5,151.0,144.3,136.6,123.7,115.7,116.4,115.0,111.5,109.9,110.7,104.1,111.5,113.5,103.4,124.8,108.3,95.4],"pers":[null,106.0,148.0,208.0,249.0,243.0,278.0,279.0,257.0,229.0,259.0,224.0,245.0,188.0,188.0,203.0,220.0,190.0,219.0,199.0,222.0,211.0,213.0,197.0,276.0,234.0,189.0,182.0,195.0,223.0,252.0,240.0,238.0,235.0,224.0,217.0,222.0,216.0,212.0,216.0,277.0,243.0,257.0,258.0,250.0,269.0,250.0,313.0,291.0,281.0,257.0,242.0,226.0,182.0,173.0,162.0,154.0,159.0,157.0,105.0,120.0,136.0,125.0,117.0,119.0,105.0,128.0,146.0,112.0,138.0,125.0,129.0]};
+const HOURLY = {"Weekday":[84.2,48.5,25.2,26.5,46.8,118.2,304.1,459.5,430.9,396.9,410.9,429.3,384.2,443.3,448.4,459.1,500.8,514.9,477.7,380.5,290.5,259.0,232.0,177.2],"Weekend":[230.0,182.6,157.2,134.2,115.9,99.7,112.7,167.4,238.6,307.8,364.7,403.2,404.3,424.4,438.8,441.1,466.0,438.3,385.3,324.3,274.4,243.5,241.2,225.1]};
+const C = { model: '#0A7FA0', alt: '#D97A00', third: '#8E44AD', ref: '#2b3440' };
+const NS = 'http://www.w3.org/2000/svg';
+const fmt = (v, d = 1) => v == null ? '–' : v.toLocaleString('sl-SI', { minimumFractionDigits: d, maximumFractionDigits: d });
+
+function el(tag, attrs = {}, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function onResize(fn) { let raf = 0; addEventListener('resize', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(fn); }); }
+function tipFor(box) { let t = box.querySelector('.tip'); if (!t) { t = document.createElement('div'); t.className = 'tip hidden'; box.appendChild(t); } return t; }
+function showTip(box, tip, x, y, title, rows) {
+  tip.replaceChildren();
+  const h = document.createElement('div'); h.className = 'small'; h.textContent = title; tip.appendChild(h);
+  for (const [name, val, color, box_] of rows) {
+    const r = document.createElement('div');
+    const k = document.createElement('span'); k.className = 'key' + (box_ ? ' box' : ''); k.style[box_ ? 'background' : 'borderColor'] = color;
+    const b = document.createElement('b'); b.textContent = val;
+    r.append(k, b, document.createTextNode(' ' + name)); tip.appendChild(r);
+  }
+  tip.classList.remove('hidden');
+  const bw = box.clientWidth, tw = tip.offsetWidth;
+  tip.style.left = Math.min(Math.max(x + 14, 0), bw - tw) + 'px';
+  tip.style.top = Math.max(y - tip.offsetHeight - 8, 0) + 'px';
+}
+function legend(id, series, onToggle, box = false) {
+  const L = document.getElementById(id); L.replaceChildren();
+  series.forEach((s, i) => {
+    const b = document.createElement('button');
+    b.setAttribute('aria-pressed', s.hidden ? 'false' : 'true');
+    const k = document.createElement('span'); k.className = 'key' + (box ? ' box' : '');
+    if (box) k.style.background = s.color; else { k.style.borderColor = s.color; if (s.dash) k.style.borderTopStyle = 'dashed'; }
+    b.append(k, document.createTextNode(s.name));
+    if (onToggle) b.onclick = () => { s.hidden = !s.hidden; b.setAttribute('aria-pressed', s.hidden ? 'false' : 'true'); onToggle(); };
+    else b.disabled = true;
+    L.appendChild(b);
+  });
+}
+function yAxis(svg, P, W, H, yMax, step, label) {
+  const g = el('g', { class: 'grid' }, svg), a = el('g', { class: 'axis' }, svg);
+  for (let v = 0; v <= yMax; v += step) {
+    const y = P.t + (1 - v / yMax) * (H - P.t - P.b);
+    el('line', { x1: P.l, x2: W - P.r, y1: y, y2: y }, g);
+    el('text', { x: P.l - 8, y: y + 4, 'text-anchor': 'end' }, a).textContent = v;
+  }
+  if (label) el('text', { x: P.l, y: P.t - 10, class: 'lbl' }, a).textContent = label;
+}
+
+// Line chart with crosshair + one tooltip listing every series.
+function lineChart(id, legendId, { labels, series, yMax, step, unit, every = 1, title }) {
+  const box = document.getElementById(id), P = { l: 44, r: 12, t: 28, b: 34 };
+  let W = 640, H = 320;
+  const x = (i) => P.l + i * (W - P.l - P.r) / (labels.length - 1);
+  const y = (v) => P.t + (1 - v / yMax) * (H - P.t - P.b);
+  function draw() {
+    W = Math.max(320, box.clientWidth || 640); H = Math.round(Math.min(360, Math.max(240, W * 0.5)));
+    box.querySelector('svg')?.remove();
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': title });
+    box.prepend(svg);
+    yAxis(svg, P, W, H, yMax, step, unit);
+    const a = el('g', { class: 'axis' }, svg);
+    labels.forEach((l, i) => { if (i % every === 0) el('text', { x: x(i), y: H - P.b + 18, 'text-anchor': 'middle' }, a).textContent = l; });
+    for (const s of series) {
+      if (s.hidden) continue;
+      let d = '';
+      s.values.forEach((v, i) => { if (v != null) d += (d && s.values[i - 1] != null ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(v).toFixed(1); });
+      el('path', { d, fill: 'none', stroke: s.color, 'stroke-width': s.width || 2, 'stroke-dasharray': s.dash || '', 'stroke-linejoin': 'round' }, svg);
+    }
+    const hair = el('line', { y1: P.t, y2: H - P.b, stroke: '#9aa5b1', 'stroke-width': 1, visibility: 'hidden' }, svg);
+    const dots = series.map((s) => el('circle', { r: 4, fill: s.color, stroke: '#fff', 'stroke-width': 2, visibility: 'hidden' }, svg));
+    const hit = el('rect', { x: P.l, y: P.t, width: W - P.l - P.r, height: H - P.t - P.b, fill: 'transparent', tabindex: 0 }, svg);
+    const tip = tipFor(box);
+    const at = (i) => {
+      hair.setAttribute('x1', x(i)); hair.setAttribute('x2', x(i)); hair.setAttribute('visibility', 'visible');
+      series.forEach((s, k) => { const v = s.values[i]; const on = !s.hidden && v != null; dots[k].setAttribute('visibility', on ? 'visible' : 'hidden'); if (on) { dots[k].setAttribute('cx', x(i)); dots[k].setAttribute('cy', y(v)); } });
+      const r = svg.getBoundingClientRect(), sc = r.width / W;
+      showTip(box, tip, x(i) * sc, P.t * sc + 40, labels[i], series.filter((s) => !s.hidden).map((s) => [s.name, fmt(s.values[i]), s.color]));
+    };
+    let cur = 0;
+    hit.addEventListener('pointermove', (e) => { const r = svg.getBoundingClientRect(); cur = Math.round(((e.clientX - r.left) * W / r.width - P.l) / (W - P.l - P.r) * (labels.length - 1)); at(Math.max(0, Math.min(labels.length - 1, cur))); });
+    hit.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { cur = Math.max(0, Math.min(labels.length - 1, cur + (e.key === 'ArrowRight' ? 1 : -1))); at(cur); e.preventDefault(); } });
+    hit.addEventListener('focus', () => at(cur));
+    const off = () => { tip.classList.add('hidden'); hair.setAttribute('visibility', 'hidden'); dots.forEach((d) => d.setAttribute('visibility', 'hidden')); };
+    hit.addEventListener('pointerleave', off); hit.addEventListener('blur', off);
+  }
+  legend(legendId, series, draw);
+  draw();
+  onResize(draw);
+}
+
+// Grouped bars; groups = categories, series = bars inside a group. Optional [min,max] whiskers.
+function barChart(id, legendId, { groups, series, yMax, step, unit, title, digits = 1 }) {
+  const box = document.getElementById(id); box.replaceChildren();
+  const W = Math.max(320, box.clientWidth || 640), H = Math.round(Math.min(360, Math.max(260, W * 0.5))), P = { l: 44, r: 12, t: 28, b: groups.some((g) => g.includes('\n')) ? 48 : 34 };
+  const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': title }); box.appendChild(svg);
+  yAxis(svg, P, W, H, yMax, step, unit);
+  const y = (v) => P.t + (1 - v / yMax) * (H - P.t - P.b);
+  const gw = (W - P.l - P.r) / groups.length, bw = Math.min(40, (gw * 0.8) / series.length - 2);
+  const tip = tipFor(box), a = el('g', { class: 'axis' }, svg);
+  groups.forEach((gname, gi) => {
+    const cx = P.l + gw * (gi + 0.5);
+    gname.split('\n').forEach((line, li) => { el('text', { x: cx, y: H - P.b + 18 + li * 14, 'text-anchor': 'middle' }, a).textContent = line; });
+    series.forEach((s, si) => {
+      const v = s.values[gi]; if (v == null) return;
+      const bx = cx - (series.length * (bw + 2)) / 2 + si * (bw + 2) + 1, top = y(v), base = y(0);
+      el('path', { d: `M${bx} ${base}V${top + 4}Q${bx} ${top} ${bx + 4} ${top}H${bx + bw - 4}Q${bx + bw} ${top} ${bx + bw} ${top + 4}V${base}Z`, fill: s.color }, svg);
+      if (s.range) { const [lo, hi] = s.range[gi]; const mx = bx + bw / 2; el('path', { d: `M${mx} ${y(lo)}V${y(hi)}M${mx - 4} ${y(lo)}H${mx + 4}M${mx - 4} ${y(hi)}H${mx + 4}`, stroke: C.ref, 'stroke-width': 1.5 }, svg); }
+      if (s.labels) el('text', { x: bx + bw / 2, y: (s.range ? y(s.range[gi][1]) : top) - 6, 'text-anchor': 'middle', class: 'val' }, svg).textContent = fmt(v, digits);
+      const hit = el('rect', { x: bx - 1, y: P.t, width: bw + 2, height: base - P.t, fill: 'transparent', tabindex: 0 }, svg);
+      const show = () => { const r = svg.getBoundingClientRect(), sc = r.width / W; const rows = [[s.name, fmt(v, digits) + (s.range ? `  (${fmt(s.range[gi][0], digits)}–${fmt(s.range[gi][1], digits)})` : ''), s.color, true]]; showTip(box, tip, (bx + bw) * sc, top * sc, gname.replace('\n', ' '), rows); };
+      hit.addEventListener('pointermove', show); hit.addEventListener('focus', show);
+      const off = () => tip.classList.add('hidden'); hit.addEventListener('pointerleave', off); hit.addEventListener('blur', off);
+    });
+  });
+  if (legendId) legend(legendId, series, null, true);
+}
+
+// Dot + interval plot around zero (for H3).
+function ciChart(id, rows, title) {
+  const box = document.getElementById(id); box.replaceChildren();
+  const W = Math.max(320, box.clientWidth || 640), H = 200, P = { l: 56, r: 150, t: 20, b: 34 }, lo = -0.1, hi = 0.2;
+  const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': title }); box.appendChild(svg);
+  const x = (v) => P.l + (v - lo) / (hi - lo) * (W - P.l - P.r);
+  const g = el('g', { class: 'grid' }, svg), a = el('g', { class: 'axis' }, svg);
+  for (let v = -0.1; v <= 0.2001; v += 0.05) { el('line', { x1: x(v), x2: x(v), y1: P.t, y2: H - P.b }, g); el('text', { x: x(v), y: H - P.b + 18, 'text-anchor': 'middle' }, a).textContent = fmt(v, 2); }
+  el('line', { x1: x(0), x2: x(0), y1: P.t, y2: H - P.b, stroke: C.ref, 'stroke-width': 1.5 }, svg);
+  rows.forEach((r, i) => {
+    const yy = P.t + (i + 0.5) * (H - P.t - P.b) / rows.length;
+    el('text', { x: P.l - 10, y: yy + 4, 'text-anchor': 'end', class: 'val' }, svg).textContent = r.name;
+    el('line', { x1: x(r.lo), x2: x(r.hi), y1: yy, y2: yy, stroke: r.color, 'stroke-width': 3, 'stroke-linecap': 'round' }, svg);
+    el('circle', { cx: x(r.v), cy: yy, r: 7, fill: r.color, stroke: '#fff', 'stroke-width': 2 }, svg);
+    el('text', { x: x(r.hi) + 10, y: yy + 4, class: 'val' }, svg).textContent = `${fmt(r.v, 3)} [${fmt(r.lo, 3)}; ${fmt(r.hi, 3)}]`;
+  });
+}
+
+// --- intersection demo ---
+(function demo() {
+  const car = document.getElementById('car'), red = document.getElementById('lRed'), green = document.getElementById('lGreen');
+  const T = {
+    fixed: ['Fiksni plan', 'Rdeča traja, kolikor je bilo določeno vnaprej. Vozilo stoji, čeprav prečno ne pelje nihče.', 'Prečna cesta je prazna, a plan vztraja pri rdeči.', 7.5],
+    predict: ['Z napovedjo', 'Sistem ve, da iz te smeri prihaja promet, in zeleno prižge pravočasno. Vozilo zapelje brez ustavljanja.', 'Napoved pove, kdaj bo promet prišel: zelena je že prižgana.', 2.2],
+  };
+  let mode = 'fixed', raf = 0;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const btns = document.querySelectorAll('#demo [data-mode]');
+  btns.forEach((b) => b.onclick = () => { mode = b.dataset.mode; btns.forEach((o) => o.setAttribute('aria-pressed', o === b)); reset(); run(); });
+  function setLight(isGreen) { red.setAttribute('fill', isGreen ? '#4a1a1a' : '#e8312a'); green.setAttribute('fill', isGreen ? '#2ecc40' : '#2a3a2a'); }
+  function reset() {
+    cancelAnimationFrame(raf); const [h, t, n] = T[mode];
+    document.getElementById('demoHead').textContent = h; document.getElementById('demoText').textContent = t; document.getElementById('demoNote').textContent = n;
+    car.setAttribute('transform', 'translate(-90 136)'); setLight(false);
+    document.getElementById('waitS').textContent = '0 s'; document.getElementById('stops').textContent = '0';
+  }
+  function run() {
+    reset();
+    const greenAt = T[mode][3], stopX = 290, speed = 110; // px per animation second
+    const arrive = (stopX + 90) / speed, waitFor = Math.max(greenAt - arrive, 0);
+    let t0 = null;
+    function frame(ts) {
+      if (t0 === null) t0 = ts;
+      const t = (ts - t0) / 1000; // position follows elapsed time, so slow frame rates don't slow the car
+      setLight(t >= greenAt);
+      const xPos = t < arrive ? -90 + speed * t : t < arrive + waitFor ? stopX : stopX + speed * (t - arrive - waitFor);
+      const waited = Math.min(Math.max(t - arrive, 0), waitFor);
+      car.setAttribute('transform', `translate(${xPos.toFixed(1)} 136)`);
+      document.getElementById('waitS').textContent = Math.round(waited * 8) + ' s'; // 1 animation s ≈ 8 s on the road
+      document.getElementById('stops').textContent = waitFor > 0 && t >= arrive ? '1' : '0';
+      if (xPos < 640) raf = requestAnimationFrame(frame);
+    }
+    if (reduce) { // no motion: show the end state
+      const w = Math.round(waitFor * 8);
+      setLight(true); car.setAttribute('transform', 'translate(470 136)');
+      document.getElementById('waitS').textContent = Math.max(w, 0) + ' s'; document.getElementById('stops').textContent = w > 0 ? '1' : '0';
+      return;
+    }
+    raf = requestAnimationFrame(frame);
+  }
+  document.getElementById('demoPlay').onclick = run;
+  reset();
+})();
+
+// --- guess cards ---
+const drawn = {};
+document.querySelectorAll('.guess').forEach((card, i) => {
+  card.querySelectorAll('[data-g]').forEach((b) => b.onclick = () => {
+    card.querySelectorAll('[data-g]').forEach((o) => o.setAttribute('aria-pressed', o === b));
+    const right = b.dataset.g === card.dataset.answer;
+    let note = card.querySelector('.guessNote');
+    if (!note) { note = document.createElement('span'); note.className = 'small guessNote'; card.querySelector('.row').appendChild(note); }
+    note.textContent = right ? 'Prav si uganil.' : 'Podatki pravijo drugače.';
+    card.querySelector('.reveal').classList.remove('hidden');
+    if (!drawn[i]) { drawn[i] = true; [drawH1, drawH2, drawH3][i](); }
+  });
+});
+
+function drawH1() {
+  onResize(drawH1Now); drawH1Now();
+}
+function drawH1Now() {
+  barChart('h1Chart', 'h1Legend', {
+    title: 'Testni MAE po metodi in horizontu', unit: 'MAE (vozil/uro/pas)', yMax: 120, step: 20,
+    groups: ['Persistence', 'Zgodovinsko\npovprečje', 'TrafficTwin\n(HGB)'],
+    series: [
+      { name: '15 min vnaprej', color: C.model, values: [103.00, 88.21, 76.68], labels: true },
+      { name: '30 min vnaprej', color: C.alt, values: [107.67, 88.13, 77.68], labels: true },
+    ],
+  });
+}
+function drawH2() {
+  lineChart('h2Chart', 'h2Legend', {
+    title: 'Povprečni tok po urah, delovni dan proti vikendu', unit: 'vozil/uro/pas', yMax: 600, step: 100, every: 3,
+    labels: [...Array(24).keys()].map((h) => h + ':00'),
+    series: [
+      { name: 'Delovni dan', color: C.model, values: HOURLY.Weekday },
+      { name: 'Vikend', color: C.alt, values: HOURLY.Weekend },
+    ],
+  });
+}
+function drawH3() {
+  onResize(drawH3Now); drawH3Now();
+}
+function drawH3Now() {
+  ciChart('h3Chart', [
+    { name: '15 min', v: 0.097, lo: 0.038, hi: 0.152, color: C.model },
+    { name: '30 min', v: 0.031, lo: -0.054, hi: 0.117, color: C.alt },
+  ], 'Izboljšanje MAE po dodatku vremena z intervali zaupanja');
+}
+
+// --- forecast day ---
+lineChart('fcChart', 'fcLegend', {
+  title: 'Napoved proti meritvi, 20. 11. 2015', unit: 'vozil na 15 min', yMax: 350, step: 50, every: 8, labels: FC.t,
+  series: [
+    { name: 'Meritev', color: C.ref, values: FC.obs, width: 1.75 },
+    { name: 'TrafficTwin', color: C.model, values: FC.pred, width: 2.5 },
+    { name: 'Persistence', color: C.alt, values: FC.pers, dash: '6 4' },
+  ],
+});
+
+// --- simulation results (same file the replay uses) ---
+(async function sim() {
+  const box = document.getElementById('simChart');
+  let scen;
+  try { scen = await (await fetch('simulation/data/scenarios.json')).json(); }
+  catch { box.innerHTML = '<p class="small">Rezultatov simulacije ni bilo mogoče naložiti.</p>'; return; }
+  const DAY = { workday1: 'del. dan 1', workday2: 'del. dan 2', weekend: 'vikend' };
+  const groups = scen.map((s) => `${s.intersection}\n${DAY[s.day] || s.day}`);
+  function draw(suffix) {
+    const mk = (name, key, color) => ({ name, color, values: scen.map((s) => s.repeated[key]?.wait_median ?? null), range: scen.map((s) => [s.repeated[key]?.wait_min, s.repeated[key]?.wait_max]) });
+    barChart('simChart', 'simLegend', {
+      title: 'Povprečno čakanje po scenariju in načinu krmiljenja', unit: 'čakanje na vozilo [s]', yMax: 60, step: 10, digits: 1,
+      groups,
+      series: [mk('Fiksni plan', 'vanilla', C.third), mk('Kamere', 'cameras' + suffix, C.alt), mk('Kamere + naš model', 'ml' + suffix, C.model)],
+    });
+  }
+  const btns = document.querySelectorAll('[data-fail]');
+  let cur = '';
+  btns.forEach((b) => b.onclick = () => { btns.forEach((o) => o.setAttribute('aria-pressed', o === b)); draw(cur = b.dataset.fail); });
+  draw(''); onResize(() => draw(cur));
+})();
+</script>
+</body>
+</html>
