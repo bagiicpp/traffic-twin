@@ -30,9 +30,9 @@ const POLICIES = ['vanilla', 'cameras', 'ml'];
 const SPEEDS = [1, 30, 300, 1000];
 const VIEW = 95;               // m shown from the centre to the nearest canvas edge
 const CAR_LEN = 7, CAR_WID = 3.2;  // m, drawn larger than real cars so they read at a glance
-const COLORS = { stopped: '#d73027', slow: '#f0a202', moving: '#1a9850', green: '#2ecc40', yellow: '#ffb000', red: '#e8312a' };
+const COLORS = { stopped: '#d92f45', slow: '#e09a12', moving: '#0c9a63', green: '#22c97f', yellow: '#ffb547', red: '#ff5c6c' };  // site/index.html palette
 const $ = (id) => document.getElementById(id);
-// Map colours can be themed from CSS (index.html ?theme=dark); defaults are the original light map.
+// Map colours come from CSS variables in index.html, which match the story page.
 const cssVar = (n, d) => getComputedStyle(document.documentElement).getPropertyValue(n).trim() || d;
 const MAP = { bg: cssVar('--map-bg', '#dfe5d8'), road: cssVar('--map-road', '#50565d'), mark: cssVar('--map-mark', '#f4f4f4') };
 
@@ -144,7 +144,7 @@ function draw(panel) {
       const ch = s[i];
       ctx.fillStyle = 'Gg'.includes(ch) ? COLORS.green : 'yYu'.includes(ch) ? COLORS.yellow : COLORS.red;
       ctx.beginPath(); ctx.arc(X(x), Y(y), rad, 0, 7); ctx.fill();
-      ctx.lineWidth = Math.max(2, 0.45 * k); ctx.strokeStyle = '#111'; ctx.stroke();
+      ctx.lineWidth = Math.max(2, 0.45 * k); ctx.strokeStyle = '#0b1324'; ctx.stroke();
     }
   }
 }
