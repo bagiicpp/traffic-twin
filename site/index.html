@@ -10,34 +10,34 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #070b16; --bg2: #0e1424; --card: rgba(255,255,255,.035); --card-hi: rgba(255,255,255,.06);
-    --line: rgba(255,255,255,.08); --line-hi: rgba(255,255,255,.16);
-    --ink: #eef2f8; --soft: #b7c1d1; --muted: #7f8ba0;
-    --red: #ff5c6c; --amber: #ffb547; --green: #34e89e;
-    --s-model: #26A5D4; --s-alt: #E07A1F; --s-third: #9887EF; --s-ref: #d5dbe5;
+    --bg: #f5f7fa; --bg2: #e9edf3; --card: #ffffff; --card-hi: #eef2f7;
+    --line: rgba(11,19,36,.12); --line-hi: rgba(11,19,36,.24);
+    --ink: #0b1324; --soft: #3a4558; --muted: #646f83;
+    --red: #d92f45; --amber: #c27400; --green: #0c9a63;
+    --s-model: #1A8FC0; --s-alt: #D96F12; --s-third: #7B68DE; --s-ref: #4a5466;
     --head: "Space Grotesk", "Inter", system-ui, sans-serif;
     --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
     --ease: cubic-bezier(.2,.75,.2,1);
   }
   * { box-sizing: border-box; }
-  html { scroll-snap-type: y mandatory; scroll-behavior: smooth; background: var(--bg); color-scheme: dark; }
+  html { scroll-snap-type: y mandatory; scroll-behavior: smooth; background: var(--bg); color-scheme: light; }
   body { margin: 0; font: 400 clamp(15px, .55vw + 10px, 19px)/1.6 var(--body); color: var(--ink); background: var(--bg); -webkit-font-smoothing: antialiased; }
-  /* ambient glow behind everything: city lights at night */
+  /* soft ambient tint behind everything */
   body::before { content: ""; position: fixed; inset: -20%; z-index: -1; pointer-events: none;
-    background: radial-gradient(40% 35% at 15% 10%, rgba(38,165,212,.16), transparent 70%),
-                radial-gradient(35% 30% at 90% 85%, rgba(224,122,31,.12), transparent 70%),
+    background: radial-gradient(40% 35% at 15% 10%, rgba(38,165,212,.10), transparent 70%),
+                radial-gradient(35% 30% at 90% 85%, rgba(224,122,31,.07), transparent 70%),
                 radial-gradient(30% 30% at 75% 15%, rgba(152,135,239,.08), transparent 70%); }
-  a { color: #7fd3f2; text-decoration: none; border-bottom: 1px solid rgba(127,211,242,.35); }
-  a:hover { border-color: #7fd3f2; }
+  a { color: #1677a3; text-decoration: none; border-bottom: 1px solid rgba(22,119,163,.35); }
+  a:hover { border-color: #1677a3; }
   h1, h2, h3 { font-family: var(--head); letter-spacing: -.02em; margin: 0; font-weight: 600; }
   h1 { font-size: clamp(42px, 6.2vw, 96px); line-height: 1.02; }
   h2 { font-size: clamp(30px, 3.4vw, 54px); line-height: 1.08; }
   h3 { font-size: clamp(18px, 1.2vw + 6px, 24px); line-height: 1.25; }
   p { margin: 0; }
   kbd { font: 500 12px var(--body); border: 1px solid var(--line-hi); border-bottom-width: 2px; border-radius: 6px; padding: 1px 7px; color: var(--soft); }
-  .grad { background: linear-gradient(100deg, #fff 10%, #9fe0f7 55%, #34e89e 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .grad { background: linear-gradient(100deg, #0b1324 10%, #1A8FC0 55%, #0c9a63 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .kicker { font: 600 13px/1 var(--body); letter-spacing: .18em; text-transform: uppercase; color: var(--s-model); display: inline-flex; align-items: center; gap: 10px; }
-  .kicker::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; box-shadow: 0 0 12px currentColor; }
+  .kicker::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
   .lead { font-size: clamp(17px, .7vw + 11px, 22px); color: var(--soft); max-width: 42ch; line-height: 1.55; }
   .muted { color: var(--muted); }
   .small { font-size: .82em; color: var(--muted); }
@@ -52,15 +52,15 @@
   .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: clamp(24px, 4vw, 64px); align-items: center; flex: 1; min-height: 0; }
   .split.charty { grid-template-columns: minmax(0, 1.6fr) minmax(260px, 1fr); align-items: stretch; }
   .stack { display: flex; flex-direction: column; gap: 18px; min-height: 0; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: clamp(18px, 2vw, 28px); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: clamp(18px, 2vw, 28px); box-shadow: 0 1px 2px rgba(11,19,36,.05), 0 8px 24px -12px rgba(11,19,36,.12); }
 
   /* chrome: progress, dots, counter */
-  #progress { position: fixed; top: 0; left: 0; height: 3px; width: 0; z-index: 50; background: linear-gradient(90deg, var(--s-model), var(--green)); box-shadow: 0 0 14px rgba(52,232,158,.6); transition: width .5s var(--ease); }
+  #progress { position: fixed; top: 0; left: 0; height: 3px; width: 0; z-index: 50; background: linear-gradient(90deg, var(--s-model), var(--green));  transition: width .5s var(--ease); }
   #dots { position: fixed; right: 22px; top: 50%; transform: translateY(-50%); z-index: 40; display: flex; flex-direction: column; gap: 10px; }
-  #dots button { all: unset; cursor: pointer; width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,.18); position: relative; transition: transform .3s var(--ease), background .3s; }
-  #dots button:hover { background: rgba(255,255,255,.5); }
-  #dots button[aria-current=true] { background: var(--ink); transform: scale(1.35); box-shadow: 0 0 12px rgba(255,255,255,.5); }
-  #dots button span { position: absolute; right: 22px; top: 50%; transform: translate(6px, -50%); white-space: nowrap; font-size: 13px; color: var(--soft); background: rgba(14,20,36,.9); border: 1px solid var(--line); padding: 4px 10px; border-radius: 8px; opacity: 0; pointer-events: none; transition: .25s var(--ease); }
+  #dots button { all: unset; cursor: pointer; width: 10px; height: 10px; border-radius: 50%; background: rgba(11,19,36,.18); position: relative; transition: transform .3s var(--ease), background .3s; }
+  #dots button:hover { background: rgba(11,19,36,.45); }
+  #dots button[aria-current=true] { background: var(--ink); transform: scale(1.35); }
+  #dots button span { position: absolute; right: 22px; top: 50%; transform: translate(6px, -50%); white-space: nowrap; font-size: 13px; color: var(--soft); background: rgba(255,255,255,.95); border: 1px solid var(--line); padding: 4px 10px; border-radius: 8px; opacity: 0; pointer-events: none; transition: .25s var(--ease); }
   #dots button:hover span, #dots button:focus-visible span { opacity: 1; transform: translate(0, -50%); }
   #dots button:focus-visible { outline: 2px solid var(--s-model); outline-offset: 4px; }
   #hud { position: fixed; left: 24px; bottom: 18px; z-index: 40; display: flex; gap: 14px; align-items: center; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -79,34 +79,34 @@
   .authors b { color: var(--ink); font-weight: 500; }
   .hint { position: absolute; left: 50%; bottom: 34px; transform: translateX(-50%); font-size: 13px; color: var(--muted); display: flex; gap: 10px; align-items: center; animation: bob 2.4s ease-in-out infinite; }
   @keyframes bob { 50% { transform: translate(-50%, 6px); } }
-  .tl { width: min(220px, 60%); margin: 0 auto; display: block; filter: drop-shadow(0 30px 60px rgba(0,0,0,.6)); }
+  .tl { width: min(220px, 60%); margin: 0 auto; display: block; filter: drop-shadow(0 24px 40px rgba(11,19,36,.25)); }
   .tl .lamp { transition: opacity .5s; }
 
   /* intersection scene */
-  .scene { position: relative; border-radius: 26px; overflow: hidden; border: 1px solid var(--line); background: #0b1222; box-shadow: 0 40px 80px -30px rgba(0,0,0,.7); }
+  .scene { position: relative; border-radius: 26px; overflow: hidden; border: 1px solid var(--line); background: #e6ebf2; box-shadow: 0 30px 60px -30px rgba(11,19,36,.25); }
   .scene svg { display: block; width: 100%; height: auto; }
   .scene .status { position: absolute; left: 18px; top: 16px; display: flex; gap: 10px; flex-wrap: wrap; }
-  .pill { font: 600 13px var(--body); padding: 6px 12px; border-radius: 999px; background: rgba(7,11,22,.75); border: 1px solid var(--line-hi); color: var(--soft); backdrop-filter: blur(8px); display: inline-flex; gap: 8px; align-items: center; }
+  .pill { font: 600 13px var(--body); padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.85); border: 1px solid var(--line-hi); color: var(--soft); backdrop-filter: blur(8px); display: inline-flex; gap: 8px; align-items: center; }
   .pill .led { width: 8px; height: 8px; border-radius: 50%; background: var(--red); color: var(--red); box-shadow: 0 0 10px currentColor; }
   .meter { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
   .num { font: 600 clamp(40px, 4.6vw, 76px)/1 var(--head); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
-  .num.red { color: var(--red); text-shadow: 0 0 30px rgba(255,92,108,.35); }
-  .num.green { color: var(--green); text-shadow: 0 0 30px rgba(52,232,158,.35); }
+  .num.red { color: var(--red); }
+  .num.green { color: var(--green); }
   .strip { margin-top: 14px; }
-  .strip .bar { position: relative; height: 12px; border-radius: 999px; display: flex; background: rgba(255,255,255,.05); }
+  .strip .bar { position: relative; height: 12px; border-radius: 999px; display: flex; background: rgba(11,19,36,.06); }
   .strip .bar i { display: block; height: 100%; }
   .strip .bar i:first-child { border-radius: 999px 0 0 999px; } .strip .bar i:last-of-type { border-radius: 0 999px 999px 0; }
   .strip .marks { position: relative; height: 34px; font-size: 12px; color: var(--muted); }
   .strip .marks span { position: absolute; top: 8px; transform: translateX(-50%); white-space: nowrap; }
   .strip .marks span::before { content: ""; position: absolute; left: 50%; top: -20px; width: 2px; height: 16px; background: currentColor; border-radius: 2px; }
-  .strip .head { position: absolute; top: -4px; width: 3px; height: 20px; background: #fff; border-radius: 3px; box-shadow: 0 0 10px #fff; left: 0; }
+  .strip .head { position: absolute; top: -4px; width: 3px; height: 20px; background: var(--ink); border-radius: 3px; left: 0; }
 
   /* steps + stats */
   .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
   .step { position: relative; }
-  .step .ico { width: 54px; height: 54px; border-radius: 16px; display: grid; place-items: center; margin-bottom: 18px; background: linear-gradient(135deg, rgba(38,165,212,.25), rgba(38,165,212,.05)); border: 1px solid rgba(38,165,212,.35); }
-  .step .ico svg { width: 26px; height: 26px; stroke: #9fe0f7; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-  .step .n { position: absolute; right: 20px; top: 14px; font: 600 40px var(--head); color: rgba(255,255,255,.07); }
+  .step .ico { width: 54px; height: 54px; border-radius: 16px; display: grid; place-items: center; margin-bottom: 18px; background: linear-gradient(135deg, rgba(38,165,212,.16), rgba(38,165,212,.04)); border: 1px solid rgba(38,165,212,.35); }
+  .step .ico svg { width: 26px; height: 26px; stroke: var(--s-model); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .step .n { position: absolute; right: 20px; top: 14px; font: 600 40px var(--head); color: rgba(11,19,36,.07); }
   .step p { color: var(--soft); margin-top: 8px; font-size: .95em; }
   .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
   .stat .num { font-size: clamp(44px, 5vw, 84px); }
@@ -118,8 +118,8 @@
   .hyp h3 { margin: 14px 0 10px; }
   .verdict { display: inline-flex; align-items: center; gap: 10px; font: 600 15px var(--body); padding: 8px 14px 8px 10px; border-radius: 999px; border: 1px solid; }
   .verdict svg { width: 18px; height: 18px; flex: none; }
-  .verdict.yes { color: var(--green); border-color: rgba(52,232,158,.35); background: rgba(52,232,158,.08); }
-  .verdict.no { color: var(--amber); border-color: rgba(255,181,71,.35); background: rgba(255,181,71,.08); }
+  .verdict.yes { color: var(--green); border-color: rgba(12,154,99,.4); background: rgba(12,154,99,.08); }
+  .verdict.no { color: var(--amber); border-color: rgba(194,116,0,.4); background: rgba(194,116,0,.08); }
   .h0 { font-size: .9em; color: var(--soft); display: grid; gap: 4px; }
   .h0 b { color: var(--ink); font-weight: 600; display: inline-block; width: 2.4em; }
   .big { display: flex; flex-direction: column; gap: 4px; }
@@ -139,7 +139,7 @@
   .chart svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
   .chart .ax { font: 500 12px var(--body); fill: var(--muted); }
   .chart .val { font: 600 13px var(--body); fill: var(--ink); font-variant-numeric: tabular-nums; }
-  .chart .grid line { stroke: rgba(255,255,255,.07); }
+  .chart .grid line { stroke: rgba(11,19,36,.09); }
   .chart .bar { transform-box: fill-box; transform-origin: 50% 100%; }
   .chart.anim .bar { animation: grow 1s var(--ease) both; animation-delay: calc(var(--i) * 45ms + 150ms); }
   .chart.anim .vl { animation: fade .6s ease both; animation-delay: calc(var(--i) * 45ms + 700ms); }
@@ -147,7 +147,7 @@
   @keyframes grow { from { transform: scaleY(0); } }
   @keyframes fade { from { opacity: 0; } }
   @keyframes draw { to { stroke-dashoffset: 0; } }
-  .tip { position: absolute; z-index: 5; pointer-events: none; background: rgba(14,20,36,.95); border: 1px solid var(--line-hi); border-radius: 12px; padding: 8px 12px; font-size: 13px; white-space: nowrap; box-shadow: 0 12px 30px rgba(0,0,0,.5); }
+  .tip { position: absolute; z-index: 5; pointer-events: none; background: rgba(255,255,255,.97); border: 1px solid var(--line-hi); border-radius: 12px; padding: 8px 12px; font-size: 13px; white-space: nowrap; box-shadow: 0 12px 30px rgba(11,19,36,.15); }
   .tip .t { color: var(--muted); font-size: 12px; margin-bottom: 2px; }
   .tip b { font: 600 15px var(--head); font-variant-numeric: tabular-nums; margin: 0 4px 0 6px; }
   .caption { font-size: 12.5px; color: var(--muted); line-height: 1.45; margin-top: 8px; }
@@ -163,7 +163,7 @@
   .tbl .verdict { font-size: 13px; padding: 4px 10px 4px 7px; }
 
   /* simulation slide */
-  .player { flex: 1; min-height: 0; border-radius: 22px; overflow: hidden; border: 1px solid var(--line); background: #0b1120; transition: border-color .3s, box-shadow .3s; }
+  .player { flex: 1; min-height: 0; border-radius: 22px; overflow: hidden; border: 1px solid var(--line); background: #eef1f4; transition: border-color .3s, box-shadow .3s; }
   .player iframe { width: 100%; height: 100%; border: 0; display: block; }
   .player.focus { border-color: rgba(38,165,212,.6); box-shadow: 0 0 0 4px rgba(38,165,212,.12); }
 
@@ -209,7 +209,7 @@
         <linearGradient id="hous" x1="0" x2="1"><stop offset="0" stop-color="#1b2335"/><stop offset="1" stop-color="#0f1626"/></linearGradient>
       </defs>
       <rect x="54" y="230" width="12" height="70" rx="3" fill="#141c2c"/>
-      <rect x="14" y="10" width="92" height="230" rx="26" fill="url(#hous)" stroke="rgba(255,255,255,.08)"/>
+      <rect x="14" y="10" width="92" height="230" rx="26" fill="url(#hous)" stroke="rgba(11,19,36,.2)"/>
       <circle cx="60" cy="58" r="26" fill="#2a1418"/><circle class="lamp" id="tlR" cx="60" cy="58" r="22" fill="#ff5c6c" filter="url(#glow)"/>
       <circle cx="60" cy="125" r="26" fill="#2a2214"/><circle class="lamp" id="tlA" cx="60" cy="125" r="22" fill="#ffb547" opacity=".08" filter="url(#glow)"/>
       <circle cx="60" cy="192" r="26" fill="#12261d"/><circle class="lamp" id="tlG" cx="60" cy="192" r="22" fill="#34e89e" opacity=".08" filter="url(#glow)"/>
@@ -408,7 +408,7 @@
     <div class="stack" style="gap:10px"><span class="kicker rv">Poglej sam</span><h2 class="rv" style="--d:1">Tri križišča, trije načini, hkrati</h2></div>
     <p class="small rv" style="--d:2">Izberi križišče in dan, nato <b style="color:var(--ink)">▶ Predvajaj</b> · <a href="simulation/" target="_blank" rel="noopener">odpri v novem oknu ↗</a></p>
   </div>
-  <div class="player rv" style="--d:2" id="player"><iframe src="simulation/?theme=dark&amp;embed" title="TrafficTwin: simulacija treh načinov krmiljenja semaforja"></iframe></div>
+  <div class="player rv" style="--d:2" id="player"><iframe src="simulation/?embed" title="TrafficTwin: simulacija treh načinov krmiljenja semaforja"></iframe></div>
 </section>
 
 <!-- 14 · closing -->
@@ -428,7 +428,7 @@
 <script>
 const FC = {"det":"ig11FD109_D28","day":"2015-11-20","t":["06:00","06:15","06:30","06:45","07:00","07:15","07:30","07:45","08:00","08:15","08:30","08:45","09:00","09:15","09:30","09:45","10:00","10:15","10:30","10:45","11:00","11:15","11:30","11:45","12:00","12:15","12:30","12:45","13:00","13:15","13:30","13:45","14:00","14:15","14:30","14:45","15:00","15:15","15:30","15:45","16:00","16:15","16:30","16:45","17:00","17:15","17:30","17:45","18:00","18:15","18:30","18:45","19:00","19:15","19:30","19:45","20:00","20:15","20:30","20:45","21:00","21:15","21:30","21:45","22:00","22:15","22:30","22:45","23:00","23:15","23:30","23:45"],"obs":[106.0,148.0,208.0,249.0,243.0,278.0,279.0,257.0,229.0,259.0,224.0,245.0,188.0,188.0,203.0,220.0,190.0,219.0,199.0,222.0,211.0,213.0,197.0,276.0,234.0,189.0,182.0,195.0,223.0,252.0,240.0,238.0,235.0,224.0,217.0,222.0,216.0,212.0,216.0,277.0,243.0,257.0,258.0,250.0,269.0,250.0,313.0,291.0,281.0,257.0,242.0,226.0,182.0,173.0,162.0,154.0,159.0,157.0,105.0,120.0,136.0,125.0,117.0,119.0,105.0,128.0,146.0,112.0,138.0,125.0,129.0,100.0],"pred":[96.1,146.6,194.9,217.8,242.6,250.7,264.9,267.4,231.7,216.4,224.0,214.7,196.3,185.4,200.4,207.9,198.3,213.9,205.2,213.3,202.1,209.6,220.4,234.0,226.1,190.4,178.9,187.2,213.6,241.2,235.8,231.9,218.6,223.9,223.0,224.2,216.9,228.5,225.2,229.1,246.3,260.1,268.2,261.9,262.8,275.8,263.7,275.3,270.6,241.7,234.2,225.8,202.6,178.4,149.5,151.0,144.3,136.6,123.7,115.7,116.4,115.0,111.5,109.9,110.7,104.1,111.5,113.5,103.4,124.8,108.3,95.4],"pers":[null,106.0,148.0,208.0,249.0,243.0,278.0,279.0,257.0,229.0,259.0,224.0,245.0,188.0,188.0,203.0,220.0,190.0,219.0,199.0,222.0,211.0,213.0,197.0,276.0,234.0,189.0,182.0,195.0,223.0,252.0,240.0,238.0,235.0,224.0,217.0,222.0,216.0,212.0,216.0,277.0,243.0,257.0,258.0,250.0,269.0,250.0,313.0,291.0,281.0,257.0,242.0,226.0,182.0,173.0,162.0,154.0,159.0,157.0,105.0,120.0,136.0,125.0,117.0,119.0,105.0,128.0,146.0,112.0,138.0,125.0,129.0]};
 const HOURLY = {"Weekday":[84.2,48.5,25.2,26.5,46.8,118.2,304.1,459.5,430.9,396.9,410.9,429.3,384.2,443.3,448.4,459.1,500.8,514.9,477.7,380.5,290.5,259.0,232.0,177.2],"Weekend":[230.0,182.6,157.2,134.2,115.9,99.7,112.7,167.4,238.6,307.8,364.7,403.2,404.3,424.4,438.8,441.1,466.0,438.3,385.3,324.3,274.4,243.5,241.2,225.1]};
-const C = { model: '#26A5D4', alt: '#E07A1F', third: '#9887EF', ref: '#d5dbe5' };
+const C = { model: '#1A8FC0', alt: '#D96F12', third: '#7B68DE', ref: '#4a5466' };
 const NS = 'http://www.w3.org/2000/svg';
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fmt = (v, d = 1) => v == null ? '–' : v.toLocaleString('sl-SI', { minimumFractionDigits: d, maximumFractionDigits: d });
@@ -533,19 +533,19 @@ function buildScene(section) {
           <linearGradient id="beam-${mode}" x1="0" x2="1"><stop offset="0" stop-color="#fff6c8" stop-opacity=".4"/><stop offset="1" stop-color="#fff6c8" stop-opacity="0"/></linearGradient>
           <linearGradient id="body-${mode}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5ff0b4"/><stop offset="1" stop-color="#19b878"/></linearGradient>
         </defs>
-        <rect width="800" height="440" fill="#0b1222"/>
-        <g fill="#111b2e" stroke="rgba(255,255,255,.04)">
+        <rect width="800" height="440" fill="#e6ebf2"/>
+        <g fill="#dde3eb" stroke="rgba(11,19,36,.05)">
           <rect x="20" y="20" width="400" height="140" rx="18"/><rect x="560" y="20" width="220" height="140" rx="18"/>
           <rect x="20" y="300" width="400" height="120" rx="18"/><rect x="560" y="300" width="220" height="120" rx="18"/>
         </g>
-        <g fill="#16233a">${blocks.map((x) => `<rect x="${x}" y="44" width="62" height="92" rx="8"/><rect x="${x}" y="324" width="62" height="72" rx="8"/>`).join('')}</g>
-        <rect x="0" y="180" width="800" height="100" fill="#1a2438"/>
-        <rect x="440" y="0" width="100" height="440" fill="#1a2438"/>
-        <rect x="440" y="180" width="100" height="100" fill="#1d2840"/>
-        <g stroke="#45526d" stroke-width="3" stroke-dasharray="18 16"><line x1="0" y1="230" x2="440" y2="230"/><line x1="540" y1="230" x2="800" y2="230"/><line x1="490" y1="0" x2="490" y2="180"/><line x1="490" y1="280" x2="490" y2="440"/></g>
-        <g fill="rgba(255,255,255,.18)">${[0, 1, 2, 3, 4, 5].map((k) => `<rect x="402" y="${186 + k * 16}" width="26" height="9" rx="2"/>`).join('')}</g>
-        <line x1="392" y1="232" x2="392" y2="278" stroke="#e8edf5" stroke-width="4"/>
-        <text x="552" y="206" fill="#56637f" font-size="13" font-family="Inter, sans-serif">prečna cesta: prazna</text>
+        <g fill="#cfd7e2">${blocks.map((x) => `<rect x="${x}" y="44" width="62" height="92" rx="8"/><rect x="${x}" y="324" width="62" height="72" rx="8"/>`).join('')}</g>
+        <rect x="0" y="180" width="800" height="100" fill="#8d97a7"/>
+        <rect x="440" y="0" width="100" height="440" fill="#8d97a7"/>
+        <rect x="440" y="180" width="100" height="100" fill="#848e9f"/>
+        <g stroke="#eef1f5" stroke-width="3" stroke-dasharray="18 16"><line x1="0" y1="230" x2="440" y2="230"/><line x1="540" y1="230" x2="800" y2="230"/><line x1="490" y1="0" x2="490" y2="180"/><line x1="490" y1="280" x2="490" y2="440"/></g>
+        <g fill="rgba(255,255,255,.75)">${[0, 1, 2, 3, 4, 5].map((k) => `<rect x="402" y="${186 + k * 16}" width="26" height="9" rx="2"/>`).join('')}</g>
+        <line x1="392" y1="232" x2="392" y2="278" stroke="#ffffff" stroke-width="4"/>
+        <text x="552" y="206" fill="#5b6679" font-size="13" font-family="Inter, sans-serif">prečna cesta: prazna</text>
         <g transform="translate(372 296)">
           <rect x="-4" y="40" width="8" height="70" rx="3" fill="#222c40"/>
           <rect x="-20" y="-4" width="40" height="92" rx="12" fill="#0e1424" stroke="rgba(255,255,255,.12)"/>
@@ -681,8 +681,8 @@ function lineChart(id, legendId, o) {
       if (s.dash) { p.setAttribute('stroke-dasharray', s.dash); p.setAttribute('class', 'vl'); p.style.setProperty('--i', 16); }
       else { p.setAttribute('class', 'ln'); p.style.setProperty('--i', si); p.style.setProperty('--len', Math.ceil(p.getTotalLength())); }
     });
-    const hair = el('line', { y1: P.t, y2: H - P.b, stroke: 'rgba(255,255,255,.35)', 'stroke-width': 1, visibility: 'hidden' }, svg);
-    const marks = o.series.map((s) => el('circle', { r: 5, fill: s.color, stroke: '#0e1424', 'stroke-width': 2.5, visibility: 'hidden' }, svg));
+    const hair = el('line', { y1: P.t, y2: H - P.b, stroke: 'rgba(11,19,36,.35)', 'stroke-width': 1, visibility: 'hidden' }, svg);
+    const marks = o.series.map((s) => el('circle', { r: 5, fill: s.color, stroke: '#fff', 'stroke-width': 2.5, visibility: 'hidden' }, svg));
     const hit = el('rect', { x: P.l, y: P.t, width: iw, height: ih, fill: 'transparent', tabindex: 0 }, svg);
     const tip = tipFor(box);
     let cur = 0;
@@ -718,7 +718,7 @@ function barChart(id, legendId, o) {
         const v = s.values[gi]; if (v == null) return;
         const bx = cx - (n * (bw + 3)) / 2 + si * (bw + 3) + 1.5, top = y(v), base = y(0), r = Math.min(6, bw / 2);
         el('path', { d: `M${bx} ${base}V${top + r}Q${bx} ${top} ${bx + r} ${top}H${bx + bw - r}Q${bx + bw} ${top} ${bx + bw} ${top + r}V${base}Z`, fill: s.color, class: 'bar', style: `--i:${k}` }, svg);
-        if (s.range) { const [lo, hi] = s.range[gi]; const mx = bx + bw / 2; el('path', { d: `M${mx} ${y(lo)}V${y(hi)}M${mx - 4} ${y(lo)}H${mx + 4}M${mx - 4} ${y(hi)}H${mx + 4}`, stroke: '#e8edf5', 'stroke-width': 1.5, 'stroke-opacity': .8, class: 'vl', style: `--i:${k}` }, svg); }
+        if (s.range) { const [lo, hi] = s.range[gi]; const mx = bx + bw / 2; el('path', { d: `M${mx} ${y(lo)}V${y(hi)}M${mx - 4} ${y(lo)}H${mx + 4}M${mx - 4} ${y(hi)}H${mx + 4}`, stroke: '#2a3344', 'stroke-width': 1.5, 'stroke-opacity': .8, class: 'vl', style: `--i:${k}` }, svg); }
         if (s.labels) el('text', { x: bx + bw / 2, y: top - 8, 'text-anchor': 'middle', class: 'val vl', style: `--i:${k}` }, svg).textContent = fmt(v, o.digits ?? 1);
         const hit = el('rect', { x: bx - 1.5, y: P.t, width: bw + 3, height: base - P.t, fill: 'transparent', tabindex: 0 }, svg);
         const show = () => showTip(box, tip, bx + bw, top, gname.replace('\n', ' '), [[s.name, fmt(v, o.digits ?? 1) + (s.range ? `  (${fmt(s.range[gi][0])}–${fmt(s.range[gi][1])})` : ''), s.color, true]]);
@@ -740,14 +740,14 @@ function ciChart(id, rows, title) {
     const x = (v) => P.l + (v - lo) / (hi - lo) * iw;
     const g = el('g', { class: 'grid' }, svg);
     for (let v = lo; v <= hi + 1e-9; v += 0.05) { el('line', { x1: x(v), x2: x(v), y1: P.t, y2: H - P.b }, g); el('text', { x: x(v), y: H - 10, 'text-anchor': 'middle', class: 'ax' }, svg).textContent = fmt(v, 2); }
-    el('line', { x1: x(0), x2: x(0), y1: P.t - 6, y2: H - P.b, stroke: '#e8edf5', 'stroke-width': 1.5, 'stroke-dasharray': '4 4' }, svg);
+    el('line', { x1: x(0), x2: x(0), y1: P.t - 6, y2: H - P.b, stroke: '#2a3344', 'stroke-width': 1.5, 'stroke-dasharray': '4 4' }, svg);
     el('text', { x: x(0) + 8, y: P.t - 8, class: 'ax' }, svg).textContent = '0 = brez izboljšanja';
     rows.forEach((r, i) => {
       const yy = P.t + (i + 0.5) * ih / rows.length;
       el('text', { x: P.l - 14, y: yy + 5, 'text-anchor': 'end', class: 'val' }, svg).textContent = r.name;
       const ln = el('line', { x1: x(r.lo), x2: x(r.hi), y1: yy, y2: yy, stroke: r.color, 'stroke-width': 6, 'stroke-linecap': 'round', 'stroke-opacity': .55, class: 'ln', style: `--i:${i}` }, svg);
       ln.style.setProperty('--len', Math.ceil(x(r.hi) - x(r.lo)) + 1);
-      el('circle', { cx: x(r.v), cy: yy, r: 9, fill: r.color, stroke: '#0e1424', 'stroke-width': 3, class: 'vl', style: `--i:${8 + i * 4}` }, svg);
+      el('circle', { cx: x(r.v), cy: yy, r: 9, fill: r.color, stroke: '#fff', 'stroke-width': 3, class: 'vl', style: `--i:${8 + i * 4}` }, svg);
       el('text', { x: x(r.hi) + 14, y: yy + 5, class: 'val vl', style: `--i:${10 + i * 4}` }, svg).textContent = `${fmt(r.v, 3)}  [${fmt(r.lo, 3)}; ${fmt(r.hi, 3)}]`;
     });
   };
