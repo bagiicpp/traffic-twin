@@ -297,7 +297,7 @@
     <div class="chart-wrap rv" style="--d:2">
       <div class="legend" id="h1L"></div>
       <div class="chart" id="h1"></div>
-      <p class="caption">Testni MAE v vozilih/uro/pas, manj je bolje · 20.000 istih testnih primerov na horizont, 7. 11.–31. 12. 2015</p>
+      <p class="caption">Testni MAE v vozilih/uro/pas, manj je bolje · 20.000 istih testnih primerov na horizont, 7. 11.–31. 12. 2015 · test: enostranski parni blokovni bootstrap</p>
     </div>
     <div class="stack" style="justify-content:center">
       <div class="big rv" style="--d:3"><div class="num grad">−26–28 %</div><p>napake glede na persistence (»kot zdaj, tako čez 15 min«)</p></div>
@@ -335,7 +335,7 @@
     <div class="chart-wrap rv" style="--d:2">
       <div class="legend" id="h2L"></div>
       <div class="chart" id="h2"></div>
-      <p class="caption">Povprečni tok po urah dneva, vozil/uro/pas · vsi detektorji, 2015 · premakni miško čez graf</p>
+      <p class="caption">Povprečni tok po urah dneva, vozil/uro/pas · vsi detektorji, 2015 · test na dnevnih povprečjih: enostranski blokovni bootstrap · premakni miško čez graf</p>
     </div>
     <div class="stack" style="justify-content:center">
       <div class="big rv" style="--d:3"><div class="num grad">−15,2 %</div><p>povprečni dnevni tok ob vikendih · 58 vozil/uro/pas manj, 95-% IZ [54,3; 61,9]</p></div>
@@ -354,7 +354,7 @@
     <div class="chart-wrap rv" style="--d:2">
       <div class="legend"><span class="chip static"><span class="key" style="border-color:var(--s-model)"></span>15 min</span><span class="chip static"><span class="key" style="border-color:var(--s-alt)"></span>30 min</span></div>
       <div class="chart" id="h3"></div>
-      <p class="caption">Zmanjšanje MAE istega modela po dodatku vremena (temperatura, padavine, vlaga, veter z zamikom 2 ur), vozil/uro/pas, s 95-% intervalom zaupanja. Interval, ki seka 0, ne dovoli trditve o izboljšanju.</p>
+      <p class="caption">Zmanjšanje MAE istega modela po dodatku vremena (temperatura, padavine, vlaga, veter z zamikom 2 ur), vozil/uro/pas, s 95-% intervalom zaupanja. Interval, ki seka 0, ne dovoli trditve o izboljšanju. Test: enostranski parni blokovni bootstrap.</p>
     </div>
     <div class="stack" style="justify-content:center">
       <div class="big rv" style="--d:3"><div class="num" style="color:var(--amber)">0,13 %</div><p>največje izboljšanje napake (15 min)</p></div>
@@ -373,7 +373,7 @@
     <thead><tr><th>Hipoteza</th><th>Primerjava</th><th class="r">Učinek</th><th class="r">95-% IZ</th><th class="r">p (Holm)</th><th>Odločitev</th></tr></thead>
     <tbody id="tests"></tbody>
   </table>
-  <p class="small rv" style="--d:3">Δ in D v vozilih/uro/pas, izračunani iz nezaokroženih vrednosti. Odločitve ostanejo enake pri 3- in 14-dnevnih blokih. Analiza je raziskovalna, testno obdobje zajema 55 dni.</p>
+  <p class="small rv" style="--d:3">Test: enostranski krožni blokovni bootstrap (parni pri H1 in H3), 10.000 ponovitev, 7-dnevni bloki, Holmova korekcija čez vseh 7 primerjav. Blokovni, ker zaporedne meritve niso neodvisne (t-test bi to predpostavil). Δ in D v vozilih/uro/pas, izračunani iz nezaokroženih vrednosti. Odločitve ostanejo enake pri 3- in 14-dnevnih blokih. Analiza je raziskovalna, testno obdobje zajema 55 dni.</p>
 </section>
 
 <!-- 12 · simulation results -->
