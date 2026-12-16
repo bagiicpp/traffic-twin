@@ -151,7 +151,7 @@ function draw(panel) {
 
 function frame(now) {
   const dt = Math.min((now - last) / 1000, 0.25); last = now;
-  if (playing && nFrames) { t = Math.min(t + dt * speed, nFrames - 1); if (t >= nFrames - 1) { playing = false; syncButtons(); } }
+  if (playing && nFrames) { t += dt * speed; if (t >= nFrames - 1) t = 0; }
   if (net) panels.forEach(draw);
   if (nFrames && document.activeElement !== $('seek')) $('seek').value = Math.floor(t);
   if (nFrames) $('seekClock').textContent = clockText(t);
@@ -182,7 +182,7 @@ async function select(fd, day) {
   sel = { fd, day };
   syncButtons();
   const meta = currentMeta();
-  playing = false; panels.forEach((p) => { p.replay = null; });
+  panels.forEach((p) => { p.replay = null; });
   nets[fd] ||= await loadJSON(`data/${fd}/net.json`);
   net = nets[fd];
   ({ live, tls } = await loadJSON(`data/${meta.id}/live.json`));
@@ -211,7 +211,7 @@ async function init() {
   document.querySelectorAll('[data-day]').forEach((b) => b.onclick = () => select(sel.fd, b.dataset.day));
   $('speedAll').innerHTML = SPEEDS.map((s) => `<button data-speed="${s}">${s}×</button>`).join('');
   document.querySelectorAll('[data-speed]').forEach((b) => b.onclick = () => { speed = +b.dataset.speed; syncButtons(); });
-  $('playAll').onclick = () => { if (t >= nFrames - 1) t = 0; playing = !playing; syncButtons(); };
+  $('playAll').onclick = () => { playing = !playing; syncButtons(); };
   $('seek').oninput = () => { t = +$('seek').value; };
   panels = POLICIES.map(makePanel);
   const hash = (k) => (location.hash.match(new RegExp(`${k}=([\\w]+)`)) || [])[1];  // e.g. #fd=FD203&day=weekend&t=3600
@@ -219,6 +219,10 @@ async function init() {
   const t0 = +hash('t');
   if (t0) t = Math.min(t0, nFrames - 1);
   requestAnimationFrame(frame);
+  // Play while on screen: in the deck this starts the replay when its slide opens and pauses it when the slide is left.
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    new IntersectionObserver((es) => { playing = es.at(-1).isIntersecting; syncButtons(); }).observe($('panels'));
+  }
 }
 
 init().catch((e) => { document.body.insertAdjacentHTML('beforeend', `<p style="padding:20px;color:#b00">Napaka pri nalaganju: ${e.message}. Zaženi strežnik v mapi simulation/web (python -m http.server).</p>`); });
