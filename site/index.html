@@ -116,16 +116,27 @@
   .step p { color: var(--soft); margin-top: 8px; font-size: .95em; }
 
   /* hypotheses */
-  .hyps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
-  .tag { display: inline-flex; align-items: center; font: 700 12px var(--body); letter-spacing: .1em; color: var(--bg); background: var(--ink); border-radius: 999px; padding: 4px 10px; }
-  .hyp { padding: clamp(14px, 1.5vw, 26px); }
-  .hyp h3 { margin: 10px 0 8px; }
+  .hypothesis h2 { font-size: clamp(34px, 4.3vw, 68px); max-width: 32ch; text-wrap: balance; }
+  .hypothesis dl { display: grid; grid-template-columns: 1fr 1fr; gap: 5%; margin: 2vh 0 0; }
+  .hypothesis dl div { border-top: 1px solid var(--line-hi); padding-top: 18px; }
+  .hypothesis dt { font: 600 1.15em var(--head); }
+  .hypothesis dd { color: var(--soft); margin: 8px 0 0; max-width: 43ch; }
+  .evidence h2 { font-size: clamp(28px, 3vw, 44px); text-wrap: balance; }
+  .evidence .stack { gap: clamp(9px, 1.8vh, 18px); justify-content: center; }
+  .evidence .h0 { display: grid; gap: 16px; border-bottom: 1px solid var(--line); padding-bottom: 16px; }
+  .evidence .h0 p { display: grid; grid-template-columns: 2.4em auto; color: var(--soft); }
+  .evidence .h0 b { color: var(--ink); font-family: var(--head); font-size: 1.15em; }
+  .hypothesis dl div:first-child { border-color: #1179a4; }
+  .hypothesis dt:first-child { color: #11678c; }
+  .evidence .h0 strong { display: block; font-size: .82em; margin-bottom: 3px; color: var(--ink); }
+  .evidence .h0 p:last-child b { color: #1179a4; }
+  .evidence .verdict { border-radius: 14px; padding: 10px 14px; }
+  .test-summary .tbl { font-size: .9em; }
+  .test-summary .verdict { white-space: nowrap; }
   .verdict { display: inline-flex; align-items: center; gap: 10px; font: 600 15px var(--body); padding: 8px 14px 8px 10px; border-radius: 999px; border: 1px solid; }
   .verdict svg { width: 18px; height: 18px; flex: none; }
   .verdict.yes { color: var(--green); border-color: rgba(12,154,99,.4); background: rgba(12,154,99,.08); }
   .verdict.no { color: var(--amber); border-color: rgba(194,116,0,.4); background: rgba(194,116,0,.08); }
-  .h0 { font-size: .9em; color: var(--soft); display: grid; gap: 4px; }
-  .h0 b { color: var(--ink); font-weight: 600; display: inline-block; width: 3.8em; }
   .big { display: flex; flex-direction: column; gap: 4px; }
   .big .num { font-size: clamp(38px, 4vw, 66px); }
   .big p { color: var(--soft); font-size: .95em; }
@@ -176,10 +187,75 @@
   .takeaways .card h3 { margin: 14px 0 8px; }
   .takeaways .card p { color: var(--soft); font-size: .95em; }
 
+  /* MAUT */
+  .maut { font-variant-numeric: tabular-nums; }
+  .maut h2, .test-summary h2 { font-size: clamp(32px, 3.6vw, 56px); }
+  .maut .small, .test-summary .small { color: var(--soft); }
+  .tree, .decision { display:grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; }
+  .branch { --tone:#116e9b; position:relative; }
+  .branch + .branch { --tone:#6552b6; }
+  .leaves { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .leaf { background:white; border:1px solid var(--line); border-radius:16px; padding:14px; text-align:center; }
+  .leaf b { display:block; font:600 clamp(28px,2.8vw,44px) var(--head); margin:6px 0; }
+  .leaf small { display:block; color:var(--soft); }
+  .leaf .maut-track { margin:10px 0 6px; height:8px; }
+  .leaf i { background:var(--tone); }
+  .leaf em { color:var(--tone); font-style:normal; font-weight:600; }
+  .branch h3 { background:var(--tone); color:white; padding:13px; border-radius:12px; text-align:center; font-size:1.04em; }
+  .fork { width:50%; margin:auto; height:22px; border:2px solid var(--tone); border-top:0; position:relative; }
+  .fork::after { content:""; position:absolute; left:50%; top:100%; height:12px; border-left:2px solid var(--tone); }
+  .tree .fork { margin-bottom:12px; }
+  #maut > .fork { margin: calc(-1 * clamp(14px, 2.2vh, 28px)) auto 0; height: 32px; }
+  .result { margin:0 auto; text-align:center; color:white; background:var(--ink); padding: 10px 28px; border-radius:16px; }
+  .result strong { display:inline-block; font:600 clamp(36px,3.5vw,56px) var(--head); vertical-align:middle; margin-left:12px; color:#79e3bc; }
+  .decision { align-items:center; gap:5%; grid-template-columns:1.3fr 1fr; }
+  .maut-score { display:grid; grid-template-columns:1fr auto; align-items:baseline; gap:8px; font:600 clamp(17px,1.55vw,25px) var(--head); }
+  .maut-score b { font:600 clamp(26px,2.6vw,42px) var(--head); font-variant-numeric:tabular-nums; }
+  .maut-track { grid-column:1/-1; background:#e1e7ef; border-radius:6px; height:20px; }
+  .maut-track i { display:block; height:100%; border-radius:inherit; }
+  .decision .card { border-top:4px solid var(--winner,var(--s-model)); transition:border-color .5s; }
+  .weight-labels { display:flex; justify-content:space-between; font-weight:600; font-size:.92em; }
+  .weights-live { margin-top:8px; height:14px; background:#7665cd; overflow:hidden; border-radius:7px; }
+  .weights-live i { display:block; background:#1179a4; height:100%; }
+  #maut-note { border-top:1px solid var(--line-hi); padding-top:14px; }
+  #maut-outcome p { min-height:3em; }
+  .decision .card b { font:600 clamp(26px,2.6vw,40px) var(--head); }
+  .maut .stack { gap:clamp(10px,2vh,20px); }
+  .maut .active-case { color:#11678c; font-weight:600; }
+  .maut #maut-ranking .maut-score:first-child span::after { content:" · 1. mesto"; font-size:.8em; color:#087754; }
+  .maut #maut-ranking { min-height: 200px; }
+  .test-summary .tbl td { padding: clamp(14px,2.6vh,28px) 14px; }
+  .test-summary .tbl strong { display:block; color:#11678c; }
+  @keyframes reveal-step { from { opacity:0; transform:translateY(16px); } to {opacity:1; transform:none;} }
+  @keyframes connect { from {clip-path:inset(0 0 100% 0)} to {clip-path:inset(0 0 -14px 0)} }
+  @keyframes fill-bar { from { transform:scaleX(0); } to { transform:scaleX(1); } }
+  @media (prefers-reduced-motion:no-preference) {
+    .maut.active [data-step] { animation:reveal-step .7s ease both; animation-delay:var(--delay,0s); }
+    .maut.active .maut-track i { animation:fill-bar 1s ease both; animation-delay:calc(var(--delay,0s) + .3s); transform-origin:left; }
+    .maut.active .fork { animation:connect .65s ease both; animation-delay:var(--delay,0s); }
+    .maut.active .branch h3 { animation:reveal-step .6s ease both; animation-delay:calc(var(--delay) + .55s); }
+    .maut.active .result strong { animation:reveal-step .65s ease 7.6s both; }
+  }
+  @media (max-width:1000px), (max-height:675px) {
+    .screen.maut { height:auto; min-height:100svh; overflow:visible; }
+    .maut .rv { opacity:1; transform:none; filter:none; }
+  }
+  @media (max-width:850px) {
+    body:has(.maut.active) :is(#hud,#brand) { display:none; }
+    .tree,.decision { grid-template-columns:1fr; gap:18px; }
+    .leaf { padding:10px 4px; font-size:14px; }
+    .maut>.fork { display:none; }
+    .result strong { display:block; }
+  }
   @media (max-width: 1000px) {
     html { scroll-snap-type: none; }
     .screen { height: auto; min-height: 100svh; overflow: visible; }
-    .split, .split.charty, .title-grid, .hyps, .takeaways { grid-template-columns: 1fr; }
+    .split, .split.charty, .title-grid, .hypothesis dl, .takeaways { grid-template-columns: 1fr; }
+    .scene.map [data-key] { left: 10px; gap: 8px; font-size: 11px; }
+    .hypothesis dl { gap: 22px; }
+    .test-summary .test-scroll { overflow-x: auto; }
+    .test-summary .tbl { min-width: 815px; }
+    :is(.hypothesis,.evidence,.test-summary,.screen[data-scene="map"]) .rv { opacity: 1; transform: none; filter: none; }
     .steps { grid-template-columns: 1fr 1fr; }
     .scene.map { min-height: 70vh; }
     .chart { min-height: 300px; }
@@ -196,7 +272,7 @@
 <div id="progress"></div>
 <div id="brand" aria-hidden="true"><i><span style="background:var(--red)"></span><span style="background:var(--amber)"></span><span style="background:var(--green)"></span></i>Traffic Twin</div>
 <nav id="dots" aria-label="Diapozitivi"></nav>
-<div id="hud"><span><b id="cur">01</b> / <span id="tot">14</span></span><span><kbd>←</kbd> <kbd>→</kbd> premik</span><span><kbd>F</kbd> cel zaslon</span></div>
+<div id="hud"><span><b id="cur">01</b> / <span id="tot">18</span></span><span><kbd>←</kbd> <kbd>→</kbd> premik</span><span><kbd>F</kbd> cel zaslon</span></div>
 
 <main>
 <!-- 1 · title -->
@@ -264,8 +340,8 @@
   <div class="steps">
     <div class="card step rv" style="--d:2"><span class="n">01</span><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div><h3>Izmeri</h3><p>79 detektorjev v Luzernu, meritev na 3 minute skozi vse leto 2015, skupaj s koledarjem in vremenom.</p></div>
     <div class="card step rv" style="--d:3"><span class="n">02</span><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 17l5-5 4 3 8-8"/><path d="M15 7h5v5"/></svg></div><h3>Napovej</h3><p>Model HistGradientBoosting napove promet 15 in 30 minut vnaprej.</p></div>
-    <div class="card step rv" style="--d:4"><span class="n">03</span><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><h3>Preveri</h3><p>Sedem hipotez, statistični testi in Holmova korekcija, da ne verjamemo naključju.</p></div>
-    <div class="card step rv" style="--d:5"><span class="n">04</span><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M10 8l6 4-6 4z"/></svg></div><h3>Simuliraj</h3><p>SUMO na treh pravih križiščih: fiksni plan, kamere ter kamere z našim modelom.</p></div>
+    <div class="card step rv" style="--d:4"><span class="n">03</span><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><h3>Preveri</h3><p>Tri hipoteze preverimo s sedmimi statističnimi primerjavami in Holmovo korekcijo.</p></div>
+    <div class="card step rv" style="--d:5"><span class="n">04</span><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M10 8l6 4-6 4z"/></svg></div><h3>Simuliraj in izberi</h3><p>V SUMO preizkusimo tri načine krmiljenja. Z MAUT ocenimo čakanje in stabilnost.</p></div>
   </div>
 </section>
 
@@ -279,7 +355,7 @@
       <div class="status"><span class="pill"><span class="led" style="background:var(--s-model);color:var(--s-model)"></span><span data-place>Evropa</span></span></div>
       <button class="chip" data-replay>↻ Ponovi</button>
       <div class="pill" data-key hidden><span><i style="background:#d92f45"></i>79 uporabljenih</span><span><i style="background:#6b7483"></i>79 neuporabljenih</span></div>
-      <span class="credit">© OpenStreetMap contributors (ODbL) · Natural Earth</span>
+      <span class="credit">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> (ODbL) · Natural Earth</span>
     </div>
     <div class="stack" style="justify-content:center">
       <div class="big rv" style="--d:2"><div class="num" data-count="79">0</div><p>od 158 detektorjev, izbranih po zanesljivosti</p></div>
@@ -291,44 +367,119 @@
   <p class="small rv" style="--d:6">Učenje do 12. 9., validacija do 6. 11., test od 7. 11. do 31. 12. 2015. Vreme MeteoSwiss, praznike in koledar dodamo sami.</p>
 </section>
 
-<!-- 6 · hypotheses overview -->
-<section class="screen" data-title="Hipoteze">
-  <span class="kicker rv">Kaj smo preverili</span>
-  <h2 class="rv" style="--d:1">Sedem hipotez</h2>
-  <div class="hyps">
-    <div class="card hyp rv" style="--d:2"><span class="tag">H1</span><h3>15 min vnaprej je model natančnejši od persistence.</h3><p class="small">Persistence: »kot zdaj, tako čez 15 min«.</p></div>
-    <div class="card hyp rv" style="--d:2"><span class="tag">H2</span><h3>15 min vnaprej je model natančnejši od zgodovinskega povprečja.</h3><p class="small">Iz preteklih meritev in koledarja.</p></div>
-    <div class="card hyp rv" style="--d:3"><span class="tag">H3</span><h3>30 min vnaprej je model natančnejši od persistence.</h3><p class="small">Isti model, daljši horizont.</p></div>
-    <div class="card hyp rv" style="--d:3"><span class="tag">H4</span><h3>30 min vnaprej je model natančnejši od zgodovinskega povprečja.</h3><p class="small">Isti model, daljši horizont.</p></div>
-    <div class="card hyp rv" style="--d:4"><span class="tag">H5</span><h3>Ob vikendih je prometa manj kot ob delavnikih.</h3><p class="small">Dnevni povprečni tok, prazniki izločeni.</p></div>
-    <div class="card hyp rv" style="--d:4"><span class="tag">H6</span><h3>Vreme izboljša napoved 15 min vnaprej.</h3><p class="small">Isti model z vremenom in brez njega.</p></div>
-    <div class="card hyp rv" style="--d:4"><span class="tag">H7</span><h3>Vreme izboljša napoved 30 min vnaprej.</h3><p class="small">Isti model z vremenom in brez njega.</p></div>
-  </div>
-  <p class="small rv" style="--d:5">Vsaka hipoteza ima svojo ničelno hipotezo H0 (ni izboljšanja oz. razlike) in svoj test na dnevnih vrednostih: Shapiro-Wilk → parni t-test ali Wilcoxon (H1–H4, H6, H7), Mann-Whitney (H5) · Holmova korekcija za vseh 7, α = 0,05.</p>
+<!-- 6 · Napoved prometa -->
+<section class="screen hypothesis" data-title="RV1 · Napoved prometa">
+  <span class="kicker rv">RV1 · Raziskovalno vprašanje · Napoved prometa</span>
+  <h2 class="rv" style="--d:1">Ali naš model napove promet natančneje od obeh primerjalnih metod?</h2>
+  <dl class="rv" style="--d:2">
+    <div><dt>Hipoteza 1</dt><dd>Za 15 in 30 minut vnaprej bo model natančnejši od napovedi z zadnjo meritvijo in od zgodovinskega povprečja.</dd></div>
+    <div><dt>Način preverjanja</dt><dd>Na istih primerih primerjamo povprečno absolutno napako (MAE) za oba časovna razmika.</dd></div>
+  </dl>
 </section>
 
-<!-- 7 · H1–H4 -->
-<section class="screen fill" data-title="H1–H4 · Napoved" data-chart="h1">
-  <span class="kicker rv">Hipoteze H1–H4 · napoved</span>
-  <h2 class="rv" style="--d:1">Model se zmoti za četrtino manj</h2>
+<!-- 7 · Napoved prometa · H₀ in H₁ -->
+<section class="screen fill evidence" data-title="RV1 · H₀ in H₁" data-chart="h1">
+  <span class="kicker rv">RV1 · Preverjanje hipoteze 1</span>
+  <h2 class="rv">Ali naš model napove promet natančneje od obeh primerjalnih metod?</h2>
   <div class="split charty">
     <div class="chart-wrap rv" style="--d:2">
       <div class="legend" id="h1L"></div>
       <div class="chart" id="h1"></div>
-      <p class="caption">Testni MAE v vozilih/uro/pas, manj je bolje · 20.000 istih testnih primerov na horizont, 7. 11.–31. 12. 2015 · test: parni t-test oz. Wilcoxon na dnevnih MAE (55 dni)</p>
+      <p class="caption">Povprečna absolutna napaka v vozilih na uro na pas · 20.000 primerov za vsak časovni razmik · parni t-test ali Wilcoxonov test na dnevnih MAE (55 dni).</p>
     </div>
-    <div class="stack" style="justify-content:center">
-      <div class="big rv" style="--d:3"><div class="num">−26–28 %</div><p>napake glede na persistence (»kot zdaj, tako čez 15 min«)</p></div>
-      <div class="big rv" style="--d:4"><div class="num">−12–13 %</div><p>napake glede na zgodovinsko povprečje</p></div>
-      <div class="h0 rv" style="--d:5"><span><b>H0</b>meritve in koledar ne napovejo natančneje</span><span><b>H1–H4</b>napovejo natančneje (oba horizonta, obe metodi)</span></div>
-      <div class="rv" style="--d:6"><span class="verdict yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5 9-10"/></svg><span>H1, H2, H3 in H4 potrjene · vse p<sub>Holm</sub> &lt; 0,001</span></span></div>
+    <div class="stack rv" style="--d:2">
+      <div class="h0">
+        <p><b>H₀</b><span><strong>Ničelna hipoteza</strong>Pri vsaj eni primerjavi je napaka modela enaka ali večja od napake primerjalne metode.</span></p>
+        <p><b>H₁</b><span><strong>Alternativna hipoteza</strong>Pri 15 in 30 minutah je napaka modela manjša kot pri obeh primerjalnih metodah.</span></p>
+      </div>
+      <p>Napaka je za 26–28 % manjša kot pri zadnji meritvi in za 12–13 % manjša kot pri zgodovinskem povprečju.</p>
+      <div><span class="verdict yes"><span>H₀ zavrnemo. Pri vseh štirih primerjavah je p<sub>Holm</sub> &lt; 0,001.</span></span></div>
     </div>
   </div>
 </section>
 
-<!-- 8 · forecast day -->
+<!-- 8 · Vikend in delavnik -->
+<section class="screen hypothesis" data-title="RV2 · Vikend in delavnik">
+  <span class="kicker rv">RV2 · Raziskovalno vprašanje · Vikend in delavnik</span>
+  <h2 class="rv" style="--d:1">Ali je ob vikendih manj prometa kot ob delavnikih?</h2>
+  <dl class="rv" style="--d:2">
+    <div><dt>Hipoteza 2</dt><dd>Ob vikendih bo povprečni dnevni prometni tok manjši kot ob delavnikih.</dd></div>
+    <div><dt>Način preverjanja</dt><dd>Primerjamo dnevna povprečja za 249 delavnikov in 99 dni ob koncu tedna. Praznike izločimo.</dd></div>
+  </dl>
+</section>
+
+<!-- 9 · Vikend in delavnik · H₀ in H₁ -->
+<section class="screen fill evidence" data-title="RV2 · H₀ in H₁" data-chart="h2">
+  <span class="kicker rv">RV2 · Preverjanje hipoteze 2</span>
+  <h2 class="rv">Ali je ob vikendih manj prometa kot ob delavnikih?</h2>
+  <div class="split charty">
+    <div class="chart-wrap rv" style="--d:2">
+      <div class="legend" id="h2L"></div>
+      <div class="chart" id="h2"></div>
+      <p class="caption">Povprečni tok po urah v letu 2015 · Mann-Whitneyjev test na dnevnih povprečjih · 249 delavnikov in 99 dni ob koncu tedna.</p>
+    </div>
+    <div class="stack rv" style="--d:2">
+      <div class="h0">
+        <p><b>H₀</b><span><strong>Ničelna hipoteza</strong>Ob vikendih je povprečni dnevni tok enak ali večji kot ob delavnikih.</span></p>
+        <p><b>H₁</b><span><strong>Alternativna hipoteza</strong>Ob vikendih je povprečni dnevni tok manjši kot ob delavnikih.</span></p>
+      </div>
+      <p>Ob vikendih je tok v povprečju za 15,2 % manjši. Največja razlika je v jutranji konici.</p>
+      <div><span class="verdict yes"><span>H₀ zavrnemo. p<sub>Holm</sub> &lt; 0,001.</span></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 · Vpliv vremena -->
+<section class="screen hypothesis" data-title="RV3 · Vpliv vremena">
+  <span class="kicker rv">RV3 · Raziskovalno vprašanje · Vpliv vremena</span>
+  <h2 class="rv" style="--d:1">Ali vremenski podatki izboljšajo obe napovedi prometa?</h2>
+  <dl class="rv" style="--d:2">
+    <div><dt>Hipoteza 3</dt><dd>Z vremenskimi podatki bo napaka manjša tako pri napovedi za 15 minut kot pri napovedi za 30 minut.</dd></div>
+    <div><dt>Način preverjanja</dt><dd>Isti model preizkusimo z vremenskimi podatki in brez njih. Uporabimo temperaturo, padavine, vlago in veter z dvournim zamikom.</dd></div>
+  </dl>
+</section>
+
+<!-- 11 · Vpliv vremena · H₀ in H₁ -->
+<section class="screen fill evidence" data-title="RV3 · H₀ in H₁" data-chart="h3">
+  <span class="kicker rv">RV3 · Preverjanje hipoteze 3</span>
+  <h2 class="rv">Ali vremenski podatki izboljšajo obe napovedi prometa?</h2>
+  <div class="split charty">
+    <div class="chart-wrap rv" style="--d:2">
+      <div class="legend"><span class="chip static"><span class="key" style="border-color:var(--s-model)"></span>15 min</span><span class="chip static"><span class="key" style="border-color:var(--s-alt)"></span>30 min</span></div>
+      <div class="chart" id="h3"></div>
+      <p class="caption">Zmanjšanje dnevnega MAE z vremenom v vozilih na uro na pas · 95-% interval zaupanja · parni t-test za 55 dni.</p>
+    </div>
+    <div class="stack rv" style="--d:2">
+      <div class="h0">
+        <p><b>H₀</b><span><strong>Ničelna hipoteza</strong>Pri vsaj eni napovedi je napaka z vremenskimi podatki enaka ali večja.</span></p>
+        <p><b>H₁</b><span><strong>Alternativna hipoteza</strong>Vremenski podatki zmanjšajo napako pri obeh napovedih.</span></p>
+      </div>
+      <p>Pri 15 min se napaka zmanjša za 0,13 % (p<sub>Holm</sub> = 0,0026). Pri 30 min izboljšanja ne potrdimo (p<sub>Holm</sub> = 0,71).</p>
+      <div><span class="verdict no"><span>H₀ ne zavrnemo. Izboljšanje je značilno samo pri 15 minutah.</span></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 · results by research question -->
+<section class="screen test-summary" data-title="Odgovori na raziskovalna vprašanja">
+  <span class="kicker rv">Povzetek · 3 hipoteze</span>
+  <h2 class="rv">Odgovori na raziskovalna vprašanja</h2>
+  <div class="test-scroll rv" style="--d:1">
+    <table class="tbl">
+      <thead><tr><th>Raziskovalno vprašanje</th><th>Preverjanje</th><th>Ugotovitev</th><th>Odločitev</th></tr></thead>
+      <tbody>
+        <tr><td><strong>RV1 · Napoved</strong>Je model natančnejši?</td><td>2 metodi × 2 časovna razmika</td><td>Da. Napaka je manjša pri vseh štirih primerjavah.</td><td><span class="verdict yes">H₀ zavrnemo</span></td></tr>
+        <tr><td><strong>RV2 · Vikend</strong>Je ob vikendih manj prometa?</td><td>249 delavnikov in 99 dni ob koncu tedna</td><td>Da. Povprečni dnevni tok je manjši za 15,2 %.</td><td><span class="verdict yes">H₀ zavrnemo</span></td></tr>
+        <tr><td><strong>RV3 · Vreme</strong>Ali vreme izboljša obe napovedi?</td><td>Z vremenom in brez njega pri 15 in 30 minutah</td><td>Le pri 15 minutah, za 0,13 %. Pri 30 minutah izboljšanja ne potrdimo.</td><td><span class="verdict no">H₀ ne zavrnemo</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small rv">Za tri hipoteze smo opravili sedem statističnih primerjav (4 + 1 + 2). Pri vseh smo uporabili Holmovo korekcijo pri α = 0,05.</p>
+</section>
+
+<!-- 13 · forecast day -->
 <section class="screen fill" data-title="Napoved na en dan" data-chart="fc">
-  <span class="kicker rv">Hipoteza H1 · primer</span>
+  <span class="kicker rv">Primer napovedi · 15 minut</span>
   <h2 class="rv" style="--d:1">En dan, ki ga model ni videl</h2>
   <div class="split charty">
     <div class="chart-wrap rv" style="--d:2">
@@ -340,61 +491,12 @@
       <div class="big rv" style="--d:3"><div class="num">−41 %</div><p>napake na ta dan glede na persistence</p></div>
       <div class="big rv" style="--d:4"><div class="num" style="font-size:clamp(28px,2.6vw,42px)">12,4 <span class="muted" style="font-size:.55em">proti</span> 21,0</div><p>MAE, vozil na 15 min</p></div>
       <p class="rv" style="--d:5;color:var(--soft)">Persistence vedno zamuja za en korak. Model konice ujame pravočasno, ker pozna dan v tednu in uro.</p>
-      <p class="small rv" style="--d:6">En dan je ilustracija. Dokaz je test na prejšnjem diapozitivu.</p>
+      <p class="small rv" style="--d:6">To je primer enega dneva. Prvo hipotezo smo preverili na 55 testnih dneh.</p>
     </div>
   </div>
 </section>
 
-<!-- 9 · H5 -->
-<section class="screen fill" data-title="H5 · Vikend" data-chart="h2">
-  <span class="kicker rv">Hipoteza H5 · vrsta dneva</span>
-  <h2 class="rv" style="--d:1">Vikend ima svoj ritem</h2>
-  <div class="split charty">
-    <div class="chart-wrap rv" style="--d:2">
-      <div class="legend" id="h2L"></div>
-      <div class="chart" id="h2"></div>
-      <p class="caption">Povprečni tok po urah dneva, vozil/uro/pas · vsi detektorji, 2015 · test: Mann-Whitney na dnevnih povprečjih (Shapiro-Wilk zavrne normalnost) · premakni miško čez graf</p>
-    </div>
-    <div class="stack" style="justify-content:center">
-      <div class="big rv" style="--d:3"><div class="num">−15,2 %</div><p>povprečni dnevni tok ob vikendih · 58 vozil/uro/pas manj</p></div>
-      <p class="rv" style="--d:4;color:var(--soft)">Jutranje konice ob vikendih skoraj ni, ponoči pa je prometa <em>več</em>. En sam plan za vse dni ne more biti dober.</p>
-      <div class="h0 rv" style="--d:5"><span><b>H0</b>vikend tok ni nižji od delovnega</span><span><b>H5</b>vikend tok je nižji · 249 delovnih, 99 vikend dni</span></div>
-      <div class="rv" style="--d:6"><span class="verdict yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5 9-10"/></svg><span>H5 potrjena · p<sub>Holm</sub> &lt; 0,001 · povezava, ne vzrok</span></span></div>
-    </div>
-  </div>
-</section>
-
-<!-- 10 · H6, H7 -->
-<section class="screen fill" data-title="H6, H7 · Vreme" data-chart="h3">
-  <span class="kicker rv" style="color:var(--amber)">Hipotezi H6 in H7 · vreme</span>
-  <h2 class="rv" style="--d:1">Vreme skoraj nič ne doda</h2>
-  <div class="split charty">
-    <div class="chart-wrap rv" style="--d:2">
-      <div class="legend"><span class="chip static"><span class="key" style="border-color:var(--s-model)"></span>15 min</span><span class="chip static"><span class="key" style="border-color:var(--s-alt)"></span>30 min</span></div>
-      <div class="chart" id="h3"></div>
-      <p class="caption">Zmanjšanje MAE istega modela po dodatku vremena (temperatura, padavine, vlaga, veter z zamikom 2 ur), vozil/uro/pas: povprečje dnevnih razlik (55 dni) s 95-% intervalom zaupanja. Interval, ki seka 0, ne dovoli trditve o izboljšanju. Test: parni t-test (Shapiro-Wilk ne zavrne normalnosti).</p>
-    </div>
-    <div class="stack" style="justify-content:center">
-      <div class="big rv" style="--d:3"><div class="num" style="color:var(--amber)">0,13 %</div><p>največje izboljšanje napake (15 min)</p></div>
-      <p class="rv" style="--d:4;color:var(--soft)"><b style="color:var(--ink)">H6 · 15 min:</b> statistično značilno (p<sub>Holm</sub> = 0,0026), a zanemarljivo.<br><b style="color:var(--ink)">H7 · 30 min:</b> interval seka nič (p<sub>Holm</sub> = 0,71).</p>
-      <p class="rv" style="--d:5;color:var(--soft)">Koledar in pretekli promet že nosita skoraj vso informacijo.</p>
-      <div class="rv" style="--d:6"><span class="verdict no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 6l12 12M18 6L6 18"/></svg><span>H6 potrjena, a učinek zanemarljiv · H7 ni potrjena</span></span></div>
-    </div>
-  </div>
-</section>
-
-<!-- 11 · summary table -->
-<section class="screen" data-title="Vsi testi">
-  <span class="kicker rv">Povzetek</span>
-  <h2 class="rv" style="--d:1">Sedem hipotez, ena slika</h2>
-  <table class="tbl rv" style="--d:2">
-    <thead><tr><th>Hipoteza</th><th>Primerjava</th><th>Test</th><th class="r">Učinek</th><th class="r">p (Holm)</th><th>Odločitev</th></tr></thead>
-    <tbody id="tests"></tbody>
-  </table>
-  <p class="small rv" style="--d:3">Izbira testa po shemi s predavanj: Shapiro-Wilk na razlikah → parni t-test (normalno) ali Wilcoxon (ni normalno); H5 primerja nepovezane dni → Mann-Whitney. Testiramo na dnevnih vrednostih (H1–H4, H6, H7: 55 testnih dni; H5: 348 dni), ker zaporedne 3-minutne meritve niso neodvisne. Enostranski testi, Holmova korekcija čez vseh 7 primerjav, α = 0,05. Δ in D v vozilih/uro/pas; pri H6 in H7 povprečje dnevnih razlik. Enake odločitve da tudi blokovni bootstrap. Analiza je raziskovalna.</p>
-</section>
-
-<!-- 12 · simulation results -->
+<!-- 14 · simulation results -->
 <section class="screen fill" data-title="Simulacija · rezultati" data-chart="sim">
   <span class="kicker rv">Simulacija SUMO</span>
   <h2 class="rv" style="--d:1">Ali se zato čaka manj?</h2>
@@ -420,7 +522,7 @@
   </div>
 </section>
 
-<!-- 13 · live player -->
+<!-- 15 · live player -->
 <section class="screen fill" data-title="Simulacija · predvajalnik">
   <div style="display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap">
     <div class="stack" style="gap:10px"><span class="kicker rv">Poglej sam</span><h2 class="rv" style="--d:1">Tri križišča, trije načini, hkrati</h2></div>
@@ -429,20 +531,50 @@
   <div class="player rv" style="--d:2" id="player"><iframe src="simulation/?embed" title="TrafficTwin: simulacija treh načinov krmiljenja semaforja"></iframe></div>
 </section>
 
-<!-- 14 · closing -->
+<!-- 16 · MAUT calculation -->
+<section class="screen maut" data-title="MAUT · izračun" id="maut">
+  <span class="kicker rv">MAUT · FD106 · 17. 12. 2015 · Kamere z modelom</span>
+  <h2 class="rv">Kako iz štirih meritev dobimo eno oceno?</h2>
+  <div id="maut-tree" class="tree"></div>
+  <div class="fork" style="--tone:#67788d;--delay:6s"></div>
+  <div class="result" data-step style="--delay:6.7s" id="maut-total">Nalaganje …</div>
+  <p class="small rv">Krajše čakanje in manjši razpon sta boljša. Koristnost pada od 1 pri 0 s do 0 pri 60 s čakanja ali 10 s razpona.</p>
+</section>
+
+<!-- 17 · automatic sensitivity demonstration -->
+<section class="screen maut" data-title="MAUT · izbira" id="izbira">
+  <span class="kicker rv">MAUT · 3 križišča · 9 scenarijev · 5 ponovitev</span>
+  <h2 class="rv">Kaj se spremeni, če razpon izpustimo?</h2>
+  <div class="decision">
+    <div id="maut-ranking" class="stack"></div>
+    <div class="card stack" id="maut-outcome">
+      <span class="active-case">Uteži pri delovanju brez okvar</span>
+      <div>
+        <div class="weight-labels"><span id="wait-share"></span><span id="spread-share"></span></div>
+        <div class="weights-live"><i></i></div>
+      </div>
+      <b id="maut-leader" aria-live="polite">Nalaganje …</b>
+      <p class="small" id="maut-reason"></p>
+    </div>
+  </div>
+  <p class="small rv" id="maut-note"></p>
+</section>
+
+<!-- 18 · closing -->
 <section class="screen" data-title="Sklep">
   <span class="kicker rv">Sklep</span>
   <h2 class="rv" style="--d:1">Kaj vemo in česa še ne</h2>
   <div class="takeaways">
     <div class="card rv" style="--d:2"><span class="verdict yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5 9-10"/></svg><span>Pokazali</span></span><h3>Promet je napovedljiv</h3><p>Model se zmoti za četrtino manj kot »kot zdaj, tako čez 15 minut«. Vikendi imajo drugačen ritem.</p></div>
     <div class="card rv" style="--d:3"><span class="verdict no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Zanemarljivo</span></span><h3>Vreme skoraj ne pomaga</h3><p>Vreme z zamikom dveh ur izboljša napoved za največ 0,13 %. To smo pričakovali drugače.</p></div>
-    <div class="card rv" style="--d:4"><span class="verdict no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 7v6M12 17h.01"/><circle cx="12" cy="12" r="9"/></svg><span>Odprto</span></span><h3>Od napovedi do manj čakanja</h3><p>Točna napoved sama ne zadošča. Ko spreminja le najdaljšo zeleno, je vpliv v simulaciji majhen.</p></div>
+    <div class="card rv" style="--d:4"><span class="verdict no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 7v6M12 17h.01"/><circle cx="12" cy="12" r="9"/></svg><span>MAUT</span></span><h3>Izbira je odvisna od uteži</h3><p>Pri začetnih utežeh model vodi zaradi manjšega razpona. Če štejemo le čakanje pri vseh treh stopnjah okvar, vodijo kamere.</p></div>
   </div>
   <p class="small rv" style="--d:5">Viri: UTD19 (ETH Zürich), MeteoSwiss, OpenStreetMap (ODbL), SUMO · koda in podatki: <a href="https://github.com/bagiicpp/traffic-twin">github.com/bagiicpp/traffic-twin</a></p>
   <p class="rv" style="--d:6;font:600 clamp(22px,2vw,30px) var(--head)">Hvala. Vprašanja?</p>
 </section>
 </main>
 
+<script src="map-data.js"></script>
 <script>
 const FC = {"det":"ig11FD109_D28","day":"2015-11-20","t":["06:00","06:15","06:30","06:45","07:00","07:15","07:30","07:45","08:00","08:15","08:30","08:45","09:00","09:15","09:30","09:45","10:00","10:15","10:30","10:45","11:00","11:15","11:30","11:45","12:00","12:15","12:30","12:45","13:00","13:15","13:30","13:45","14:00","14:15","14:30","14:45","15:00","15:15","15:30","15:45","16:00","16:15","16:30","16:45","17:00","17:15","17:30","17:45","18:00","18:15","18:30","18:45","19:00","19:15","19:30","19:45","20:00","20:15","20:30","20:45","21:00","21:15","21:30","21:45","22:00","22:15","22:30","22:45","23:00","23:15","23:30","23:45"],"obs":[106.0,148.0,208.0,249.0,243.0,278.0,279.0,257.0,229.0,259.0,224.0,245.0,188.0,188.0,203.0,220.0,190.0,219.0,199.0,222.0,211.0,213.0,197.0,276.0,234.0,189.0,182.0,195.0,223.0,252.0,240.0,238.0,235.0,224.0,217.0,222.0,216.0,212.0,216.0,277.0,243.0,257.0,258.0,250.0,269.0,250.0,313.0,291.0,281.0,257.0,242.0,226.0,182.0,173.0,162.0,154.0,159.0,157.0,105.0,120.0,136.0,125.0,117.0,119.0,105.0,128.0,146.0,112.0,138.0,125.0,129.0,100.0],"pred":[96.1,146.6,194.9,217.8,242.6,250.7,264.9,267.4,231.7,216.4,224.0,214.7,196.3,185.4,200.4,207.9,198.3,213.9,205.2,213.3,202.1,209.6,220.4,234.0,226.1,190.4,178.9,187.2,213.6,241.2,235.8,231.9,218.6,223.9,223.0,224.2,216.9,228.5,225.2,229.1,246.3,260.1,268.2,261.9,262.8,275.8,263.7,275.3,270.6,241.7,234.2,225.8,202.6,178.4,149.5,151.0,144.3,136.6,123.7,115.7,116.4,115.0,111.5,109.9,110.7,104.1,111.5,113.5,103.4,124.8,108.3,95.4],"pers":[null,106.0,148.0,208.0,249.0,243.0,278.0,279.0,257.0,229.0,259.0,224.0,245.0,188.0,188.0,203.0,220.0,190.0,219.0,199.0,222.0,211.0,213.0,197.0,276.0,234.0,189.0,182.0,195.0,223.0,252.0,240.0,238.0,235.0,224.0,217.0,222.0,216.0,212.0,216.0,277.0,243.0,257.0,258.0,250.0,269.0,250.0,313.0,291.0,281.0,257.0,242.0,226.0,182.0,173.0,162.0,154.0,159.0,157.0,105.0,120.0,136.0,125.0,117.0,119.0,105.0,128.0,146.0,112.0,138.0,125.0,129.0]};
 const HOURLY = {"Weekday":[84.2,48.5,25.2,26.5,46.8,118.2,304.1,459.5,430.9,396.9,410.9,429.3,384.2,443.3,448.4,459.1,500.8,514.9,477.7,380.5,290.5,259.0,232.0,177.2],"Weekend":[230.0,182.6,157.2,134.2,115.9,99.7,112.7,167.4,238.6,307.8,364.7,403.2,404.3,424.4,438.8,441.1,466.0,438.3,385.3,324.3,274.4,243.5,241.2,225.1]};
@@ -490,7 +622,7 @@ const NEXT = ['ArrowRight', 'ArrowDown', 'PageDown'], PREV = ['ArrowLeft', 'Arro
 function onKey(e, fromFrame) {
   const t = e.target, tag = t && t.tagName, typing = tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA';
   if (e.altKey || e.ctrlKey || e.metaKey) return;
-  if (typing && e.key.startsWith('Arrow')) return; // the replay's time slider keeps its arrow keys
+  if (typing && e.key.startsWith('Arrow')) return;
   if (NEXT.includes(e.key) || (e.key === ' ' && !fromFrame && tag !== 'BUTTON')) { e.preventDefault(); go(current + 1); }
   else if (PREV.includes(e.key)) { e.preventDefault(); go(current - 1); }
   else if (e.key === 'Home' && !fromFrame) { e.preventDefault(); go(0); }
@@ -632,17 +764,22 @@ function buildScene(section) {
   return { play };
 }
 /* ---------- map: Europe → Switzerland → Luzern → detectors ---------- */
-// map.json holds km offsets from the middle of the detectors, so the zoom is a pure scale around the canvas centre.
+// The local script also works under file://. Coordinates are km offsets from the detector centre.
 function buildMap(section) {
   const canvas = section.querySelector('canvas'), ctx = canvas.getContext('2d'), place = section.querySelector('[data-place]'), key = section.querySelector('[data-key]');
   // [seconds, km from the centre to the nearest canvas edge]
   const KEYS = [[0, 1900], [1.2, 1900], [3.6, 190], [4.6, 190], [7.6, 1.75]], total = 10;
   let map = null, raf = 0, now = 0;
-  const ready = fetch('map.json?v=2').then((r) => r.json()).then((m) => {
+  try {
+    const m = { ...luzernMap };
     for (const k of ['land', 'ch', 'lakes', 'water', 'major', 'minor']) m[k] = new Path2D(m[k]);
     for (const k of ['detectors', 'unused']) m[k].sort((a, b) => Math.hypot(...a) - Math.hypot(...b)); // they pop up from the centre outwards
     map = m;
-  }).catch(() => { place.textContent = 'Zemljevida ni bilo mogoče naložiti.'; });
+  } catch {
+    place.textContent = 'Zemljevida ni bilo mogoče naložiti.';
+    section.querySelector('[data-replay]').hidden = true;
+    return { play() {} };
+  }
   const clamp = (v) => Math.max(0, Math.min(1, v));
   function radius(t) {
     const i = KEYS.findIndex(([s]) => s > t);
@@ -692,16 +829,14 @@ function buildMap(section) {
     key.hidden = t < 7.2;
     place.textContent = t >= 5.8 ? 'Luzern' : t >= 2.6 ? 'Švica' : 'Evropa';
   }
-  async function play() {
+  function play() {
     cancelAnimationFrame(raf);
-    render(reduce ? total : 0);
-    await ready;
-    cancelAnimationFrame(raf); // a second play() may have started while the map was loading
-    if (reduce || !map) return render(total);
+    if (reduce) return render(total);
     const t0 = performance.now();
     (function f(n) { const t = Math.min(Math.max(n - t0, 0) / 1000, total); render(t); if (t < total && section.classList.contains('active')) raf = requestAnimationFrame(f); })(t0);
   }
   section.querySelector('[data-replay]').onclick = play;
+  render(total);
   new ResizeObserver(() => render(now)).observe(canvas);
   return { play };
 }
@@ -890,29 +1025,10 @@ document.querySelectorAll('[data-fail]').forEach((b, _, all) => b.onclick = () =
   all.forEach((o) => o.setAttribute('aria-pressed', o === b)); failSuffix = b.dataset.fail; CHARTS.sim(true);
 });
 
-/* summary table */
-const TESTS = [
-  ['H1', '15 min: model proti persistence', 'parni t-test', 'Δ MAE 26,34', '< 0,001', 1],
-  ['H2', '15 min: model proti zgod. povprečju', 'Wilcoxon', 'Δ MAE 11,55', '< 0,001', 1],
-  ['H3', '30 min: model proti persistence', 'Wilcoxon', 'Δ MAE 29,95', '< 0,001', 1],
-  ['H4', '30 min: model proti zgod. povprečju', 'Wilcoxon', 'Δ MAE 10,40', '< 0,001', 1],
-  ['H5', 'delovni dan proti vikendu', 'Mann-Whitney', 'D = 58,04', '< 0,001', 1],
-  ['H6', '15 min: z vremenom proti brez', 'parni t-test', 'Δ MAE 0,101', '0,0026', 1],
-  ['H7', '30 min: z vremenom proti brez', 'parni t-test', 'Δ MAE −0,028', '0,71', 0],
-];
-const tb = document.getElementById('tests');
-for (const [h, cmp, test, eff, p, yes] of TESTS) {
-  const tr = document.createElement('tr');
-  [h, cmp, test, eff, p].forEach((v, i) => { const td = document.createElement('td'); td.textContent = v; if (i >= 3) td.className = 'r'; tr.appendChild(td); });
-  const td = document.createElement('td');
-  td.innerHTML = yes ? '<span class="verdict yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5 9-10"/></svg><span>H0 zavrnemo</span></span>'
-                     : '<span class="verdict no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 6l12 12M18 6L6 18"/></svg><span>ne zavrnemo</span></span>';
-  tr.appendChild(td); tb.appendChild(tr);
-}
-
 /* redraw drawn charts on resize, without replaying the animation */
 let rz = 0;
 addEventListener('resize', () => { cancelAnimationFrame(rz); rz = requestAnimationFrame(() => entered.forEach((s) => CHARTS[s.dataset.chart](false))); });
 </script>
+<script src="maut.js"></script>
 </body>
 </html>
