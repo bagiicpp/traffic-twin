@@ -35,7 +35,6 @@
   h3 { font-size: clamp(18px, 1.2vw + 6px, 24px); line-height: 1.25; }
   p { margin: 0; }
   kbd { font: 500 12px var(--body); border: 1px solid var(--line-hi); border-bottom-width: 2px; border-radius: 6px; padding: 1px 7px; color: var(--soft); }
-  .grad { background: linear-gradient(100deg, #0b1324 10%, #1A8FC0 55%, #0c9a63 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .kicker { font: 600 13px/1 var(--body); letter-spacing: .18em; text-transform: uppercase; color: var(--s-model); display: inline-flex; align-items: center; gap: 10px; }
   .kicker::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
   .lead { font-size: clamp(17px, .7vw + 11px, 22px); color: var(--soft); max-width: 42ch; line-height: 1.55; }
@@ -202,7 +201,7 @@
   <div class="title-grid">
     <div class="stack">
       <span class="kicker rv">Traffic Twin · Luzern · 2015</span>
-      <h1 class="rv" style="--d:1">Zakaj stojimo na rdeči, <span class="grad">ko nihče ne pelje?</span></h1>
+      <h1 class="rv" style="--d:1">Zakaj stojimo na rdeči, ko nihče ne pelje?</h1>
       <p class="lead rv" style="--d:2">Semafor ne ve, koliko vozil bo prišlo čez 15 minut. Preverili smo, ali bi mu to lahko povedali in ali bi zato čakali manj.</p>
       <div class="authors rv" style="--d:3"><span><b>Blagoja Vasilev</b></span><span><b>Petar Kolev</b></span><span>MOS · FERI Maribor</span></div>
     </div>
@@ -241,7 +240,7 @@
 <!-- 3 · idea -->
 <section class="screen" data-title="Naša ideja" data-scene="predict">
   <span class="kicker rv" style="color:var(--green)">Naša ideja</span>
-  <h2 class="rv" style="--d:1">Kaj če bi semafor <span class="grad">vedel vnaprej?</span></h2>
+  <h2 class="rv" style="--d:1">Kaj če bi semafor vedel vnaprej?</h2>
   <div class="split">
     <div class="stack">
       <p class="lead rv" style="--d:2">Promet ni naključen: konice, delavniki, vikendi. Iz preteklih meritev napovemo, koliko vozil pride v naslednjih 15 minutah, in zelene čase razdelimo pravočasno.</p>
@@ -315,8 +314,8 @@
       <p class="caption">Testni MAE v vozilih/uro/pas, manj je bolje · 20.000 istih testnih primerov na horizont, 7. 11.–31. 12. 2015 · test: parni t-test oz. Wilcoxon na dnevnih MAE (55 dni)</p>
     </div>
     <div class="stack" style="justify-content:center">
-      <div class="big rv" style="--d:3"><div class="num grad">−26–28 %</div><p>napake glede na persistence (»kot zdaj, tako čez 15 min«)</p></div>
-      <div class="big rv" style="--d:4"><div class="num grad">−12–13 %</div><p>napake glede na zgodovinsko povprečje</p></div>
+      <div class="big rv" style="--d:3"><div class="num">−26–28 %</div><p>napake glede na persistence (»kot zdaj, tako čez 15 min«)</p></div>
+      <div class="big rv" style="--d:4"><div class="num">−12–13 %</div><p>napake glede na zgodovinsko povprečje</p></div>
       <div class="h0 rv" style="--d:5"><span><b>H0</b>meritve in koledar ne napovejo natančneje</span><span><b>H1–H4</b>napovejo natančneje (oba horizonta, obe metodi)</span></div>
       <div class="rv" style="--d:6"><span class="verdict yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5 9-10"/></svg><span>H1, H2, H3 in H4 potrjene · vse p<sub>Holm</sub> &lt; 0,001</span></span></div>
     </div>
@@ -334,7 +333,7 @@
       <p class="caption">Vozila na 15 min, napoved 15 minut vnaprej · detektor ig11FD109_D28, petek 20. 11. 2015 · izboljšani HGB · klikni oznako za skrivanje črte</p>
     </div>
     <div class="stack" style="justify-content:center">
-      <div class="big rv" style="--d:3"><div class="num grad">−41 %</div><p>napake na ta dan glede na persistence</p></div>
+      <div class="big rv" style="--d:3"><div class="num">−41 %</div><p>napake na ta dan glede na persistence</p></div>
       <div class="big rv" style="--d:4"><div class="num" style="font-size:clamp(28px,2.6vw,42px)">12,4 <span class="muted" style="font-size:.55em">proti</span> 21,0</div><p>MAE, vozil na 15 min</p></div>
       <p class="rv" style="--d:5;color:var(--soft)">Persistence vedno zamuja za en korak. Model konice ujame pravočasno, ker pozna dan v tednu in uro.</p>
       <p class="small rv" style="--d:6">En dan je ilustracija. Dokaz je test na prejšnjem diapozitivu.</p>
@@ -353,7 +352,7 @@
       <p class="caption">Povprečni tok po urah dneva, vozil/uro/pas · vsi detektorji, 2015 · test: Mann-Whitney na dnevnih povprečjih (Shapiro-Wilk zavrne normalnost) · premakni miško čez graf</p>
     </div>
     <div class="stack" style="justify-content:center">
-      <div class="big rv" style="--d:3"><div class="num grad">−15,2 %</div><p>povprečni dnevni tok ob vikendih · 58 vozil/uro/pas manj</p></div>
+      <div class="big rv" style="--d:3"><div class="num">−15,2 %</div><p>povprečni dnevni tok ob vikendih · 58 vozil/uro/pas manj</p></div>
       <p class="rv" style="--d:4;color:var(--soft)">Jutranje konice ob vikendih skoraj ni, ponoči pa je prometa <em>več</em>. En sam plan za vse dni ne more biti dober.</p>
       <div class="h0 rv" style="--d:5"><span><b>H0</b>vikend tok ni nižji od delovnega</span><span><b>H5</b>vikend tok je nižji · 249 delovnih, 99 vikend dni</span></div>
       <div class="rv" style="--d:6"><span class="verdict yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5 9-10"/></svg><span>H5 potrjena · p<sub>Holm</sub> &lt; 0,001 · povezava, ne vzrok</span></span></div>
@@ -409,7 +408,7 @@
       <p class="caption">Povprečno čakanje na vozilo [s], mediana 5 ponovitev, črtica = razpon min–max · spreminja se le osrednji semafor · razlike, manjše od razpona, niso zanesljive</p>
     </div>
     <div class="stack" style="justify-content:center">
-      <div class="big rv" style="--d:3"><div class="num grad">−12–20 %</div><p>čakanja s kamerami glede na fiksni plan (FD104, FD106)</p></div>
+      <div class="big rv" style="--d:3"><div class="num">−12–20 %</div><p>čakanja s kamerami glede na fiksni plan (FD104, FD106)</p></div>
       <p class="rv" style="--d:4;color:var(--soft)">Naš model doda zelo malo. Spreminja le najdaljši zeleni čas, ta pa le redko odloča. Na FD106 je razlika znotraj šuma.</p>
       <p class="rv" style="--d:5;color:var(--soft)">Pri 20 % okvarjenih detektorjev model nekoliko pomaga (FD104: 21,9 → 20,3 s), pri 40 % pa je na FD104 slabši.</p>
       <div class="rv" style="--d:6"><span class="verdict no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 7v6M12 17h.01"/><circle cx="12" cy="12" r="9"/></svg><span>Napoved je točna, vpliv na čakanje majhen</span></span></div>
@@ -429,7 +428,7 @@
 <!-- 14 · closing -->
 <section class="screen" data-title="Sklep">
   <span class="kicker rv">Sklep</span>
-  <h2 class="rv" style="--d:1">Kaj vemo <span class="grad">in česa še ne</span></h2>
+  <h2 class="rv" style="--d:1">Kaj vemo in česa še ne</h2>
   <div class="takeaways">
     <div class="card rv" style="--d:2"><span class="verdict yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5 9-10"/></svg><span>Pokazali</span></span><h3>Promet je napovedljiv</h3><p>Model se zmoti za četrtino manj kot »kot zdaj, tako čez 15 minut«. Vikendi imajo drugačen ritem.</p></div>
     <div class="card rv" style="--d:3"><span class="verdict no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Zanemarljivo</span></span><h3>Vreme skoraj ne pomaga</h3><p>Vreme z zamikom dveh ur izboljša napoved za največ 0,13 %. To smo pričakovali drugače.</p></div>
