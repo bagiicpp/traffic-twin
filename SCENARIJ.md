@@ -1,6 +1,6 @@
 # Scenarij predstavitve
 
-**Trajanje:** približno 7 minut · **Predstavitev:** https://bagiicpp.github.io/traffic-twin/
+**Omejitev:** največ 15 minut · **Ocena:** 8–10 minut govora s premori in animacijami, ostalo za vprašanja · **Predstavitev:** https://bagiicpp.github.io/traffic-twin/
 
 - Besedilo v *(poševnem tisku)* je navodilo, ne za branje.
 - **|** pomeni kratek premor. Vdihni, poglej publiko.
